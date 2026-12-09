@@ -1,5 +1,5 @@
 ---
-title: 我的文档
+title: 多语言文档
 description: 基于 Nuxt Content 与 shadcn-vue 构建的简洁多语言文档站。
 navigation: false
 ---
@@ -51,5 +51,14 @@ actions:
   to: /getting-started/introduction
   ---
   内置 llms.txt、原始 Markdown 路由、MCP 工具、站点地图与 Takumi OG 图片。
+  ::
+
+  ::card
+  ---
+  title: 即时搜索
+  icon: lucide:search
+  to: /getting-started/installation
+  ---
+  按下 ⌘K / Ctrl+K 即可进行支持中文的 Fuse.js 全文检索、键盘导航与主题切换。
   ::
 ::

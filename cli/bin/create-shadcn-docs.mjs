@@ -288,9 +288,10 @@ const main = defineCommand({
     }
 
     const relDir = relative(process.cwd(), targetDir);
+    const displayDir = relDir.startsWith('..') ? targetDir : relDir;
     const steps = [];
-    if (relDir && relDir !== '.') {
-      steps.push(`cd ${relDir}`);
+    if (displayDir && displayDir !== '.') {
+      steps.push(`cd ${displayDir}`);
     }
     if (!shouldInstall) {
       steps.push(`${pm} install`);

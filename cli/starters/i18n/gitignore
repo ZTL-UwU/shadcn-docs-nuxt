@@ -1,18 +1,20 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-dist
+# Generated Nuxt and Content v3 directories
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
 
-# Node
-node_modules
-logs
-*.log
+# Installed packages
+node_modules/
 
-# Misc
-.DS_Store
+# Environment variables
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+
+# Debug logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db

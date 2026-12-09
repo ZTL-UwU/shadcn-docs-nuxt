@@ -1,5 +1,5 @@
 ---
-title: My Docs
+title: Documentation
 description: Clean, fast multilingual documentation powered by Nuxt Content and shadcn-vue.
 navigation: false
 ---
@@ -51,5 +51,14 @@ Write Markdown per locale with automatic navigation, instant search, and OKLCH t
   to: /getting-started/introduction
   ---
   Ships with llms.txt, raw Markdown routes, MCP server tools, sitemap, robots, and Takumi OG images.
+  ::
+
+  ::card
+  ---
+  title: Instant search
+  icon: lucide:search
+  to: /getting-started/installation
+  ---
+  Press ⌘K / Ctrl+K for fast CJK-friendly Fuse.js search with keyboard navigation and built-in theme commands.
   ::
 ::
