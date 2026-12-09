@@ -243,10 +243,24 @@ export interface ShadcnDocsAppConfig {
   banner: {
     enable: boolean;
     showClose?: boolean;
-    content: string;
+    /**
+     * MDC string, or one string per locale code (e.g. `{ en: '…', 'zh-cn': '…' }`).
+     * Changing it shows the banner again to visitors who dismissed the old one.
+     */
+    content: string | Record<string, string>;
     to?: string;
     target?: string;
     border?: boolean;
+  };
+  blog: {
+    /** Index page title. Defaults to the `blog.title` UI string. */
+    title?: string;
+    /** Index page description. Defaults to the `blog.description` UI string. */
+    description?: string;
+    /** Show a table of contents next to posts. */
+    toc?: boolean;
+    /** Show links to the newer and older post under each post. */
+    prevNext?: boolean;
   };
   footer: {
     border?: boolean;

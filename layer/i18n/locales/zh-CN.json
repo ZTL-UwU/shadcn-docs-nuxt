@@ -52,7 +52,13 @@
     "radius": "圆角",
     "light": "明亮",
     "dark": "黑暗",
-    "system": "系统"
+    "system": "系统",
+    "mode": "模式",
+    "reset": "恢复默认",
+    "open": "自定义主题",
+    "copyCss": "复制 CSS",
+    "copied": "主题 CSS 已复制到剪贴板",
+    "copyFailed": "无法复制主题 CSS"
   },
   "language": {
     "title": "语言",
@@ -70,5 +76,29 @@
     "wordmarkDownloaded": "文字标识已下载",
     "copyLogoFailed": "复制图标失败",
     "copyWordmarkFailed": "复制文字标识失败"
+  },
+  "banner": {
+    "label": "公告",
+    "close": "关闭公告"
+  },
+  "ads": {
+    "fallback": "请关闭广告拦截器以支持我们。",
+    "label": "赞助"
+  },
+  "blog": {
+    "title": "博客",
+    "description": "新闻、更新与文章。",
+    "empty": "暂无文章。",
+    "readMore": "阅读全文",
+    "back": "返回博客",
+    "previous": "较新的文章",
+    "next": "较早的文章",
+    "toc": "本页目录",
+    "by": "作者：{names}"
+  },
+  "mermaid": {
+    "rendering": "正在渲染图表…",
+    "error": "无法渲染此图表：",
+    "label": "Mermaid 图表"
   }
 }
