@@ -61,7 +61,7 @@ const linkSchema = z.object({
 function createLandingSchema() {
   return z.object({
     seo: seoSchema,
-    sitemap: z.boolean().optional(),
+    sitemap: z.boolean().default(true),
     modifiedAt: z.string().optional(),
   });
 }
@@ -71,7 +71,7 @@ function createDocsSchema() {
     // Docus standard frontmatter
     links: z.array(linkSchema).optional(),
     seo: seoSchema,
-    sitemap: z.boolean().optional(),
+    sitemap: z.boolean().default(true),
     modifiedAt: z.string().optional(),
 
     // shadcn-docs-nuxt frontmatter
@@ -80,11 +80,11 @@ function createDocsSchema() {
     navBadges: z.array(badgeSchema).optional(),
     navTruncate: z.boolean().optional(),
     authors: z.array(authorSchema).optional(),
-    aside: z.boolean().optional(),
-    toc: z.boolean().optional(),
-    prevNext: z.boolean().optional(),
-    breadcrumb: z.boolean().optional(),
-    editLink: z.boolean().optional(),
+    aside: z.boolean().default(true),
+    toc: z.boolean().default(true),
+    prevNext: z.boolean().default(true),
+    breadcrumb: z.boolean().default(true),
+    editLink: z.boolean().default(true),
     fullpage: z.boolean().optional(),
     collapse: z.boolean().optional(),
     sidebar: z.object({
@@ -97,7 +97,7 @@ function createDocsSchema() {
 function createBlogSchema() {
   return z.object({
     seo: seoSchema,
-    sitemap: z.boolean().optional(),
+    sitemap: z.boolean().default(true),
     modifiedAt: z.string().optional(),
     date: z.date().optional(),
     image: property(z.string()).editor({ input: 'media' }).optional(),
@@ -108,10 +108,10 @@ function createBlogSchema() {
       children: z.any(),
     }).optional(),
     badges: z.array(badgeSchema).optional(),
-    toc: z.boolean().optional(),
-    prevNext: z.boolean().optional(),
-    breadcrumb: z.boolean().optional(),
-    editLink: z.boolean().optional(),
+    toc: z.boolean().default(true),
+    prevNext: z.boolean().default(true),
+    breadcrumb: z.boolean().default(true),
+    editLink: z.boolean().default(true),
   });
 }
 
