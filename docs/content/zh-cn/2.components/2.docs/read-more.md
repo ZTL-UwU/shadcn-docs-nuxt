@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/ReadMore.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/ReadMore.vue
     target: _blank
 ---
 
@@ -32,7 +32,7 @@ badges:
 ## 属性
 
 ::field-group
-  :field{name="title" type="string"}["阅读更多"的标题]
+  :field{name="title" type="string"}[Read More 标题. 内部链接默认使用页面标题]
   :field{name="icon" type="string"}["阅读更多"的图标]
   :field{name="to" type="string"}[链接 URL]
   :field{name="target" type="Target"}[在链接上应用的 `target` 属性值]

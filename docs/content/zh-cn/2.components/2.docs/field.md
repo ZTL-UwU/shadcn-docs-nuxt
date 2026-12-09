@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Field.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Field.vue
     target: _blank
 ---
 
@@ -26,7 +26,7 @@ badges:
   ```
 ::
 
-文本 `required` 可以在 [`main.fieldRequiredText`](/api/configuration/shadcn-docs#main) 中配置.
+文本 `required` 是界面字符串, 会根据每种[界面语言](/api/configuration/i18n#ui-translation)进行翻译.
 
 ## 属性
 

@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/FieldGroup.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/FieldGroup.vue
     target: _blank
 ---
 

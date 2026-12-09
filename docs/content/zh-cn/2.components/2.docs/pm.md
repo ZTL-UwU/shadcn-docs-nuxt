@@ -1,17 +1,18 @@
 ---
 title: 包管理器
 icon: lucide:package
+description: ''
 badges:
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/PmInstall.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/PmInstall.vue
     target: _blank
   - value: 0.8.0
 ---
 
 ## 使用
 
-所示的包管理器可以在 [`main.pm`](/api/configuration/shadcn-docs#main) 中进行配置.
+显示的包管理器可以在 [`prose.pm`](/api/configuration/shadcn-docs#prose) 中配置.
 
 ### Install
 

@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Badge.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Badge.vue
     target: _blank
 ---
 
@@ -35,7 +35,8 @@ badges:
 ### 变体
 
 ::tabs{variant="line"}
-  ::stack{label="outline"}
+  ::tabs-item{label="outline"}
+  ::stack
     ::div{class="p-3"}
     :badge[Outline]{variant="outline"}
     ::
@@ -43,8 +44,10 @@ badges:
     :badge[Outline]{variant="outline"}
     ```
   ::
+  ::
 
-  ::stack{label="secondary"}
+  ::tabs-item{label="secondary"}
+  ::stack
     ::div{class="p-3"}
     :badge[Secondary]{variant="secondary"}
     ::
@@ -52,50 +55,50 @@ badges:
     :badge[Secondary]{variant="secondary"}
     ```
   ::
-
-  ::stack{label="info"}
-    ::div{class="p-3"}
-    :badge[Info]{type="info"}
-    ::
-    ```mdc
-    :badge[Info]{type="info"}
-    ```
   ::
 
-  ::stack{label="warning"}
+  ::tabs-item{label="info"}
+  ::stack
     ::div{class="p-3"}
-    :badge[Warning]{type="warning"}
+    :badge[Info]{color="info"}
     ::
     ```mdc
-    :badge[Warning]{type="warning"}
+    :badge[Info]{color="info"}
     ```
   ::
-
-  ::stack{label="success"}
-    ::div{class="p-3"}
-    :badge[Success]{type="success"}
-    ::
-    ```mdc
-    :badge[Success]{type="success"}
-    ```
   ::
 
-  ::stack{label="lime"}
+  ::tabs-item{label="warning"}
+  ::stack
     ::div{class="p-3"}
-    :badge[lime]{type="lime"}
+    :badge[Warning]{color="warning"}
     ::
     ```mdc
-    :badge[lime]{type="lime"}
+    :badge[Warning]{color="warning"}
     ```
   ::
+  ::
 
-  ::stack{label="danger"}
+  ::tabs-item{label="success"}
+  ::stack
     ::div{class="p-3"}
-    :badge[Danger]{type="danger"}
+    :badge[Success]{color="success"}
     ::
     ```mdc
-    :badge[Danger]{type="danger"}
+    :badge[Success]{color="success"}
     ```
+  ::
+  ::
+
+  ::tabs-item{label="error"}
+  ::stack
+    ::div{class="p-3"}
+    :badge[Error]{color="error"}
+    ::
+    ```mdc
+    :badge[Error]{color="error"}
+    ```
+  ::
   ::
 ::
 
@@ -103,12 +106,12 @@ badges:
 
 ::stack
   ::div{class="p-3"}
-  ::badge{variant="outline" type="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
+  ::badge{variant="outline" color="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
   Link
   ::
   ::
   ```mdc
-  ::badge{variant="outline" type="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
+  ::badge{variant="outline" color="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
   Link
   ::
   ```
@@ -117,7 +120,10 @@ badges:
 ## 属性
 
 ::field-group
-  :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'" default-value="'default'"}
+  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[语义颜色]
+  :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'"}[`color` 在 v1 中的名称. `danger` 对应 `error`, `lime` 对应 `success`]
+  :field{name="label" type="string"}[徽章文本. 也可以使用默认插槽]
+  :field{name="icon" type="string"}[文本前的图标]
   :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline'" default-value="'default'"}
   :field{name="size" type="'md' | 'sm'" default-value="'md'"}
   :field{name="to" type="string"}[链接 URL]

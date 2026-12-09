@@ -4,7 +4,7 @@ icon: lucide:arrow-down-0-1
 badges:
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Steps.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Steps.vue
     target: _blank
 ---
 
@@ -16,17 +16,17 @@ badges:
       ### Get Starter Template
       ::code-group
         ```bash [npm]
-        npx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        npx create-shadcn-docs my-docs
         ```
         ```bash [pnpm]
-        pnpm dlx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        pnpm create shadcn-docs my-docs
         ```
         ```bash [bun]
-        bunx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        bun create shadcn-docs my-docs
         ```
       ::
-      ::alert
-      Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/ZTL-UwU/shadcn-docs-nuxt-starter).
+      ::note
+      添加 `--template i18n` 可创建多语言模板.
       ::
       ### Install Dependencies
       ::code-group
@@ -59,17 +59,17 @@ badges:
     ### Get Starter Template
     ::code-group
       ```bash [npm]
-      npx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      npx create-shadcn-docs my-docs
       ```
       ```bash [pnpm]
-      pnpm dlx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      pnpm create shadcn-docs my-docs
       ```
       ```bash [bun]
-      bunx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      bun create shadcn-docs my-docs
       ```
     ::
-    ::alert
-    Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/ZTL-UwU/shadcn-docs-nuxt-starter).
+    ::note
+    Add `--template i18n` for a multilingual starter.
     ::
     ### Install Dependencies
     ::code-group
@@ -113,7 +113,7 @@ badges:
 
       ##### Available Headings
 
-      `h1` through `h6`. Defaults to `h3`.
+      `h2` 至 `h6`. 默认为 `h3`.
     ::
   ::
   ```mdc
@@ -126,11 +126,11 @@ badges:
 
     ##### Available Headings
 
-    `h1` through `h6`. Defaults to `h3`.
+    `h2` through `h6`. Defaults to `h3`.
   ::
   ```
 ::
 
 ## 属性
 
-:field{name="level" type="number"}[指定要使用的标题级别]
+:field{name="level" type="2 | 3 | 4 | 5 | 6" default-value="3"}[指定要使用的标题级别]

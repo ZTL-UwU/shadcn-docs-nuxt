@@ -5,7 +5,7 @@ badges:
   - value: 0.8.17
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeTree.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeTree.vue
     target: _blank
 ---
 
@@ -161,7 +161,6 @@ badges:
   ````
   ::
 ::
-
 `````mdc height=400
 ::code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
 
@@ -317,7 +316,8 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 ## 属性
 
 ::field-group
-  :field{name="defaultValue"}[默认打开的文件]
+  :field{name="defaultValue" type="string"}[默认打开的文件]
   :field{name="title" type="string"}[代码树标题]
   :field{name="height" type="number" default-value="400"}
+  :field{name="expandAll" type="boolean" default-value="false"}[展开所有文件夹, 而不仅是打开文件所在的路径]
 ::

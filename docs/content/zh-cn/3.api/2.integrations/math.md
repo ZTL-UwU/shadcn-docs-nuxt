@@ -4,28 +4,33 @@ title: 数学公式
 description: 在 shadcn-docs-nuxt 中编写 LaTeX.
 ---
 
+shadcn-docs-nuxt 不内置数学公式渲染器. 安装你需要的插件, 并在 Nuxt Content 的 `build.markdown` 选项中注册它们.
+
 ::tabs{variant="line"}
-  ::div{label="KaTeX"}
+  ::tabs-item{label="KaTeX"}
     ::steps
       ### 安装插件
-      :pm-install{name="remark-math rehype-katex" save-dev}
+      :pm-install{name="remark-math rehype-katex katex" save-dev}
 
       ### 将插件添加到 Nuxt 配置
       ```ts [nuxt.config.ts]
       export default defineNuxtConfig({
-        devtools: { enabled: true },
         extends: ['shadcn-docs-nuxt'],
         css: [
           'katex/dist/katex.min.css',
         ],
         content: {
-          markdown: {
-            remarkPlugins: [
-              'remark-math',
-            ],
-            rehypePlugins: {
-              'rehype-katex': {
-                output: 'html',
+          build: {
+            markdown: {
+              remarkPlugins: {
+                'remark-math': {},
+              },
+              rehypePlugins: {
+                'rehype-katex': {
+                  options: {
+                    output: 'html',
+                  },
+                },
               },
             },
           },
@@ -49,7 +54,7 @@ description: 在 shadcn-docs-nuxt 中编写 LaTeX.
       ````
     ::
   ::
-  ::div{label="MathJax"}
+  ::tabs-item{label="MathJax"}
     ::steps
       ### 安装插件
       :pm-install{name="remark-math rehype-mathjax" save-dev}
@@ -57,16 +62,17 @@ description: 在 shadcn-docs-nuxt 中编写 LaTeX.
       ### 将插件添加到 Nuxt 配置
       ```ts [nuxt.config.ts]
       export default defineNuxtConfig({
-        devtools: { enabled: true },
         extends: ['shadcn-docs-nuxt'],
         content: {
-          markdown: {
-            remarkPlugins: [
-              'remark-math',
-            ],
-            rehypePlugins: [
-              'rehype-mathjax',
-            ],
+          build: {
+            markdown: {
+              remarkPlugins: {
+                'remark-math': {},
+              },
+              rehypePlugins: {
+                'rehype-mathjax': {},
+              },
+            },
           },
         },
       });

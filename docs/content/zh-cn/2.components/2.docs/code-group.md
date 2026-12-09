@@ -10,7 +10,7 @@ badges:
     target: _blank
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeGroup.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeGroup.vue
     target: _blank
 ---
 
@@ -68,10 +68,13 @@ badges:
   ```
 ::
 
-::alert{to="/components/docs/tabs"}
-`::code-group`{lang=“mdc”} 是 `::tabs{variant='card'}`{lang=“mdc”} 的包装器.
+::callout{to="/components/docs/tabs"}
+`::code-group`{lang="mdc"} 相当于用于代码块的 `::tabs{variant="card"}`{lang="mdc"}. `[...]` 中的文件名即为标签名.
 ::
 
 ## 属性
 
-:field{name="sync" type="string"}[`::tabs` 的同步范围]
+::field-group
+  :field{name="sync" type="string"}[`::tabs` 的同步范围]
+  :field{name="defaultValue" type="string"}[首先打开的标签的索引或标签名]
+::

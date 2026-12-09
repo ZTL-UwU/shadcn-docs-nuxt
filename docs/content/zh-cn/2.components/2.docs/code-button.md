@@ -7,7 +7,7 @@ navBadges:
 badges:
   - value: 源代码
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeButton.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeButton.vue
     target: _blank
   - value: 1.2.1
 ---
@@ -17,7 +17,6 @@ badges:
 ::stack
   ::div{class="p-4"}
     :code-button{code="npm create nuxt@latest" icon="lucide:terminal"}
-    :br
     :code-button{code="npx nuxi@latest module add @nuxt/content" icon="lucide:package-plus"}
   ::
 
@@ -30,7 +29,8 @@ badges:
 ### 变体
 
 ::tabs{variant="line"}
-  ::stack{label="outline"}
+  ::tabs-item{label="outline"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm i" variant="outline"}
     ::
@@ -38,8 +38,10 @@ badges:
     :code-button{code="pnpm i" variant="outline"}
     ```
   ::
+  ::
 
-  ::stack{label="default"}
+  ::tabs-item{label="default"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm dev" variant="default"}
     ::
@@ -47,8 +49,10 @@ badges:
     :code-button{code="pnpm dev" variant="default"}
     ```
   ::
+  ::
 
-  ::stack{label="secondary"}
+  ::tabs-item{label="secondary"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm lint" variant="secondary"}
     ::
@@ -56,14 +60,17 @@ badges:
     :code-button{code="pnpm lint" variant="secondary"}
     ```
   ::
+  ::
 
-  ::stack{label="destructive"}
+  ::tabs-item{label="destructive"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
     ::
     ```mdc
     :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
     ```
+  ::
   ::
 ::
 
@@ -84,7 +91,7 @@ badges:
 ::field-group
   :field{name="code" type="string"}[要复制的代码内容]
   :field{name="icon" type="string"}[显示在代码前的图标]
-  :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline'" default-value="'outline'"}[按钮变体]
-  :field{name="width" type="number"}[按钮宽度（像素）]
+  :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline' | 'ghost'" default-value="'outline'"}[按钮变体]
+  :field{name="width" type="number | string"}[按钮宽度, 单位为像素, 也可以是任意 CSS 宽度]
   :field{name="copyIcon" type="string" default-value="'lucide:copy'"}[复制前显示的图标]
 ::

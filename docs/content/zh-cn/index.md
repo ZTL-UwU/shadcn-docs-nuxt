@@ -2,14 +2,16 @@
 title: 主页
 navigation: false
 description: 精美设计的 Nuxt Content 模板, 基于 shadcn-vue 构建. 可定制, 兼容, 开源.
+seo:
+  ogImage: /hero.png
 ---
 
 ::hero
 ---
 announcement:
-  title: '升级到 Nuxt 4'
-  icon: 'vscode-icons:file-type-nuxt'
-  to: /getting-started/upgrade/v1-2
+  title: 'shadcn-docs-nuxt v2'
+  icon: 'lucide:rocket'
+  to: /getting-started/upgrade/v2
 actions:
   - name: 开始使用
     to: /getting-started/introduction

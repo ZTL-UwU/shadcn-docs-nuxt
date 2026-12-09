@@ -4,23 +4,21 @@ icon: lucide:chart-line
 description: 在目录部分底部投放广告.
 ---
 
-**shadcn-docs-nuxt** 在底层使用 [Nuxt Scripts](https://scripts.nuxt.com/scripts/ads/carbon-ads) 来支持 [Carbon Ads](https://www.carbonads.net/). 将您的 Carbon Ads 凭证添加到 `app.config.ts` 中, 广告将显示在目录部分的底部.
+**shadcn-docs-nuxt** 内置了对 [Carbon Ads](https://www.carbonads.net/) 的支持. 将你的 Carbon Ads 凭据添加到 `app.config.ts` 中, 广告就会显示在目录部分的底部.
 
 ```ts [app.config.ts]
 export default defineAppConfig({
-  shadcnDocs: {
-    toc: {
+  toc: {
+    enable: true,
+    carbonAds: {
       enable: true,
-      carbonAds: {
-        enable: true,
-        disableInDev: false,
-        disableInMobile: false,
-        fallback: false, // 当被广告拦截器阻止时是否显示备用消息
-        code: 'your-carbon-code', // 也就是 'serve' 代码
-        placement: 'your-carbon-placement',
-        format: 'your-carbon-format', // 默认为 "cover"
-      },
-    }
+      disableInDev: false,
+      disableInMobile: false,
+      fallback: false, // 当被广告拦截器阻止时是否显示备用消息
+      code: 'your-carbon-code', // 也就是 'serve' 代码
+      placement: 'your-carbon-placement',
+      format: 'cover', // 'cover' | 'responsive'
+    },
   },
 });
 ```
@@ -29,12 +27,12 @@ export default defineAppConfig({
 
 ### 在某些页面禁用
 
+广告位于目录部分中, 因此在页面上关闭目录也会隐藏广告.
+
 ```md
 ---
 title: Page Title
-toc:
-  carbonAds:
-    enable: false
+toc: false
 ---
 
 <!-- 页面内容 -->
@@ -46,7 +44,7 @@ toc:
   ::field{name="enable" type="boolean" default-value="false"}
   Whether to turn on Carbon Ads.
   ::
-  ::field{name="disableInDev" type="boolean" default-value="false"}
+  ::field{name="disableInDev" type="boolean" default-value="true"}
   Whether to disable Carbon Ads in dev environment.
   ::
   ::field{name="disableInMobile" type="boolean" default-value="false"}
@@ -56,7 +54,7 @@ toc:
   Whether to show fallback message when blocked by ad blockers
   ::
   ::field{name="fallbackMessage" type="string" default-value="'Please support us by disabling your ad blocker.'"}
-  Fallback message.
+  后备消息. 默认为翻译后的界面字符串.
   ::
   ::field{name="code" type="string"}
   Carbon Ads serve code.
