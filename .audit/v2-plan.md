@@ -13,6 +13,7 @@ The plan merges two independent drafts: Claude (Opus 5.5) and Gemini 4 Neon (Ant
   - *shadcn-vue primitives* (`app/components/ui/*`): generated fresh with the shadcn-vue CLI (preset aaKeeG). Never copied from main's `components/ui`.
   - *Docus non-UI code* (`modules/`, `utils/`, `server/`, `content.config.ts`, i18n wiring): may follow Docus closely, because staying close to Docus is what lets us port upstream fixes. Each file is still re-typed and adapted (`prefix_except_default`, shadcnDocs naming, no Nuxt UI), not vendored blindly.
   - *Docus UI code*: structure and component split only; markup is written new for shadcn-vue.
+- **Design follows the new shadcn style, not v1.** Every UI and docs element (layout chrome, navigation, TOC, search, page header, and all prose and MDC components) is designed to match current shadcn/ui with the reka-nova preset. That means its spacing, radii, typography, borders, muted surfaces and focus/hover states, built on the generated primitives. Matching v1's look is a non-goal. The visual references are ui.shadcn.com and the shadcn-vue blocks.
   - *Everything shadcn-docs-specific* (theme customizer, banner, Carbon Ads, Mermaid, FileTree, CodeTree, Pm*, Hero, TeamCard, Stack, search, navigation, TOC…): written new.
 - **Docs content is rewritten too.** The en and zh-cn pages are re-authored for the v2 API (new config keys, Docus MDC names, v3 features), using the v1 pages for structure and coverage. Mechanical conversion only covers metadata (`_dir.yml` → `.navigation.yml`, folder moves). The codemod and aliases are for *users'* upgrades, not a shortcut for our own docs.
 - **Enforced in review.** Each phase's review runs `git diff --stat -M50% -C50% --find-copies-harder main...v2`. Any v2 file the diff reports as a copy or rename of a main file (≥50% similar) is sent back unless the reviewer accepts a stated reason. Shared lockfiles, LICENSE, images and static assets are exempt.
@@ -30,6 +31,7 @@ The plan merges two independent drafts: Claude (Opus 5.5) and Gemini 4 Neon (Ant
 | MDC syntax | **Docus names are canonical**, plus **thin v1 aliases** (`::alert`, `::div{label}` in tabs, `srcLight/srcDark`) that print a dev-only deprecation warning |
 | Blog | **First-class optional `blog` / `blog_<locale>` collection**: auto index, post layout, date, authors, tags |
 | shadcn style | **Preset `aaKeeG`**: reka-nova style, Inter, neutral base, lucide icons |
+| Visual design | **UI and docs elements match the new shadcn style** (reka-nova preset, current ui.shadcn.com look). They do **not** need to look like v1: v1 defines behaviour, not appearance |
 | Math | KaTeX stays **consumer-installed** (remark-math / rehype-katex documented, not bundled) |
 | Analytics | Umami **moves out of the layer** into `docs/` only |
 | Starter CLI | **Yes**: `create-shadcn-docs` with single-locale and i18n starters |
@@ -173,6 +175,7 @@ From P1 on, **a phase is done only after a browser validation pass**, on top of 
 - **Browser:** Playwright with headless Chromium, both already on this machine (`/usr/bin/playwright`, browsers in `~/.cache/ms-playwright`). Throwaway driver scripts go in the scratchpad, never in the repo.
 - **Target:** the implementer's worktree, after `pnpm -F docs build && pnpm -F docs preview` (or `-F playground`). The brief names the worktree path, the port and the commit SHA.
 - **Matrix for every pass:** desktop 1440px and mobile 390px × light and dark × en (`/…`) and zh-cn (`/zh-cn/…`). Collect console errors, **hydration mismatch warnings**, failed network requests and screenshots for each check.
+- **Visual check on every pass:** components should read as current shadcn/ui (reka-nova). Flag anything that looks off-system: ad-hoc colors outside the tokens, mismatched radii or spacing, borders or shadows that differ from the primitives. "Looks like v1" is not a requirement.
 - **Report:** a pass/fail table per checklist item, with screenshot paths, repro steps and the console log excerpt for each fail.
 - **Reference:** the v1-era checklist on `origin/cursor/verify-shadcn-docs-c420` (`.cursor/skills/verify-shadcn-docs/features/*.md`) gives ideas for scenarios, but the checklists below are the source of truth.
 
