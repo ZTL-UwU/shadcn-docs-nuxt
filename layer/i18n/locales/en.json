@@ -100,5 +100,39 @@
     "rendering": "Rendering diagram…",
     "error": "Could not render this diagram:",
     "label": "Mermaid diagram"
+  },
+  "code": {
+    "copy": "Copy code",
+    "copied": "Copied!",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "files": "Files"
+  },
+  "prose": {
+    "image": {
+      "zoom": "Zoom image",
+      "description": "Enlarged view of the image."
+    },
+    "readMore": "Read more in",
+    "required": "required",
+    "defaultValue": "Default",
+    "collapsible": {
+      "name": "properties",
+      "open": "Show",
+      "close": "Hide"
+    },
+    "codeCollapse": {
+      "name": "code",
+      "open": "Expand",
+      "close": "Collapse"
+    },
+    "tabs": {
+      "searchPlaceholder": "Search tab...",
+      "empty": "No tab found."
+    },
+    "playground": {
+      "title": "Playground",
+      "open": "Open in {provider}"
+    }
   }
 }

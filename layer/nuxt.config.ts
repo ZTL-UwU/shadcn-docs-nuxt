@@ -87,6 +87,12 @@ export default defineNuxtConfig({
       },
     },
     renderer: {
+      // P2B: `:icon{name}` renders SmartIcon (Iconify name, emoji or image URL);
+      // `kbd` is a native tag, so `:kbd{value}` needs an explicit mapping.
+      alias: {
+        icon: 'smart-icon',
+        kbd: 'prose-kbd',
+      },
       anchorLinks: {
         h2: true,
         h3: true,

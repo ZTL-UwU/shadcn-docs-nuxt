@@ -100,5 +100,39 @@
     "rendering": "正在渲染图表…",
     "error": "无法渲染此图表：",
     "label": "Mermaid 图表"
+  },
+  "code": {
+    "copy": "复制代码",
+    "copied": "已复制！",
+    "expand": "展开",
+    "collapse": "折叠",
+    "files": "文件"
+  },
+  "prose": {
+    "image": {
+      "zoom": "放大图片",
+      "description": "图片的放大视图。"
+    },
+    "readMore": "阅读更多：",
+    "required": "必填",
+    "defaultValue": "默认值",
+    "collapsible": {
+      "name": "属性",
+      "open": "显示",
+      "close": "隐藏"
+    },
+    "codeCollapse": {
+      "name": "代码",
+      "open": "展开",
+      "close": "折叠"
+    },
+    "tabs": {
+      "searchPlaceholder": "搜索标签...",
+      "empty": "未找到标签。"
+    },
+    "playground": {
+      "title": "在线演示",
+      "open": "在 {provider} 中打开"
+    }
   }
 }
