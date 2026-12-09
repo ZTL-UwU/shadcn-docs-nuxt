@@ -156,7 +156,11 @@
     },
     "playground": {
       "title": "Playground",
-      "open": "Open in {provider}"
+      "open": "Open in {provider}",
+      "load": "Load interactive preview",
+      "loading": "Loading {provider}…",
+      "description": "Interactive sandbox hosted on {provider}.",
+      "fallbackHint": "Having trouble loading the embed? Open it directly in {provider}."
     }
   }
 }

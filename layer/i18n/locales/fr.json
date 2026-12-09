@@ -15,7 +15,12 @@
       "gpt": "Ouvrir dans ChatGPT",
       "claude": "Ouvrir dans Claude",
       "more": "Plus d'options",
-      "copied": "Copié dans le presse-papiers !"
+      "copied": "Copié dans le presse-papiers !",
+      "linkCopied": "Lien Markdown copié",
+      "mcp": "Copier l'URL du serveur MCP",
+      "mcpCopied": "URL du serveur MCP copiée",
+      "prompt": "Lis {url} afin que je puisse poser des questions à son sujet.",
+      "failed": "Impossible de copier dans le presse-papiers"
     },
     "links": "Communauté",
     "toc": "Sur cette page",
@@ -30,12 +35,38 @@
     "empty": {
       "title": "Page vide",
       "description": "Commencez à écrire du contenu dans {fileLink} pour voir la page prendre forme."
-    }
+    },
+    "surround": "Pages précédente et suivante",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "getStarted": "Commencer"
   },
   "search": {
     "placeholder": "Rechercher...",
     "inputPlaceholder": "Rechercher dans la documentation...",
-    "noResults": "Aucun résultat trouvé."
+    "noResults": "Aucun résultat trouvé.",
+    "title": "Rechercher",
+    "description": "Recherchez dans la documentation ou exécutez une commande.",
+    "button": "Rechercher dans la documentation",
+    "pages": "Pages",
+    "theme": "Thème",
+    "error": "Impossible de charger l'index de recherche.",
+    "navigate": "Naviguer",
+    "select": "Ouvrir",
+    "close": "Fermer"
+  },
+  "header": {
+    "nav": "Navigation principale",
+    "menu": "Afficher le menu",
+    "menuDescription": "Navigation du site",
+    "toggleColorMode": "Changer le thème de couleur"
+  },
+  "nav": {
+    "label": "Documentation",
+    "sections": "Sections"
+  },
+  "footer": {
+    "links": "Pied de page"
   },
   "theme": {
     "title": "Thème",
@@ -45,7 +76,13 @@
     "radius": "Rayon",
     "light": "Clair",
     "dark": "Sombre",
-    "system": "Système"
+    "system": "Système",
+    "mode": "Mode",
+    "reset": "Réinitialiser par défaut",
+    "open": "Personnaliser le thème",
+    "copyCss": "Copier le CSS",
+    "copied": "CSS du thème copié dans le presse-papiers",
+    "copyFailed": "Impossible de copier le CSS du thème"
   },
   "language": {
     "title": "Langue",
@@ -56,12 +93,74 @@
     "copyWordmark": "Copier le wordmark",
     "downloadLogo": "Télécharger le logo",
     "downloadWordmark": "Télécharger le wordmark",
-    "brandAssets": "Brand assets",
+    "brandAssets": "Ressources de marque",
     "logoCopied": "Logo copié",
     "wordmarkCopied": "Wordmark copié",
     "logoDownloaded": "Logo téléchargé",
     "wordmarkDownloaded": "Wordmark téléchargé",
     "copyLogoFailed": "Impossible de copier le logo",
     "copyWordmarkFailed": "Impossible de copier le wordmark"
+  },
+  "banner": {
+    "label": "Annonce",
+    "close": "Fermer l'annonce"
+  },
+  "ads": {
+    "fallback": "Veuillez nous soutenir en désactivant votre bloqueur de publicités.",
+    "label": "Sponsorisé"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Actualités, mises à jour et articles.",
+    "empty": "Aucun article pour le moment.",
+    "readMore": "Lire la suite",
+    "back": "Retour au blog",
+    "previous": "Article plus récent",
+    "next": "Article précédent",
+    "toc": "Sur cette page",
+    "by": "Par {names}"
+  },
+  "mermaid": {
+    "rendering": "Rendu du diagramme…",
+    "error": "Impossible d'afficher ce diagramme :",
+    "label": "Diagramme Mermaid"
+  },
+  "code": {
+    "copy": "Copier le code",
+    "copied": "Copié !",
+    "expand": "Développer",
+    "collapse": "Réduire",
+    "files": "Fichiers"
+  },
+  "prose": {
+    "image": {
+      "zoom": "Agrandir l'image",
+      "description": "Vue agrandie de l'image."
+    },
+    "readMore": "En savoir plus dans",
+    "required": "requis",
+    "defaultValue": "Par défaut",
+    "collapsible": {
+      "name": "propriétés",
+      "open": "Afficher",
+      "close": "Masquer"
+    },
+    "codeCollapse": {
+      "name": "code",
+      "open": "Développer",
+      "close": "Réduire"
+    },
+    "tabs": {
+      "searchPlaceholder": "Rechercher un onglet...",
+      "empty": "Aucun onglet trouvé."
+    },
+    "playground": {
+      "title": "Bac à sable",
+      "open": "Ouvrir dans {provider}",
+      "load": "Charger l'aperçu interactif",
+      "loading": "Chargement de {provider}…",
+      "description": "Bac à sable interactif hébergé sur {provider}.",
+      "fallbackHint": "Un problème lors du chargement ? Ouvrez-le directement dans {provider}."
+    }
   }
 }

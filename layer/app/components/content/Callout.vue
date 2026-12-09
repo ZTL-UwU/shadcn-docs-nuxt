@@ -1,9 +1,8 @@
 <template>
   <component
-    :is="to ? NuxtLink : 'div'"
-    :to="link"
+    :is="to ? AppLink : 'div'"
+    :to="to"
     :target="to ? resolvedTarget : undefined"
-    :rel="to && resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined"
     role="note"
     data-slot="callout"
     :data-color="tone"
@@ -46,9 +45,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 import type { ProseColor } from '../../utils/mdcSlots';
-import { NuxtLink } from '#components';
+import { AppLink } from '#components';
 import { cn } from '../../lib/utils';
-import { proseColorClasses, resolveProseColor, useLocalizedLink } from '../../utils/mdcSlots';
+import { proseColorClasses, resolveProseColor } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   color?: ProseColor;
@@ -67,6 +66,5 @@ const props = withDefaults(defineProps<{
 
 const tone = computed(() => resolveProseColor(props.color));
 const colors = computed(() => proseColorClasses[tone.value]);
-const link = useLocalizedLink(() => props.to);
 const resolvedTarget = computed(() => props.target ?? (props.external ? '_blank' : undefined));
 </script>

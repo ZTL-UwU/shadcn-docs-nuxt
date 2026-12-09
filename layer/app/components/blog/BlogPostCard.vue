@@ -14,6 +14,26 @@
         class="size-full object-cover transition-transform duration-300 group-hover/post:scale-[1.02]"
       >
     </div>
+    <div
+      v-else-if="showFallbackCover"
+      aria-hidden="true"
+      data-slot="blog-post-fallback-cover"
+      class="relative flex aspect-video flex-col justify-between overflow-hidden border-b border-border bg-muted/40 p-5"
+      style="background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px); background-size: 16px 16px;"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-md border border-border bg-background/90 px-2 py-0.5 text-[11px] font-medium text-muted-foreground backdrop-blur-xs">
+          <Icon
+            name="lucide:newspaper"
+            class="size-3"
+          />
+          {{ primaryTag || t('blog.title') }}
+        </span>
+      </div>
+      <p class="line-clamp-2 text-lg leading-snug font-semibold tracking-tight text-foreground/85 transition-colors group-hover/post:text-foreground">
+        {{ post.title }}
+      </p>
+    </div>
 
     <div class="flex flex-1 flex-col gap-3 p-5">
       <BlogDate
@@ -61,9 +81,17 @@
 <script setup lang="ts">
 import type { BlogPost } from '../../types';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   post: BlogPost;
-}>();
+  /** Render a subtle typographic cover when `post.image` is absent so mixed grids stay balanced. */
+  showFallbackCover?: boolean;
+}>(), {
+  showFallbackCover: true,
+});
+
+const { t } = useShadcnDocsI18n();
+
+const primaryTag = computed(() => props.post.tags?.[0]);
 
 // Posts with a `<!-- more -->` divider show the text above it instead of the description.
 const hasExcerpt = computed(() => {

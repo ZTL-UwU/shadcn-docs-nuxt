@@ -267,24 +267,3 @@ export const proseColorClasses: Record<ProseColor, { surface: string; icon: stri
 export function resolveProseColor(color: string | undefined, fallback: ProseColor = 'neutral'): ProseColor {
   return color && color in proseColorClasses ? color as ProseColor : fallback;
 }
-
-/** True for `https://…` and protocol-relative links. */
-export function isExternalLink(to: string | undefined | null): boolean {
-  return /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(to ?? '');
-}
-
-/**
- * Localizes a site-absolute path (`/guide` becomes `/zh-cn/guide` on Chinese
- * pages). Anchors, relative paths, URLs and already-prefixed paths pass through.
- */
-export function useLocalizedLink(to: MaybeRefOrGetter<string | undefined | null>) {
-  const { localePath, locales } = useShadcnDocsI18n();
-  return computed(() => {
-    const href = toValue(to) ?? undefined;
-    if (!href || !href.startsWith('/') || href.startsWith('//')) {
-      return href;
-    }
-    const prefixed = locales.some(locale => href === `/${locale.code}` || (href.startsWith(`/${locale.code}`) && /^[/?#]/.test(href.slice(locale.code.length + 1))));
-    return prefixed ? href : localePath(href);
-  });
-}

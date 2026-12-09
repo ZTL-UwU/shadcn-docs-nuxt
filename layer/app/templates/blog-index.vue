@@ -30,6 +30,7 @@
         v-for="post in posts"
         :key="post.path"
         :post="post"
+        :show-fallback-cover="hasAnyCover"
       />
     </div>
     <p
@@ -82,6 +83,7 @@ const { data } = await useAsyncData(
 
 const intro = computed(() => data.value?.intro ?? null);
 const posts = computed(() => data.value?.posts ?? []);
+const hasAnyCover = computed(() => posts.value.some(post => Boolean(post.image)));
 
 const title = computed(() => intro.value?.title || appConfig.blog?.title || t('blog.title'));
 const description = computed(() => intro.value?.description || appConfig.blog?.description || t('blog.description'));

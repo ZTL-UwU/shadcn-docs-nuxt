@@ -4,10 +4,9 @@
     :variant="variant"
     :size="size"
   >
-    <NuxtLink
-      :to="link"
+    <AppLink
+      :to="to ?? href"
       :target="resolvedTarget"
-      :rel="resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined"
       data-slot="button-link"
       class="align-middle no-underline"
     >
@@ -26,13 +25,11 @@
         data-icon="inline-end"
         aria-hidden="true"
       />
-    </NuxtLink>
+    </AppLink>
   </UiButton>
 </template>
 
 <script setup lang="ts">
-import { useLocalizedLink } from '../../utils/mdcSlots';
-
 const props = withDefaults(defineProps<{
   label?: string;
   to?: string;
@@ -52,6 +49,5 @@ const props = withDefaults(defineProps<{
   size: 'default',
 });
 
-const link = useLocalizedLink(() => props.to ?? props.href);
 const resolvedTarget = computed(() => props.target ?? (props.blank ? '_blank' : undefined));
 </script>

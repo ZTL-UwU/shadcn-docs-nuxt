@@ -15,7 +15,12 @@
       "gpt": "ChatGPTで開く",
       "claude": "Claudeで開く",
       "more": "その他のオプション",
-      "copied": "クリップボードにコピーされました！"
+      "copied": "クリップボードにコピーされました！",
+      "linkCopied": "Markdownリンクをコピーしました",
+      "mcp": "MCPサーバーURLをコピー",
+      "mcpCopied": "MCPサーバーURLをコピーしました",
+      "prompt": "{url} を読んで、内容について質問できるようにしてください。",
+      "failed": "クリップボードへのコピーに失敗しました"
     },
     "links": "コミュニティ",
     "toc": "このページの内容",
@@ -30,12 +35,38 @@
     "empty": {
       "title": "空のページ",
       "description": "{fileLink} に書き始めて、このページが少しずつ形になっていくのを見てみましょう。"
-    }
+    },
+    "surround": "前後のページ",
+    "prev": "前へ",
+    "next": "次へ",
+    "getStarted": "はじめる"
   },
   "search": {
     "placeholder": "検索...",
     "inputPlaceholder": "ドキュメントを検索...",
-    "noResults": "結果が見つかりません。"
+    "noResults": "結果が見つかりません。",
+    "title": "検索",
+    "description": "ドキュメントを検索するか、コマンドを実行します。",
+    "button": "ドキュメントを検索",
+    "pages": "ページ",
+    "theme": "テーマ",
+    "error": "検索インデックスを読み込めませんでした。",
+    "navigate": "移動",
+    "select": "開く",
+    "close": "閉じる"
+  },
+  "header": {
+    "nav": "メインナビゲーション",
+    "menu": "メニューを切り替え",
+    "menuDescription": "サイトナビゲーション",
+    "toggleColorMode": "カラーモードを切り替え"
+  },
+  "nav": {
+    "label": "ドキュメント",
+    "sections": "セクション"
+  },
+  "footer": {
+    "links": "フッター"
   },
   "theme": {
     "title": "テーマ",
@@ -43,9 +74,15 @@
     "description": "ドキュメントのスタイルと色を選択してください。",
     "color": "色",
     "radius": "半径",
-    "light": "明るい",
-    "dark": "暗い",
-    "system": "システム"
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム",
+    "mode": "モード",
+    "reset": "デフォルトに戻す",
+    "open": "テーマをカスタマイズ",
+    "copyCss": "CSSをコピー",
+    "copied": "テーマCSSをクリップボードにコピーしました",
+    "copyFailed": "テーマCSSのコピーに失敗しました"
   },
   "language": {
     "title": "言語",
@@ -63,5 +100,67 @@
     "wordmarkDownloaded": "ワードマークをダウンロードしました",
     "copyLogoFailed": "ロゴのコピーに失敗しました",
     "copyWordmarkFailed": "ワードマークのコピーに失敗しました"
+  },
+  "banner": {
+    "label": "お知らせ",
+    "close": "お知らせを閉じる"
+  },
+  "ads": {
+    "fallback": "広告ブロッカーを無効にしてご支援ください。",
+    "label": "スポンサー"
+  },
+  "blog": {
+    "title": "ブログ",
+    "description": "ニュース、アップデート、記事。",
+    "empty": "まだ記事がありません。",
+    "readMore": "続きを読む",
+    "back": "ブログに戻る",
+    "previous": "新しい記事",
+    "next": "前の記事",
+    "toc": "このページの内容",
+    "by": "著者: {names}"
+  },
+  "mermaid": {
+    "rendering": "図を描画しています…",
+    "error": "この図を描画できませんでした:",
+    "label": "Mermaid 図"
+  },
+  "code": {
+    "copy": "コードをコピー",
+    "copied": "コピーしました！",
+    "expand": "展開",
+    "collapse": "折りたたむ",
+    "files": "ファイル"
+  },
+  "prose": {
+    "image": {
+      "zoom": "画像を拡大",
+      "description": "画像の拡大表示。"
+    },
+    "readMore": "詳しく見る:",
+    "required": "必須",
+    "defaultValue": "デフォルト",
+    "collapsible": {
+      "name": "プロパティ",
+      "open": "表示",
+      "close": "非表示"
+    },
+    "codeCollapse": {
+      "name": "コード",
+      "open": "展開",
+      "close": "折りたたむ"
+    },
+    "tabs": {
+      "searchPlaceholder": "タブを検索...",
+      "empty": "タブが見つかりません。"
+    },
+    "playground": {
+      "title": "プレイグラウンド",
+      "open": "{provider} で開く",
+      "load": "インタラクティブプレビューを読み込む",
+      "loading": "{provider} を読み込み中…",
+      "description": "{provider} でホストされているインタラクティブサンドボックス。",
+      "fallbackHint": "埋め込みの読み込みに問題がありますか？ {provider} で直接開いてください。"
+    }
   }
 }
