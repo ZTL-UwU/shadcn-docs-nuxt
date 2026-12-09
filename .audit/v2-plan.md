@@ -18,6 +18,9 @@ The plan merges two independent drafts: Claude (Opus 5.5) and Gemini 4 Neon (Ant
 - **Docs content is rewritten too.** The en and zh-cn pages are re-authored for the v2 API (new config keys, Docus MDC names, v3 features), using the v1 pages for structure and coverage. Mechanical conversion only covers metadata (`_dir.yml` → `.navigation.yml`, folder moves). The codemod and aliases are for *users'* upgrades, not a shortcut for our own docs.
 - **Enforced in review.** Each phase's review runs `git diff --stat -M50% -C50% --find-copies-harder main...v2`. Any v2 file the diff reports as a copy or rename of a main file (≥50% similar) is sent back unless the reviewer accepts a stated reason. Shared lockfiles, LICENSE, images and static assets are exempt.
 
+
+**Exception: docs content (owner, 2026-12-09).** The owner rejected the re-authored P3 docs as badly written. `docs/content/{en,zh-cn}` is instead v1's `www/content` (en root plus `zhcn/`) restored and **edited in place to match v2**, keeping v1's wording wherever it is still true. New v2-only pages are written in the same voice. The copy check exempts renames from `www/content/` and `www/public/` into `docs/`. The layer and all code are still under the rewrite rule.
+
 ## 0. Decisions (owner, 2026-12-08)
 
 | Topic | Decision |

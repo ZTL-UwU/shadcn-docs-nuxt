@@ -27,6 +27,7 @@ You are implementing part of **shadcn-docs-nuxt v2**: a Nuxt docs theme/layer mo
 - Breaking changes are allowed.
 
 ## REWRITE RULE (strict)
+(Exception: docs-site content. See the plan's "Exception: docs content" paragraph.)
 **Write v2 from the ground up. Never produce v2 files by copying or editing v1 files** (branch `main`, or any older branch or worktree).
 - Treat v1 as a behaviour spec only: read it to list features, props and edge cases, then write new code against the v2 design.
 - shadcn-vue primitives: generate them with the CLI. Never copy them from main's `components/ui`.
