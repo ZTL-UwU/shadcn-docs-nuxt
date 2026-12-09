@@ -176,6 +176,8 @@ async function render() {
       securityLevel: 'strict',
       theme: 'base',
       themeVariables: readThemeVariables(),
+      // Flat shapes, like the rest of the shadcn surfaces.
+      themeCSS: '.node rect, .node polygon, .node circle, .node path, rect.actor { filter: none !important; }',
     });
     const { svg } = await mermaid.render(id, source.value);
     // A newer render (theme change, new code) superseded this one.
@@ -191,9 +193,14 @@ async function render() {
     error.value = cause instanceof Error ? cause.message : String(cause);
     state.value = 'error';
   } finally {
-    // Mermaid leaves its scratch nodes in `<body>` when parsing fails.
-    document.getElementById(id)?.remove();
-    document.getElementById(`d${id}`)?.remove();
+    // Mermaid leaves its scratch nodes in `<body>` when parsing fails. The rendered SVG
+    // carries the same id, so only nodes outside this diagram are removed.
+    for (const scratchId of [id, `d${id}`]) {
+      const node = document.getElementById(scratchId);
+      if (node && !root.value?.contains(node)) {
+        node.remove();
+      }
+    }
   }
 }
 
