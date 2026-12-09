@@ -1,6 +1,6 @@
 <template>
-  <NuxtLink
-    :to="link"
+  <AppLink
+    :to="announcement.to"
     :target="announcement.target"
     data-slot="hero-announcement"
     class="group/announcement inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted"
@@ -17,12 +17,10 @@
       class="size-3.5 text-muted-foreground transition-transform group-hover/announcement:translate-x-0.5"
       aria-hidden="true"
     />
-  </NuxtLink>
+  </AppLink>
 </template>
 
 <script setup lang="ts">
-import { useLocalizedLink } from '../../utils/mdcSlots';
-
 export interface HeroAnnouncementData {
   title: string;
   icon?: string;
@@ -30,7 +28,5 @@ export interface HeroAnnouncementData {
   target?: string;
 }
 
-const props = defineProps<{ announcement: HeroAnnouncementData }>();
-
-const link = useLocalizedLink(() => props.announcement.to);
+defineProps<{ announcement: HeroAnnouncementData }>();
 </script>

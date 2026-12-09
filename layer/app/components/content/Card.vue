@@ -1,9 +1,8 @@
 <template>
   <component
-    :is="to ? NuxtLink : 'div'"
-    :to="link"
+    :is="to ? AppLink : 'div'"
+    :to="to"
     :target="to ? resolvedTarget : undefined"
-    :rel="to && resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined"
     data-slot="prose-card"
     :class="cn(
       'group/card relative my-4 flex flex-col overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10',
@@ -80,9 +79,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 import type { ProseColor } from '../../utils/mdcSlots';
-import { NuxtLink } from '#components';
+import { AppLink } from '#components';
 import { cn } from '../../lib/utils';
-import { isExternalLink, proseColorClasses, resolveProseColor, useLocalizedLink } from '../../utils/mdcSlots';
+import { proseColorClasses, resolveProseColor } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   title?: string;
@@ -103,7 +102,6 @@ const props = withDefaults(defineProps<{
   showLinkIcon: true,
 });
 
-const link = useLocalizedLink(() => props.to);
 const resolvedTarget = computed(() => props.target ?? (isExternalLink(props.to) ? '_blank' : undefined));
 const iconColor = computed(() => props.color ? proseColorClasses[resolveProseColor(props.color)].icon : 'text-foreground');
 </script>

@@ -13,9 +13,9 @@
         aria-hidden="true"
       />
 
-      <NuxtLink
-        v-if="link"
-        :to="link"
+      <AppLink
+        v-if="banner?.to"
+        :to="banner.to"
         :target="banner?.target || undefined"
         class="group inline-flex min-w-0 items-center gap-1.5 font-medium underline-offset-4 hover:underline"
       >
@@ -29,7 +29,7 @@
           name="lucide:arrow-right"
           class="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
         />
-      </NuxtLink>
+      </AppLink>
       <MDC
         v-else
         :value="content"
@@ -57,7 +57,7 @@
 const BANNER_HEIGHT = '2.5rem';
 
 const appConfig = useAppConfig();
-const { t, locale, localePath } = useShadcnDocsI18n();
+const { t, locale } = useShadcnDocsI18n();
 
 const banner = computed(() => appConfig.banner);
 
@@ -70,14 +70,6 @@ const content = computed(() => {
     return value;
   }
   return value[locale.value] ?? Object.values(value)[0] ?? '';
-});
-
-const link = computed(() => {
-  const to = banner.value?.to;
-  if (!to) {
-    return undefined;
-  }
-  return to.startsWith('/') ? localePath(to) : to;
 });
 
 /** FNV-1a, so a new announcement gets a new key and shows again after a dismissal. */
