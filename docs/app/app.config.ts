@@ -183,7 +183,6 @@ export default defineAppConfig({
   toc: {
     enable: true,
     progressBar: true,
-    title: 'On this page',
     bottom: {
       title: '',
       links: [
@@ -232,7 +231,6 @@ export default defineAppConfig({
       disableInDev: true,
       disableInMobile: false,
       fallback: false,
-      fallbackMessage: 'Please support us by disabling your ad blocker.',
       code: 'CW7ITKJN',
       placement: 'shadcn-docs-nuxtvercelapp',
       format: 'cover',
