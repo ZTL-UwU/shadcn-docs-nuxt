@@ -15,7 +15,12 @@
       "gpt": "Open in ChatGPT",
       "claude": "Open in Claude",
       "more": "More options",
-      "copied": "Copied to clipboard!"
+      "copied": "Copied to clipboard!",
+      "linkCopied": "Markdown link copied",
+      "mcp": "Copy MCP server URL",
+      "mcpCopied": "MCP server URL copied",
+      "prompt": "Read {url} so I can ask questions about it.",
+      "failed": "Could not copy to the clipboard"
     },
     "links": "Community",
     "toc": "On this page",
@@ -37,12 +42,38 @@
     },
     "carbonAds": {
       "fallback": "Please support us by disabling your ad blocker."
-    }
+    },
+    "surround": "Previous and next pages",
+    "prev": "Previous",
+    "next": "Next",
+    "getStarted": "Get started"
   },
   "search": {
     "placeholder": "Search...",
     "inputPlaceholder": "Search documentation...",
-    "noResults": "No results found."
+    "noResults": "No results found.",
+    "title": "Search",
+    "description": "Search the documentation or run a command.",
+    "button": "Search documentation",
+    "pages": "Pages",
+    "theme": "Theme",
+    "error": "The search index could not be loaded.",
+    "navigate": "Navigate",
+    "select": "Open",
+    "close": "Close"
+  },
+  "header": {
+    "nav": "Main",
+    "menu": "Toggle menu",
+    "menuDescription": "Site navigation",
+    "toggleColorMode": "Toggle color mode"
+  },
+  "nav": {
+    "label": "Documentation",
+    "sections": "Sections"
+  },
+  "footer": {
+    "links": "Footer"
   },
   "theme": {
     "title": "Theme",
