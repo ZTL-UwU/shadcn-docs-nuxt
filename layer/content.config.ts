@@ -1,34 +1,210 @@
-import { defineCollection, defineContentConfig } from '@nuxt/content';
+import type { DefinedCollection } from '@nuxt/content';
+import { defineCollection, defineContentConfig, property } from '@nuxt/content';
 import { useNuxt } from '@nuxt/kit';
 import { resolve } from 'pathe';
-
-// Placeholder collection for P0. P1 replaces it with the landing, docs and blog
-// collections (one per locale) and the full frontmatter schema.
+import { z } from 'zod';
+import { getLocaleKey, localeUsesPrefix, normalizeLocale } from './utils/locale';
+import { blogFolderExists, docsFolderExists, findLocaleFolder, landingPageExists } from './utils/pages';
 
 interface I18nOptions {
   defaultLocale?: string;
+  strategy?: string;
   locales?: Array<string | { code: string }>;
 }
 
 const { options } = useNuxt();
 const cwd = resolve(options.rootDir, 'content');
 const i18n = (options as { i18n?: false | I18nOptions }).i18n || undefined;
-const localeCodes = (i18n?.locales ?? []).map(locale => typeof locale === 'string' ? locale : locale.code);
+const locales = i18n?.locales;
+const strategy = i18n?.strategy || 'prefix_except_default';
+const defaultLocale = i18n?.defaultLocale
+  ? normalizeLocale(i18n.defaultLocale)
+  : locales?.[0]
+    ? normalizeLocale(typeof locales[0] === 'string' ? locales[0] : locales[0].code)
+    : undefined;
 
-// With `prefix_except_default`, the default locale lives at `/` and the others under `/<code>`.
-const source = localeCodes.length
-  ? localeCodes.map(code => ({
-      cwd,
-      include: `${code}/**`,
-      prefix: code === i18n?.defaultLocale ? '/' : `/${code}`,
-    }))
-  : [{ cwd, include: '**' }];
+const hasLandingPage = landingPageExists(options.rootDir);
+const hasDocsFolder = docsFolderExists(options.rootDir);
+const hasBlogFolder = blogFolderExists(options.rootDir);
 
-export default defineContentConfig({
-  collections: {
-    docs: defineCollection({
-      type: 'page',
-      source,
-    }),
-  },
+const seoSchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  ogImage: property(z.string()).editor({ input: 'media' }).optional(),
+}).catchall(z.unknown()).optional();
+
+const badgeSchema = z.object({
+  value: z.string(),
+  icon: property(z.string()).editor({ input: 'icon' }).optional(),
+  to: z.string().optional(),
+  target: z.string().optional(),
+  type: z.enum(['default', 'info', 'warning', 'success', 'danger', 'lime']).optional(),
+  variant: z.enum(['default', 'secondary', 'destructive', 'outline']).optional(),
+  size: z.enum(['sm', 'md']).optional(),
 });
+
+const authorSchema = z.object({
+  name: z.string(),
+  username: z.string().optional(),
+  avatar: property(z.string()).editor({ input: 'media' }).optional(),
+  to: z.string().optional(),
+  target: z.string().optional(),
+});
+
+const linkSchema = z.object({
+  label: z.string(),
+  icon: property(z.string()).editor({ input: 'icon' }).optional(),
+  to: z.string(),
+  target: z.string().optional(),
+});
+
+function createLandingSchema() {
+  return z.object({
+    seo: seoSchema,
+    sitemap: z.boolean().optional(),
+    modifiedAt: z.string().optional(),
+  });
+}
+
+function createDocsSchema() {
+  return z.object({
+    // Docus standard frontmatter
+    links: z.array(linkSchema).optional(),
+    seo: seoSchema,
+    sitemap: z.boolean().optional(),
+    modifiedAt: z.string().optional(),
+
+    // shadcn-docs-nuxt frontmatter
+    icon: property(z.string()).editor({ input: 'icon' }).optional(),
+    badges: z.array(badgeSchema).optional(),
+    navBadges: z.array(badgeSchema).optional(),
+    navTruncate: z.boolean().optional(),
+    authors: z.array(authorSchema).optional(),
+    aside: z.boolean().optional(),
+    toc: z.boolean().optional(),
+    prevNext: z.boolean().optional(),
+    breadcrumb: z.boolean().optional(),
+    editLink: z.boolean().optional(),
+    fullpage: z.boolean().optional(),
+    collapse: z.boolean().optional(),
+    sidebar: z.object({
+      style: z.enum(['default', 'tree', 'group']).optional(),
+    }).optional(),
+    redirect: z.string().optional(),
+  });
+}
+
+function createBlogSchema() {
+  return z.object({
+    seo: seoSchema,
+    sitemap: z.boolean().optional(),
+    modifiedAt: z.string().optional(),
+    date: z.date().optional(),
+    image: property(z.string()).editor({ input: 'media' }).optional(),
+    authors: z.array(authorSchema).optional(),
+    tags: z.array(z.string()).optional(),
+    excerpt: z.object({
+      type: z.string(),
+      children: z.any(),
+    }).optional(),
+    badges: z.array(badgeSchema).optional(),
+    toc: z.boolean().optional(),
+    prevNext: z.boolean().optional(),
+    breadcrumb: z.boolean().optional(),
+    editLink: z.boolean().optional(),
+  });
+}
+
+const collections: Record<string, DefinedCollection> = {};
+
+if (locales && Array.isArray(locales) && locales.length > 0) {
+  for (const locale of locales) {
+    const code = normalizeLocale(typeof locale === 'string' ? locale : locale.code);
+    const collectionKey = getLocaleKey(code);
+    const dir = findLocaleFolder(options.rootDir, code) || code;
+    const hasLocaleDocs = docsFolderExists(options.rootDir, dir);
+    const hasLocaleBlog = blogFolderExists(options.rootDir, dir);
+
+    const prefixed = localeUsesPrefix(code, defaultLocale, strategy);
+    const localePrefix = prefixed ? `/${code}` : '';
+
+    if (!hasLandingPage) {
+      collections[`landing_${collectionKey}`] = defineCollection({
+        type: 'page',
+        source: {
+          cwd: resolve(cwd, dir),
+          include: 'index.md',
+          prefix: localePrefix || '/',
+        },
+        schema: createLandingSchema(),
+      });
+    }
+
+    collections[`docs_${collectionKey}`] = defineCollection({
+      type: 'page',
+      source: {
+        cwd,
+        // Use `**` (not `**/*`) so `.navigation.yml` files are always included
+        include: hasLocaleDocs ? `${dir}/docs/**` : `${dir}/**`,
+        prefix: hasLocaleDocs ? `${localePrefix}/docs` : (localePrefix || '/'),
+        exclude: [
+          `${dir}/index.md`,
+          ...(hasLocaleBlog ? [`${dir}/blog/**`] : []),
+        ],
+      },
+      schema: createDocsSchema(),
+    });
+
+    if (hasLocaleBlog) {
+      collections[`blog_${collectionKey}`] = defineCollection({
+        type: 'page',
+        source: {
+          cwd,
+          include: `${dir}/blog/**`,
+          prefix: `${localePrefix}/blog`,
+        },
+        schema: createBlogSchema(),
+      });
+    }
+  }
+} else {
+  if (!hasLandingPage) {
+    collections.landing = defineCollection({
+      type: 'page',
+      source: {
+        cwd,
+        include: 'index.md',
+        prefix: '/',
+      },
+      schema: createLandingSchema(),
+    });
+  }
+
+  collections.docs = defineCollection({
+    type: 'page',
+    source: {
+      cwd,
+      include: hasDocsFolder ? 'docs/**' : '**',
+      prefix: hasDocsFolder ? '/docs' : '/',
+      exclude: [
+        'index.md',
+        ...(hasBlogFolder ? ['blog/**'] : []),
+      ],
+    },
+    schema: createDocsSchema(),
+  });
+
+  if (hasBlogFolder) {
+    collections.blog = defineCollection({
+      type: 'page',
+      source: {
+        cwd,
+        include: 'blog/**',
+        prefix: '/blog',
+      },
+      schema: createBlogSchema(),
+    });
+  }
+}
+
+export default defineContentConfig({ collections });

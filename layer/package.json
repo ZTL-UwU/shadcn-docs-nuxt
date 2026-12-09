@@ -28,9 +28,13 @@
     "app",
     "components.json",
     "content.config.ts",
+    "i18n",
     "index.d.ts",
     "modules",
-    "nuxt.config.ts"
+    "nuxt.config.ts",
+    "server",
+    "shared",
+    "utils"
   ],
   "engines": {
     "node": ">=22.22.3"

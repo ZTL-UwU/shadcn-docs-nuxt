@@ -1,12 +1,20 @@
-import { createResolver, extendViteConfig } from '@nuxt/kit';
+import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
+import { getLocaleRedirect, localeUsesPrefix, normalizeLocale } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
 
+interface ShadcnDocsI18nOptions {
+  locales?: Array<string | { code: string }>;
+  defaultLocale?: string;
+  strategy?: string;
+}
+
 export default defineNuxtConfig({
   modules: [
-    resolve('./modules/i18n'),
+    resolve('./modules/config'),
+    resolve('./modules/routing'),
     resolve('./modules/css'),
     '@nuxt/content',
     '@nuxtjs/color-mode',
@@ -26,13 +34,15 @@ export default defineNuxtConfig({
       // Modules list nested deps as `@nuxtjs/mdc > remark-gfm`. Consumers only see the
       // layer, so prefix them with it or Vite cannot pre-bundle them under pnpm.
       // Runs after `modules:done` so the entries `@nuxtjs/mdc` adds are covered too.
-      if (nuxt.options.rootDir === resolve('.'))
+      if (nuxt.options.rootDir === resolve('.')) {
         return;
+      }
       nuxt.hook('modules:done', () => {
         extendViteConfig((config) => {
           const include = config.optimizeDeps?.include;
-          if (!include)
+          if (!include) {
             return;
+          }
           config.optimizeDeps!.include = include.map(id => /^@nuxt(?:js)?\/(?:content|mdc) > /.test(id) ? `shadcn-docs-nuxt > ${id}` : id);
         });
       });
@@ -55,7 +65,15 @@ export default defineNuxtConfig({
     },
     build: {
       markdown: {
+        toc: {
+          depth: 3,
+          searchDepth: 3,
+        },
         highlight: {
+          theme: {
+            default: 'github-light',
+            dark: 'github-dark',
+          },
           langs: ['bash', 'diff', 'json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml'],
         },
         remarkPlugins: {
@@ -66,6 +84,13 @@ export default defineNuxtConfig({
             },
           },
         },
+      },
+    },
+    renderer: {
+      anchorLinks: {
+        h2: true,
+        h3: true,
+        h4: true,
       },
     },
   },
@@ -88,12 +113,64 @@ export default defineNuxtConfig({
     },
   },
 
+  mcp: {
+    llms: false,
+  },
+
   ogImage: {
     zeroRuntime: true,
   },
 
   robots: {
     groups: [{ userAgent: '*', allow: '/' }],
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      failOnError: false,
+      autoSubfolderIndex: false,
+    },
+    externals: {
+      external: ['yaml'],
+    },
+  },
+
+  hooks: {
+    'nitro:config': (nitroConfig) => {
+      const nuxt = useNuxt();
+      const i18nOptions = (nuxt.options as unknown as { i18n?: false | ShadcnDocsI18nOptions }).i18n;
+      const locales: Array<string | { code: string }> | undefined = i18nOptions && typeof i18nOptions === 'object' ? i18nOptions.locales : undefined;
+
+      const routes: string[] = [];
+      nitroConfig.prerender = nitroConfig.prerender || {};
+
+      if (!locales?.length) {
+        routes.push('/');
+      } else {
+        const strategy = i18nOptions && typeof i18nOptions === 'object'
+          ? (i18nOptions.strategy || 'prefix_except_default')
+          : 'prefix_except_default';
+        const localeCodes = locales.map(locale => normalizeLocale(typeof locale === 'string' ? locale : locale.code));
+        const defaultLocale = (i18nOptions && typeof i18nOptions === 'object' && i18nOptions.defaultLocale)
+          ? normalizeLocale(i18nOptions.defaultLocale)
+          : localeCodes[0];
+
+        for (const code of localeCodes) {
+          routes.push(localeUsesPrefix(code, defaultLocale, strategy) ? `/${code}` : '/');
+        }
+
+        nitroConfig.prerender.ignore = nitroConfig.prerender.ignore || [];
+        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, localeCodes, defaultLocale, strategy));
+      }
+
+      nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
+      nitroConfig.prerender.routes.push(...new Set(routes));
+    },
+  },
+
+  experimental: {
+    asyncContext: true,
   },
 
   // With isolated installs (pnpm), consumers cannot resolve the layer's own
