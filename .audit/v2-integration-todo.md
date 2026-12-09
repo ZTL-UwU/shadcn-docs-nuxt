@@ -24,3 +24,9 @@ From the P2B/P2C/P2D cross-track requests:
 - 9 → P3. 10 → P4.
 - Extra: ProseHeading now uses `--docs-scroll-offset` (P2A request). `utils/git.ts` falls back to `git config` so GitHub detection works in linked worktrees (P2A request).
 - Extra → P3: a `playground/app/app.config.ts` exercising header nav, socials, github and toc.bottom (P2A request).
+
+## P2 browser validation (Muse Ember, 2026-12-09) → routing
+- Fixed in e6c85e9: sidebar collapse now persists (localStorage, restored after hydration); an inline head script applies theme cookies before paint; the blog index is in the sitemap; twitter title/description added; focus dimming changed to 0.6.
+- → P3 (config/content): the docs + playground app.config must exercise header nav, socials, github, logo (light/dark), banner (playground) and `toc.carbonAds` fallback (playground). Real landing pages (hero, features) for docs and playground in place of placeholder lists.
+- → P4 polish: mobile header shows no brand (`showTitleInMobile` default?); typing "dark"/"light" in search should surface the Theme commands; blog cards without a cover image look hollow; a local fallback for the playground embeds.
+- Accepted by design: the TOC progress-bar mode highlights every visible section (Docus behaviour). The single-active mode exists when `toc.progressBar` is off.
