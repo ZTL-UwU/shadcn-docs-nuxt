@@ -15,7 +15,12 @@
       "gpt": "在 ChatGPT 中打开",
       "claude": "在 Claude 中打开",
       "more": "更多选项",
-      "copied": "已复制到剪贴板！"
+      "copied": "已复制到剪贴板！",
+      "linkCopied": "已复制 Markdown 链接",
+      "mcp": "复制 MCP 服务器地址",
+      "mcpCopied": "已复制 MCP 服务器地址",
+      "prompt": "请阅读 {url}，以便我就其内容提问。",
+      "failed": "无法复制到剪贴板"
     },
     "links": "社区",
     "toc": "在此页面上",
@@ -37,12 +42,38 @@
     },
     "carbonAds": {
       "fallback": "请通过禁用广告拦截器来支持我们。"
-    }
+    },
+    "surround": "上一页和下一页",
+    "prev": "上一页",
+    "next": "下一页",
+    "getStarted": "开始使用"
   },
   "search": {
     "placeholder": "搜索...",
     "inputPlaceholder": "搜索文档...",
-    "noResults": "没有找到结果。"
+    "noResults": "没有找到结果。",
+    "title": "搜索",
+    "description": "搜索文档或执行命令。",
+    "button": "搜索文档",
+    "pages": "页面",
+    "theme": "主题",
+    "error": "无法加载搜索索引。",
+    "navigate": "切换",
+    "select": "打开",
+    "close": "关闭"
+  },
+  "header": {
+    "nav": "主导航",
+    "menu": "切换菜单",
+    "menuDescription": "站点导航",
+    "toggleColorMode": "切换颜色模式"
+  },
+  "nav": {
+    "label": "文档",
+    "sections": "分区"
+  },
+  "footer": {
+    "links": "页脚"
   },
   "theme": {
     "title": "主题",

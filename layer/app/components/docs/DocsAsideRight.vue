@@ -1,37 +1,24 @@
 <template>
-  <!-- Placeholder TOC: P2A replaces DocsAsideRight with DocsToc (scrollspy) + DocsAsideRightBottom -->
-  <div
-    v-if="links.length"
-    class="space-y-2 text-sm"
+  <aside
     data-slot="docs-aside-right"
+    class="sticky top-(--docs-offset) hidden h-[calc(100svh-var(--docs-offset))] w-48 shrink-0 lg:block xl:w-56"
   >
-    <p class="text-xs font-medium text-foreground">
-      {{ appConfig.toc?.title || t('docs.toc') }}
-    </p>
-    <ul class="space-y-1.5 border-l border-border pl-3 text-xs text-muted-foreground">
-      <li
-        v-for="link in links"
-        :key="link.id"
-      >
-        <a
-          :href="`#${link.id}`"
-          class="block transition-colors hover:text-foreground"
-        >
-          {{ link.text }}
-        </a>
-      </li>
-    </ul>
-  </div>
+    <div class="no-scrollbar flex h-full flex-col gap-6 overflow-y-auto overscroll-contain py-6 lg:py-8">
+      <DocsToc
+        v-if="links.length"
+        :links="links"
+      />
+      <DocsAsideRightBottom :separated="links.length > 0" />
+      <div class="flex-1" />
+      <DocsCarbonAds />
+    </div>
+  </aside>
 </template>
 
 <script setup lang="ts">
-import type { DocsPageBase } from '../../types';
+import type { TocLink } from '@nuxt/content';
 
-const props = defineProps<{
-  page?: DocsPageBase | null;
+defineProps<{
+  links: TocLink[];
 }>();
-
-const appConfig = useAppConfig();
-const { t } = useShadcnDocsI18n();
-const links = computed(() => props.page?.body?.toc?.links ?? []);
 </script>

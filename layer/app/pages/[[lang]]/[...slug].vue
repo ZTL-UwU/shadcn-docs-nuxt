@@ -1,77 +1,75 @@
 <template>
   <div
     v-if="page"
-    class="grid grid-cols-1 gap-8"
-    :class="showToc ? 'xl:grid-cols-[minmax(0,1fr)_220px]' : ''"
+    data-slot="docs-page"
+    :data-docs-aside="showLeftAside ? undefined : 'false'"
+    class="flex items-start gap-8 xl:gap-10"
   >
-    <article class="docs-content min-w-0 space-y-6">
-      <header
-        v-if="page.title || page.description"
-        class="space-y-2 border-b border-border pb-6"
-      >
-        <h1
-          v-if="page.title"
-          class="text-3xl font-semibold tracking-tight text-foreground"
-        >
-          {{ page.title }}
-        </h1>
-        <p
-          v-if="page.description"
-          class="text-base text-muted-foreground"
-        >
-          {{ page.description }}
-        </p>
-      </header>
-
-      <ContentRenderer
-        :value="page"
-        :data="appConfig.docs?.data"
-        class="space-y-4 text-sm leading-7 text-foreground/90"
+    <article
+      class="min-w-0 flex-1 pb-16"
+      :class="isFullpage ? 'pt-8 lg:pt-10' : 'pt-6 lg:pt-8'"
+    >
+      <DocsAsideMobileBar
+        v-if="showToc"
+        :links="tocLinks"
+        class="-mt-6 mb-6"
       />
 
-      <nav
-        v-if="showPrevNext && (surround?.[0] || surround?.[1])"
-        aria-label="Pagination"
-        class="grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-2"
-      >
-        <NuxtLink
-          v-if="surround?.[0]"
-          :to="surround[0].path"
-          class="rounded-lg border border-border p-4 text-left transition-colors hover:bg-muted/50"
-        >
-          <span class="block text-xs text-muted-foreground">Previous</span>
-          <span class="mt-1 block text-sm font-medium text-foreground">{{ surround[0].title }}</span>
-        </NuxtLink>
-        <div v-else />
+      <DocsPageHeader :page="page">
+        <template #links>
+          <LazyDocsPageHeaderLinks
+            :path="page.path"
+            hydrate-on-idle
+          />
+        </template>
+      </DocsPageHeader>
 
-        <NuxtLink
-          v-if="surround?.[1]"
-          :to="surround[1].path"
-          class="rounded-lg border border-border p-4 text-right transition-colors hover:bg-muted/50"
+      <div class="docs-content mt-8">
+        <ContentRenderer
+          :value="page"
+          :data="appConfig.docs?.data"
         >
-          <span class="block text-xs text-muted-foreground">Next</span>
-          <span class="mt-1 block text-sm font-medium text-foreground">{{ surround[1].title }}</span>
-        </NuxtLink>
-      </nav>
+          <template #empty>
+            <UiEmpty class="border">
+              <UiEmptyHeader>
+                <UiEmptyMedia variant="icon">
+                  <Icon name="lucide:file-pen-line" />
+                </UiEmptyMedia>
+                <UiEmptyTitle>{{ t('docs.empty.title') }}</UiEmptyTitle>
+                <UiEmptyDescription>
+                  {{ t('docs.empty.description', { fileLink: sourceFile }) }}
+                </UiEmptyDescription>
+              </UiEmptyHeader>
+            </UiEmpty>
+          </template>
+        </ContentRenderer>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-8">
+        <DocsEditLinks
+          v-if="showEditLink"
+          :page="page"
+        />
+        <LazyDocsSurround
+          v-if="showPrevNext"
+          :surround="surround"
+          hydrate-on-visible
+        />
+      </div>
     </article>
 
-    <aside
+    <DocsAsideRight
       v-if="showToc"
-      class="hidden xl:block"
-    >
-      <div class="sticky top-(--docs-offset) max-h-[calc(100svh-var(--docs-offset))] overflow-y-auto pl-4">
-        <DocsAsideRight :page="page" />
-      </div>
-    </aside>
+      :links="tocLinks"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Collections, ContentNavigationItem } from '@nuxt/content';
+import type { Collections } from '@nuxt/content';
 import type { DocsPageBase } from '../../types';
 import { kebabCase } from 'scule';
 import { withoutTrailingSlash } from 'ufo';
-import { getLocaleKey } from '../../../utils/locale';
 import { findPageBreadcrumbs } from '../../utils/navigation';
 
 definePageMeta({
@@ -80,13 +78,11 @@ definePageMeta({
 
 const route = useRoute();
 const appConfig = useAppConfig();
-const { locale, isEnabled } = useShadcnDocsI18n();
-const navigation = inject<Ref<ContentNavigationItem[] | null | undefined>>('navigation');
+const { t } = useShadcnDocsI18n();
+const navigation = useNavigationTree();
+const collectionName = useDocsCollection();
 
 const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/');
-const collectionName = computed(() =>
-  isEnabled.value ? `docs_${getLocaleKey(locale.value)}` : 'docs',
-);
 
 const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
@@ -99,7 +95,7 @@ const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
     () => `docs-surround:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
     () => queryCollectionItemSurroundings(
-      collectionName.value as keyof Collections,
+      collectionName.value,
       normalizedPath.value,
       { fields: ['description'] },
     ),
@@ -115,18 +111,22 @@ if (!page.value) {
   });
 }
 
+const isFullpage = computed(() => !!page.value?.fullpage);
+const showLeftAside = computed(() => !isFullpage.value && page.value?.aside !== false);
+const tocLinks = computed(() => page.value?.body?.toc?.links ?? []);
 const showToc = computed(() =>
-  !page.value?.fullpage
+  !isFullpage.value
   && page.value?.toc !== false
   && appConfig.toc?.enable !== false
   && route.meta.toc !== false,
 );
-
 const showPrevNext = computed(() => page.value?.prevNext !== false);
+const showEditLink = computed(() => page.value?.editLink !== false);
+const sourceFile = computed(() => page.value ? `content/${page.value.stem}.${page.value.extension}` : '');
 
 const title = computed(() => page.value?.seo?.title || page.value?.title);
 const description = computed(() => page.value?.seo?.description || page.value?.description);
-const breadcrumbs = computed(() => findPageBreadcrumbs(navigation?.value ?? undefined, page.value?.path || ''));
+const breadcrumbs = computed(() => findPageBreadcrumbs(navigation.value ?? undefined, page.value?.path || ''));
 
 useSeo({
   title,

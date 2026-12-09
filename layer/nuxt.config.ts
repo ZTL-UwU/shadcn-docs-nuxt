@@ -114,6 +114,9 @@ export default defineNuxtConfig({
   },
 
   icon: {
+    // Emit the icon CSS in Tailwind's `base` layer so utilities such as
+    // `size-4` or `hidden` on `<Icon>` win over its `width/height: 1em`.
+    cssLayer: 'base',
     clientBundle: {
       scan: true,
     },

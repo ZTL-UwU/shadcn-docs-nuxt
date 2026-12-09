@@ -8,31 +8,33 @@
       color="var(--primary)"
     />
 
+    <AppBanner />
     <AppHeader v-if="$route.meta.header !== false" />
 
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
 
-    <AppFooter v-if="$route.meta.footer !== false" />
+    <LazyAppFooter
+      v-if="$route.meta.footer !== false"
+      hydrate-on-visible
+    />
 
     <ClientOnly>
-      <UiSonner />
+      <AppSearch v-if="appConfig.search?.enable !== false" />
+      <UiToaster />
     </ClientOnly>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { ContentNavigationItem, PageCollections } from '@nuxt/content';
-import { getLocaleKey } from '../utils/locale';
-import { transformNavigation } from './utils/navigation';
 import 'vue-sonner/style.css';
 
 const appConfig = useAppConfig();
 const site = useSiteConfig();
 const colorMode = useColorMode();
 const { forced: forcedColorMode } = useShadcnDocsColorMode();
-const { isEnabled, locale, lang, dir } = useShadcnDocsI18n();
+const { lang, dir } = useShadcnDocsI18n();
 
 const themeCookie = useCookie<string>('shadcn-docs:theme');
 const radiusCookie = useCookie<number>('shadcn-docs:radius');
@@ -79,23 +81,7 @@ useShortcuts(computed(() => {
   };
 }));
 
-const collectionName = computed(() =>
-  isEnabled.value ? `docs_${getLocaleKey(locale.value)}` : 'docs',
-);
-
-const { data: navigation } = await useAsyncData(
-  () => `navigation:${collectionName.value}`,
-  () => queryCollectionNavigation(
-    collectionName.value as keyof PageCollections,
-    ['icon', 'navBadges', 'navTruncate', 'collapse', 'sidebar', 'redirect'] as never[],
-  ),
-  {
-    transform: (data: ContentNavigationItem[]) => transformNavigation(data, isEnabled.value, locale.value),
-    watch: [locale],
-  },
-);
-
-provide('navigation', navigation);
+const navigation = await useDocsNavigation();
 
 const { subNavigationMode } = useSubNavigation(navigation);
 </script>
