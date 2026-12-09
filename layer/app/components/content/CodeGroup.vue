@@ -4,16 +4,13 @@
     data-slot="code-group"
     class="my-6 gap-0 overflow-hidden rounded-xl border border-border bg-muted/40 text-sm"
   >
-    <div class="flex items-center gap-2 border-b border-border pr-1.5">
-      <UiTabsList
-        variant="line"
-        class="h-10! min-w-0 flex-1 justify-start gap-0 overflow-x-auto p-0 px-2 [scrollbar-width:none]"
-      >
+    <div class="flex items-center gap-2 border-b border-border p-1.5">
+      <UiTabsList class="h-auto! min-w-0 flex-1 justify-start gap-1 overflow-x-auto rounded-none bg-transparent p-0 [scrollbar-width:none]">
         <UiTabsTrigger
           v-for="item in items"
           :key="item.value"
           :value="item.value"
-          class="h-full! flex-none rounded-none px-2 text-[0.8125rem] group-data-horizontal/tabs:after:bottom-0"
+          class="h-7! flex-none px-2 text-[0.8125rem] data-active:border-border data-active:shadow-none!"
         >
           <Icon
             v-if="itemIcon(item)"
