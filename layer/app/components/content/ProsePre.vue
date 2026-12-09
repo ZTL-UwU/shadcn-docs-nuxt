@@ -179,29 +179,30 @@ const bodyStyle = computed(() => {
   opacity: 0.6;
 }
 
+/* `!important` beats the dark-mode `.shiki span` background reset in docs.css. */
 .prose-pre .line.highlight,
 .prose-pre .line.highlighted {
-  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent) !important;
   box-shadow: inset 2px 0 0 color-mix(in oklab, var(--foreground) 35%, transparent);
 }
 
 .prose-pre .line.highlighted.error {
-  background: color-mix(in oklab, var(--destructive) 12%, transparent);
+  background: color-mix(in oklab, var(--destructive) 12%, transparent) !important;
   box-shadow: inset 2px 0 0 var(--destructive);
 }
 
 .prose-pre .line.highlighted.warning {
-  background: oklch(0.8 0.16 80 / 0.14);
+  background: oklch(0.8 0.16 80 / 0.14) !important;
   box-shadow: inset 2px 0 0 oklch(0.75 0.16 75);
 }
 
 .prose-pre .line.diff.add {
-  background: oklch(0.72 0.17 150 / 0.14);
+  background: oklch(0.72 0.17 150 / 0.14) !important;
   box-shadow: inset 2px 0 0 oklch(0.65 0.17 150);
 }
 
 .prose-pre .line.diff.remove {
-  background: color-mix(in oklab, var(--destructive) 12%, transparent);
+  background: color-mix(in oklab, var(--destructive) 12%, transparent) !important;
   box-shadow: inset 2px 0 0 var(--destructive);
   opacity: 0.75;
 }
