@@ -68,7 +68,6 @@ badges:
   :field{name="branch" type="string" default-value="main"}[Branch name]
   ::field{name="id" type="string"}
   Repository ID (e.g. for Stackblitz `github-t1vjvm`, for Codesandbox `8hq5qn`)
-
     ::note
     You need to provide either `repo` or `id` prop, but not both.
     ::

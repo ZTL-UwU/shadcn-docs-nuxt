@@ -30,47 +30,47 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="outline"}
-  ::stack
-    ::div{class="p-4"}
+    ::stack
+      ::div{class="p-4"}
+        :code-button{code="pnpm i" variant="outline"}
+      ::
+      ```mdc
       :code-button{code="pnpm i" variant="outline"}
+      ```
     ::
-    ```mdc
-    :code-button{code="pnpm i" variant="outline"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="default"}
-  ::stack
-    ::div{class="p-4"}
+    ::stack
+      ::div{class="p-4"}
+        :code-button{code="pnpm dev" variant="default"}
+      ::
+      ```mdc
       :code-button{code="pnpm dev" variant="default"}
+      ```
     ::
-    ```mdc
-    :code-button{code="pnpm dev" variant="default"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="secondary"}
-  ::stack
-    ::div{class="p-4"}
+    ::stack
+      ::div{class="p-4"}
+        :code-button{code="pnpm lint" variant="secondary"}
+      ::
+      ```mdc
       :code-button{code="pnpm lint" variant="secondary"}
+      ```
     ::
-    ```mdc
-    :code-button{code="pnpm lint" variant="secondary"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="destructive"}
-  ::stack
-    ::div{class="p-4"}
+    ::stack
+      ::div{class="p-4"}
+        :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
+      ::
+      ```mdc
       :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
+      ```
     ::
-    ```mdc
-    :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
-    ```
-  ::
   ::
 ::
 

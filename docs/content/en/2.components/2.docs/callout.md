@@ -149,36 +149,36 @@ badges:
 
 ::stack
   ::div{class="p-4"}
-  ::note
-  Here's some additional information.
+    ::note
+      Here's some additional information.
+    ::
+    ::tip
+      Here's a helpful suggestion.
+    ::
+    ::warning
+      Be careful with this action as it might have unexpected results.
+    ::
+    ::caution
+      This action cannot be undone.
+    ::
   ::
-  ::tip
-  Here's a helpful suggestion.
-  ::
-  ::warning
-  Be careful with this action as it might have unexpected results.
-  ::
-  ::caution
-  This action cannot be undone.
-  ::
-  ::
-  ```mdc
-  ::note
-  Here's some additional information.
-  ::
+```mdc
+::note
+Here's some additional information.
+::
 
-  ::tip
-  Here's a helpful suggestion.
-  ::
+::tip
+Here's a helpful suggestion.
+::
 
-  ::warning
-  Be careful with this action as it might have unexpected results.
-  ::
+::warning
+Be careful with this action as it might have unexpected results.
+::
 
-  ::caution
-  This action cannot be undone.
-  ::
-  ```
+::caution
+This action cannot be undone.
+::
+```
 ::
 
 ## Props

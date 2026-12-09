@@ -36,69 +36,69 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="outline"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Outline]{variant="outline"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Outline]{variant="outline"}
+      ::
+      ```mdc
+      :badge[Outline]{variant="outline"}
+      ```
     ::
-    ```mdc
-    :badge[Outline]{variant="outline"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="secondary"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Secondary]{variant="secondary"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Secondary]{variant="secondary"}
+      ::
+      ```mdc
+      :badge[Secondary]{variant="secondary"}
+      ```
     ::
-    ```mdc
-    :badge[Secondary]{variant="secondary"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="info"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Info]{color="info"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Info]{color="info"}
+      ::
+      ```mdc
+      :badge[Info]{color="info"}
+      ```
     ::
-    ```mdc
-    :badge[Info]{color="info"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="warning"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Warning]{color="warning"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Warning]{color="warning"}
+      ::
+      ```mdc
+      :badge[Warning]{color="warning"}
+      ```
     ::
-    ```mdc
-    :badge[Warning]{color="warning"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="success"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Success]{color="success"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Success]{color="success"}
+      ::
+      ```mdc
+      :badge[Success]{color="success"}
+      ```
     ::
-    ```mdc
-    :badge[Success]{color="success"}
-    ```
-  ::
   ::
 
   ::tabs-item{label="error"}
-  ::stack
-    ::div{class="p-3"}
-    :badge[Error]{color="error"}
+    ::stack
+      ::div{class="p-3"}
+      :badge[Error]{color="error"}
+      ::
+      ```mdc
+      :badge[Error]{color="error"}
+      ```
     ::
-    ```mdc
-    :badge[Error]{color="error"}
-    ```
-  ::
   ::
 ::
 
