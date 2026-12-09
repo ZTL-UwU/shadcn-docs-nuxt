@@ -156,7 +156,11 @@
     },
     "playground": {
       "title": "在线演示",
-      "open": "在 {provider} 中打开"
+      "open": "在 {provider} 中打开",
+      "load": "加载交互式预览",
+      "loading": "正在加载 {provider}…",
+      "description": "由 {provider} 托管的交互式沙盒。",
+      "fallbackHint": "嵌入预览加载遇到问题？请直接在 {provider} 中打开。"
     }
   }
 }

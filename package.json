@@ -19,8 +19,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:content-order": "node scripts/check-content-order.mjs",
+    "lint:locales": "node scripts/check-locales.mjs",
     "typecheck": "pnpm -F shadcn-docs-nuxt typecheck && pnpm -F docs typecheck && pnpm -F playground typecheck",
-    "verify": "pnpm dev:prepare && pnpm lint && pnpm lint:content-order && pnpm typecheck && pnpm docs:build && pnpm playground:build"
+    "verify": "pnpm dev:prepare && pnpm lint && pnpm lint:content-order && pnpm lint:locales && pnpm typecheck && pnpm docs:build && pnpm playground:build"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
