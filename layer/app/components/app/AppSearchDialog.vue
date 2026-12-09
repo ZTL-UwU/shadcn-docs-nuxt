@@ -47,6 +47,7 @@
                 v-for="mode in colorModes"
                 :key="mode.value"
                 :value="`color-mode:${mode.value}`"
+                :data-checked="colorMode.preference === mode.value"
                 @select="setColorMode(mode.value)"
               >
                 <Icon
@@ -54,11 +55,6 @@
                   class="text-muted-foreground"
                 />
                 <span>{{ mode.label }}</span>
-                <Icon
-                  v-if="colorMode.preference === mode.value"
-                  name="lucide:check"
-                  class="ml-auto"
-                />
               </UiCommandItem>
             </UiCommandGroup>
           </template>
@@ -72,6 +68,7 @@
                 v-for="command in matchedThemeCommands"
                 :key="command.id"
                 :value="command.id"
+                :data-checked="command.active"
                 @select="command.onSelect()"
               >
                 <Icon
@@ -85,11 +82,6 @@
                   :style="{ '--swatch-light': command.swatch.light, '--swatch-dark': command.swatch.dark }"
                 />
                 <span class="truncate">{{ command.label }}</span>
-                <Icon
-                  v-if="command.active"
-                  name="lucide:check"
-                  class="ml-auto"
-                />
               </UiCommandItem>
             </UiCommandGroup>
 

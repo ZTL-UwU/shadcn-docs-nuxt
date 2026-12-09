@@ -1,6 +1,6 @@
 <template>
-  <UiSeparator
+  <hr
     data-slot="prose-hr"
-    class="my-8"
-  />
+    class="mt-12 border-border"
+  >
 </template>

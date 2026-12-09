@@ -1,8 +1,5 @@
 <template>
-  <tr
-    data-slot="prose-tr"
-    class="border-b border-border last:border-b-0"
-  >
+  <tr data-slot="prose-tr">
     <slot />
   </tr>
 </template>

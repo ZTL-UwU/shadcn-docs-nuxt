@@ -1,8 +1,17 @@
 <template>
   <ul
     data-slot="prose-ul"
-    class="my-5 ml-6 list-disc marker:text-muted-foreground [&_ol]:my-2 [&_ul]:my-2"
+    :class="cn(
+      'list-disc ps-6 marker:text-muted-foreground [&_ul]:list-[circle] [&_ul_ul]:list-[square]',
+      '[&.contains-task-list]:list-none [&.contains-task-list]:ps-1',
+      proseFlow,
+    )"
   >
     <slot />
   </ul>
 </template>
+
+<script setup lang="ts">
+import { cn } from '../../lib/utils';
+import { proseFlow } from '../../utils/proseFlow';
+</script>

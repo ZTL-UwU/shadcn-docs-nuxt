@@ -2,7 +2,7 @@
   <code
     data-slot="prose-code"
     :class="cn(
-      'relative rounded-md px-[0.3rem] py-[0.2rem] font-mono text-[0.8125rem] break-words outline-none',
+      'relative rounded-[min(calc(var(--radius)*0.6),0.35em)] px-[0.3em] py-[0.125em] font-mono text-[0.85em] break-words outline-none forced-colors:border',
       proseColorClasses[resolveProseColor(color)].soft,
       props.class,
     )"

@@ -1,7 +1,7 @@
 <template>
   <strong
     data-slot="prose-strong"
-    class="font-semibold text-foreground"
+    class="font-semibold"
   >
     <slot />
   </strong>

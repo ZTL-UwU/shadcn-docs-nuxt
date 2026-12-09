@@ -1,8 +1,13 @@
 <template>
   <blockquote
     data-slot="prose-blockquote"
-    class="mt-6 border-l-2 border-border pl-4 text-muted-foreground italic [&>p]:mt-0 [&>p+p]:mt-3"
+    :class="cn('border-s-2 border-border ps-4 [&>:first-child]:mt-0', proseFlow)"
   >
     <slot />
   </blockquote>
 </template>
+
+<script setup lang="ts">
+import { cn } from '../../lib/utils';
+import { proseFlow } from '../../utils/proseFlow';
+</script>

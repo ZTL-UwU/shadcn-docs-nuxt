@@ -4,7 +4,7 @@
       <button
         type="button"
         data-slot="prose-img"
-        class="group/img relative my-6 inline-block max-w-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        class="group/img relative inline-block max-w-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         :aria-label="t('prose.image.zoom')"
       >
         <NuxtImg
@@ -37,7 +37,7 @@
     :alt="alt"
     :width="width"
     :height="height"
-    :class="cn('my-6 inline-block', imageClass)"
+    :class="cn('inline-block', imageClass)"
   />
 </template>
 

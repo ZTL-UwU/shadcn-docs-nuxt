@@ -3,7 +3,7 @@
     :to="href"
     :target="target"
     data-slot="prose-a"
-    class="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+    class="rounded-[0.125em] font-medium underline decoration-current/30 transition-colors outline-none hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   >
     <slot />
     <Icon

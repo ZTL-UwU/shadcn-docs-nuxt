@@ -1,8 +1,13 @@
 <template>
   <ol
     data-slot="prose-ol"
-    class="my-5 ml-6 list-decimal marker:text-muted-foreground [&_ol]:my-2 [&_ul]:my-2"
+    :class="cn('list-decimal ps-6 marker:text-muted-foreground', proseFlow)"
   >
     <slot />
   </ol>
 </template>
+
+<script setup lang="ts">
+import { cn } from '../../lib/utils';
+import { proseFlow } from '../../utils/proseFlow';
+</script>

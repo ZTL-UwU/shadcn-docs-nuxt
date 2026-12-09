@@ -50,6 +50,7 @@
                 v-for="item in items"
                 :key="item.value"
                 :value="item.label"
+                :data-checked="item.value === active"
                 @select="selectFromCombobox(item.value)"
               >
                 <Icon
@@ -58,11 +59,6 @@
                   class="size-4"
                 />
                 {{ item.label }}
-                <Icon
-                  name="lucide:check"
-                  class="ml-auto size-4"
-                  :class="item.value === active ? 'opacity-100' : 'opacity-0'"
-                />
               </UiCommandItem>
             </UiCommandGroup>
           </UiCommandList>

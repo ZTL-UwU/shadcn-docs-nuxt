@@ -1,8 +1,5 @@
 <template>
-  <thead
-    data-slot="prose-thead"
-    class="bg-muted/50"
-  >
+  <thead data-slot="prose-thead">
     <slot />
   </thead>
 </template>
