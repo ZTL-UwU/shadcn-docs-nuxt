@@ -113,6 +113,13 @@ export default defineNuxtConfig({
     },
   },
 
+  fonts: {
+    families: [
+      { name: 'Inter', weights: [400, 500, 600, 700], global: true },
+      { name: 'Noto Sans SC', weights: [400, 700], global: true },
+    ],
+  },
+
   mcp: {
     llms: false,
   },
@@ -125,11 +132,21 @@ export default defineNuxtConfig({
     groups: [{ userAgent: '*', allow: '/' }],
   },
 
+  sitemap: {
+    // Content is the single source of truth so pages with `sitemap: false` stay excluded
+    // and `/sitemap.xml` serves every locale's real pages directly without fabricating missing translations.
+    autoI18n: false,
+    excludeAppSources: true,
+    sources: ['/api/__sitemap__/urls'],
+  },
+
   nitro: {
     prerender: {
       crawlLinks: true,
       failOnError: false,
-      autoSubfolderIndex: false,
+      // Keep subfolder index files (`<route>/index.html`) so Nitro's node-server
+      // serves prerendered HTML (including `zeroRuntime` OG meta tags) directly.
+      autoSubfolderIndex: true,
     },
     externals: {
       external: ['yaml'],
@@ -166,6 +183,7 @@ export default defineNuxtConfig({
 
       nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
       nitroConfig.prerender.routes.push(...new Set(routes));
+      nitroConfig.prerender.routes.push('/openapi.json');
     },
   },
 

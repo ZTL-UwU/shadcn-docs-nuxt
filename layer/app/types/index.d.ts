@@ -74,6 +74,35 @@ export interface SeoOrganization {
   contactPoint?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+export type OgImageTemplateName = 'ShadcnDocs' | 'Docs' | 'Landing' | (string & {});
+
+export interface SeoOgImageOptions {
+  /**
+   * Built-in (`ShadcnDocs`, `Docs`, `Landing`) or custom OG image component name.
+   * @default 'ShadcnDocs'
+   */
+  component?: OgImageTemplateName;
+  /**
+   * Color scheme used by the `ShadcnDocs` OG image template.
+   * @default 'light'
+   */
+  colorMode?: 'light' | 'dark';
+}
+
+export type SeoOgImageConfig = SeoOgImageOptions | string | false;
+
+export interface SeoSchemaConfig {
+  type?: 'SoftwareApplication' | 'Product' | 'Organization' | 'Person';
+  sameAs?: string[];
+  applicationCategory?: string;
+  operatingSystem?: string;
+  price?: number;
+  priceCurrency?: string;
+  organization?: SeoOrganization & {
+    parentOrganization?: SeoOrganization;
+  };
+}
+
 export interface DocsPageBase {
   id: string;
   path: string;
@@ -156,17 +185,8 @@ export interface ShadcnDocsAppConfig {
     titleTemplate: string;
     title: string;
     description: string;
-    schema?: {
-      type?: 'SoftwareApplication' | 'Product' | 'Organization' | 'Person';
-      sameAs?: string[];
-      applicationCategory?: string;
-      operatingSystem?: string;
-      price?: number;
-      priceCurrency?: string;
-      organization?: SeoOrganization & {
-        parentOrganization?: SeoOrganization;
-      };
-    };
+    ogImage?: SeoOgImageConfig;
+    schema?: SeoSchemaConfig;
   };
   header: {
     title: string;
