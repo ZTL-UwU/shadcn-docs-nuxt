@@ -36,13 +36,6 @@
       "title": "空页面",
       "description": "开始在 {fileLink} 中书写，让这个页面慢慢成型。"
     },
-    "mermaid": {
-      "error": "Mermaid 图表错误：",
-      "rendering": "正在渲染图表"
-    },
-    "carbonAds": {
-      "fallback": "请通过禁用广告拦截器来支持我们。"
-    },
     "surround": "上一页和下一页",
     "prev": "上一页",
     "next": "下一页",

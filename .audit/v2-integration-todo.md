@@ -11,3 +11,16 @@ From the P2B/P2C/P2D cross-track requests:
 8. Build: the Mermaid lazy chunks trigger vite's >500 kB warning. Raise `build.chunkSizeWarningLimit` or accept it.
 9. P3: fill in `seo.schema` in the docs site's app.config (P2C request).
 10. P4: fill the 10 non-en/zh UI locale files with the keys added in P2.
+
+## Status after the P2A merge (2026-12-09)
+- 1 done: P2A mounts `UiToaster`.
+- 2 done: dropped the dark `background-color !important` from `.shiki span`.
+- 3 done: P2A removed `space-y-4`.
+- 4 done: P2A did the mounts and removed the neutral block. The orchestrator switched `app.vue`/`error.vue` to `useThemes().htmlAttrs`.
+- 5 done: removed `docs.mermaid`/`docs.carbonAds` from all 12 locales.
+- 6 open (low): ProseA `useLocalizedLink` vs P2A's `AppLink`. Unify in P4 polish.
+- 7 done: P2D already passes `publishedAt`.
+- 8 accepted: the >500 kB warning is Mermaid's lazy chunks only. **P4 perf:** the docs entry chunk is 502 kB raw / 178 kB gzip; investigate.
+- 9 → P3. 10 → P4.
+- Extra: ProseHeading now uses `--docs-scroll-offset` (P2A request). `utils/git.ts` falls back to `git config` so GitHub detection works in linked worktrees (P2A request).
+- Extra → P3: a `playground/app/app.config.ts` exercising header nav, socials, github and toc.bottom (P2A request).

@@ -30,13 +30,6 @@
     "empty": {
       "title": "빈 페이지",
       "description": "{fileLink}에서 글쓰기를 시작하면 이 페이지가 서서히 형태를 갖춰갑니다."
-    },
-    "mermaid": {
-      "error": "Mermaid 차트 오류: ",
-      "rendering": "차트 렌더링 중"
-    },
-    "carbonAds": {
-      "fallback": "광고 차단기를 꺼서 저희를 지원해 주세요."
     }
   },
   "search": {

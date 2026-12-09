@@ -30,13 +30,6 @@
     "empty": {
       "title": "空頁面",
       "description": "開始在 {fileLink} 中書寫，讓這個頁面慢慢成型。"
-    },
-    "mermaid": {
-      "error": "Mermaid 圖表錯誤：",
-      "rendering": "正在渲染圖表"
-    },
-    "carbonAds": {
-      "fallback": "請通過禁用廣告攔截器來支持我們。"
     }
   },
   "search": {

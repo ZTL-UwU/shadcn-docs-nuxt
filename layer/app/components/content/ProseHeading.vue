@@ -3,7 +3,7 @@
     :is="`h${level}`"
     :id="id"
     :data-slot="`prose-h${level}`"
-    :class="cn('group/heading relative scroll-mt-[calc(var(--docs-offset)+1.5rem)] text-foreground', levelClasses[level])"
+    :class="cn('group/heading relative scroll-mt-(--docs-scroll-offset) text-foreground', levelClasses[level])"
   >
     <a
       v-if="showAnchor"

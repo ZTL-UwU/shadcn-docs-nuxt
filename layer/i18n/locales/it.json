@@ -30,13 +30,6 @@
     "empty": {
       "title": "Pagina vuota",
       "description": "Inizia a scrivere in {fileLink} per vedere questa pagina prendere forma."
-    },
-    "mermaid": {
-      "error": "Errore nel grafico Mermaid: ",
-      "rendering": "Rendering del grafico"
-    },
-    "carbonAds": {
-      "fallback": "Per favore sostienici disabilitando il tuo ad blocker."
     }
   },
   "search": {

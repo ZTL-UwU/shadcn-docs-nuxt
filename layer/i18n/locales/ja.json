@@ -30,13 +30,6 @@
     "empty": {
       "title": "空のページ",
       "description": "{fileLink} に書き始めて、このページが少しずつ形になっていくのを見てみましょう。"
-    },
-    "mermaid": {
-      "error": "Mermaid チャートエラー：",
-      "rendering": "チャートをレンダリングしています"
-    },
-    "carbonAds": {
-      "fallback": "広告ブロッカーを無効にしてサポートしてください。"
     }
   },
   "search": {

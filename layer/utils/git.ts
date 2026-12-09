@@ -52,7 +52,15 @@ export async function getLocalGitInfo(rootDir: string): Promise<GitInfo | undefi
 async function getLocalGitRemote(dir: string): Promise<string | undefined> {
   try {
     const parsed = await readGitConfig(dir);
-    return parsed?.remote?.origin?.url;
+    if (parsed?.remote?.origin?.url) {
+      return parsed.remote.origin.url;
+    }
+  } catch {}
+
+  // `readGitConfig` only understands a `.git` directory. Linked worktrees and
+  // submodules have a `.git` file instead, so ask git itself.
+  try {
+    return execSync('git config --get remote.origin.url', { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || undefined;
   } catch {
     return undefined;
   }

@@ -36,13 +36,6 @@
       "title": "Empty page",
       "description": "Start writing in {fileLink} to see this page taking shape."
     },
-    "mermaid": {
-      "error": "Mermaid Chart Error: ",
-      "rendering": "Rendering Chart"
-    },
-    "carbonAds": {
-      "fallback": "Please support us by disabling your ad blocker."
-    },
     "surround": "Previous and next pages",
     "prev": "Previous",
     "next": "Next",

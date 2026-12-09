@@ -36,10 +36,7 @@ const colorMode = useColorMode();
 const { forced: forcedColorMode } = useShadcnDocsColorMode();
 const { lang, dir } = useShadcnDocsI18n();
 
-const themeCookie = useCookie<string>('shadcn-docs:theme');
-const radiusCookie = useCookie<number>('shadcn-docs:radius');
-const activeTheme = computed(() => themeCookie.value || appConfig.theme?.color || 'neutral');
-const activeRadius = computed(() => radiusCookie.value ?? appConfig.theme?.radius ?? 0.625);
+const { htmlAttrs: themeAttrs } = useThemes();
 const favicon = computed(() => appConfig.header?.logo?.favicon || '/favicon.ico');
 
 useHead({
@@ -52,8 +49,7 @@ useHead({
   htmlAttrs: {
     lang,
     dir,
-    'data-theme': activeTheme,
-    'style': computed(() => `--radius: ${activeRadius.value}rem;`),
+    ...themeAttrs,
   },
 });
 
