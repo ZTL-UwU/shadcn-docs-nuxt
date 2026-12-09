@@ -3,22 +3,22 @@
     data-slot="code-collapse"
     :data-state="open ? 'open' : 'closed'"
     :class="cn(
-      'relative my-6 [&>[data-slot=code-block]]:my-0 [&>[data-slot=code-block]]:rounded-b-none [&>[data-slot=code-block]]:border-b-0',
-      !open && '[&_[data-slot=code-body]]:max-h-48 [&_[data-slot=code-body]]:overflow-hidden',
+      'relative my-6 [&>[data-slot=code-block]]:my-0',
+      open
+        ? '[&_[data-slot=code-body]]:pb-14'
+        : '[&_[data-slot=code-body]]:max-h-48 [&_[data-slot=code-body]]:overflow-hidden',
     )"
   >
     <slot />
-    <div class="relative flex justify-center rounded-b-xl border border-border bg-muted/40 p-1.5">
-      <div
-        v-if="!open"
-        class="pointer-events-none absolute inset-x-px bottom-full h-16 bg-linear-to-t from-muted to-transparent"
-        aria-hidden="true"
-      />
+    <div
+      class="pointer-events-none absolute inset-x-px bottom-px z-10 flex h-16 items-center justify-center rounded-b-xl"
+      :class="!open && 'bg-linear-to-t from-muted to-transparent'"
+    >
       <UiButton
         type="button"
-        variant="ghost"
-        size="xs"
-        class="text-muted-foreground"
+        variant="outline"
+        size="sm"
+        class="pointer-events-auto"
         :aria-expanded="open"
         @click="open = !open"
       >
