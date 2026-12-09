@@ -30,3 +30,14 @@ From the P2B/P2C/P2D cross-track requests:
 - → P3 (config/content): the docs + playground app.config must exercise header nav, socials, github, logo (light/dark), banner (playground) and `toc.carbonAds` fallback (playground). Real landing pages (hero, features) for docs and playground in place of placeholder lists.
 - → P4 polish: mobile header shows no brand (`showTitleInMobile` default?); typing "dark"/"light" in search should surface the Theme commands; blog cards without a cover image look hollow; a local fallback for the playground embeds.
 - Accepted by design: the TOC progress-bar mode highlights every visible section (Docus behaviour). The single-active mode exists when `toc.progressBar` is off.
+
+## P3 browser validation (Muse Ember, 2026-12-09)
+- Results: 120/120 sitemap URLs 200 with 0 console errors, 0 broken links; sidebar order, en/zh-cn parity, `/zhcn` 301s and SEO all pass.
+- Fixed in 2970e18:
+  - Edit links for the unprefixed default locale were missing `en/`. Locales now carry `contentDir` in public runtime config.
+  - `/` hydrated in Chinese after a zh-cn visit (the `i18n_redirected` cookie). `detectBrowserLanguage` now defaults to false unless the strategy is `prefix`.
+  - The Carbon fallback now shows when no ad renders.
+  - Two MDC content bugs fixed.
+- Open (low):
+  - TOC entries flatten inline code in headings, e.g. `::code-preview` shows as plain text.
+  - The landing install pill truncates at 390px (the copy button still works).
