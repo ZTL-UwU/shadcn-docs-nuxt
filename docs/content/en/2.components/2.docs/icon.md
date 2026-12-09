@@ -7,11 +7,11 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Icon.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/SmartIcon.vue
     target: _blank
 ---
 
-::alert{to="https://github.com/nuxt-modules/icon" target="_blank"}
+::callout{to="https://github.com/nuxt-modules/icon" target="_blank"}
 The icon component uses **Nuxt Icon** under the hood. Check out the usage guide from Nuxt Icon.
 ::
 
@@ -39,13 +39,13 @@ If you want to use other icons, it is highly recommended to install them locally
 npm i -D @iconify-json/collection-name
 ```
 
-`@iconify-json/lucide` and `@iconify-json/vscode-icons` are installed by default.
+`@iconify-json/lucide`, `@iconify-json/vscode-icons` and `@iconify-json/simple-icons` are installed by default.
 
 ### Smart Icon
 
 :badge[0.5.3]{variant="outline"}
 
-You can put iconify icons, emojis and urls in `smart-icon`. Smart icon will render them automatically.
+You can put iconify icons, emojis and urls in `smart-icon`. Smart icon will render them automatically. In v2, `:icon` is an alias to `:smart-icon`, so it accepts all three too.
 
 ::stack
 ::div{class="p-4"}

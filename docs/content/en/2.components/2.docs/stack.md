@@ -4,7 +4,7 @@ icon: lucide:rows-3
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Stack.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Stack.vue
     target: _blank
   - value: 0.6.2
 ---
@@ -26,7 +26,7 @@ badges:
 
   ## Using the starter template
   ```
-  :pm-x{command="nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter"}
+  :pm-x{command="create-shadcn-docs my-docs"}
   :read-more{title="Installation" to="/getting-started/installation"}
   ::card
   ---
@@ -51,7 +51,7 @@ badges:
 
   ## Using the starter template
   ```
-  :pm-x{command="nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter"}
+  :pm-x{command="create-shadcn-docs my-docs"}
   :read-more{title="Installation" to="/getting-started/installation"}
   ::card
   ---
@@ -68,7 +68,6 @@ Stackable components:
 
 - `div`
 - Code Blocks
-- `alert`
 - `callout`
 - `read-more`
 - `code-group`

@@ -5,7 +5,7 @@ badges:
   - value: 0.8.17
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeTree.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeTree.vue
     target: _blank
 ---
 
@@ -316,7 +316,8 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 ## Props
 
 ::field-group
-  :field{name="defaultValue"}[Default open file]
+  :field{name="defaultValue" type="string"}[Default open file]
   :field{name="title" type="string"}[Code tree title]
   :field{name="height" type="number" default-value="400"}
+  :field{name="expandAll" type="boolean" default-value="false"}[Expand every folder instead of the path to the open file]
 ::

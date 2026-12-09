@@ -7,7 +7,7 @@ navBadges:
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeButton.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeButton.vue
     target: _blank
   - value: 1.2.1
 ---
@@ -29,7 +29,8 @@ badges:
 ### Variants
 
 ::tabs{variant="line"}
-  ::stack{label="outline"}
+  ::tabs-item{label="outline"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm i" variant="outline"}
     ::
@@ -37,8 +38,10 @@ badges:
     :code-button{code="pnpm i" variant="outline"}
     ```
   ::
+  ::
 
-  ::stack{label="default"}
+  ::tabs-item{label="default"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm dev" variant="default"}
     ::
@@ -46,8 +49,10 @@ badges:
     :code-button{code="pnpm dev" variant="default"}
     ```
   ::
+  ::
 
-  ::stack{label="secondary"}
+  ::tabs-item{label="secondary"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="pnpm lint" variant="secondary"}
     ::
@@ -55,14 +60,17 @@ badges:
     :code-button{code="pnpm lint" variant="secondary"}
     ```
   ::
+  ::
 
-  ::stack{label="destructive"}
+  ::tabs-item{label="destructive"}
+  ::stack
     ::div{class="p-4"}
       :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
     ::
     ```mdc
     :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
     ```
+  ::
   ::
 ::
 
@@ -83,7 +91,7 @@ badges:
 ::field-group
   :field{name="code" type="string"}[Code content to copy]
   :field{name="icon" type="string"}[Icon displayed before code]
-  :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline'" default-value="'outline'"}[Button variant]
-  :field{name="width" type="number"}[Button width in pixels]
+  :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline' | 'ghost'" default-value="'outline'"}[Button variant]
+  :field{name="width" type="number | string"}[Button width in pixels, or any CSS width]
   :field{name="copyIcon" type="string" default-value="'lucide:copy'"}[Icon shown before copying]
 ::

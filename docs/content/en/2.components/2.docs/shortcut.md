@@ -2,35 +2,22 @@
 title: Shortcut
 icon: lucide:keyboard
 badges:
-  - value: Nuxt UI Pro
-    to: https://ui.nuxt.com/pro/prose/shortcut
-    target: _blank
+  - value: Deprecated
+    type: warning
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Shortcut.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Shortcut.vue
     target: _blank
-  - value: 0.6.3
 ---
 
-## Usage
-
-::stack
-::div{class="p-4"}
-  :shortcut{value="meta"} :shortcut{value="K"} :br
-  :shortcut{value="xs" size="xs"} :shortcut{value="sm"} :shortcut{value="md" size="md"}
+::callout{to="/components/docs/kbd"}
+`:shortcut`{lang="mdc"} is a deprecated alias to `:kbd`{lang="mdc"}. It still renders, and prints a warning in development.
 ::
+
 ```mdc
+<!-- v1 -->
 :shortcut{value="meta"} :shortcut{value="K"}
 
-:shortcut{value="xs" size="xs"} :shortcut{value="sm"} :shortcut{value="md" size="md"}
+<!-- v2 -->
+:kbd{value="meta"} :kbd{value="K"}
 ```
-::
-
-You can put `meta` in the `value` field to automatically display either :shortcut{value="⌘"} or :shortcut{value="Ctrl"} based on the platform.
-
-## Props
-
-::field-group
-  :field{name="value" type="string"}[Text in the shortcut]
-  :field{name="size" type="'xs' | 'sm' | 'md'" default-value="'sm'"}
-::

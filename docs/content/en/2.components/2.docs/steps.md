@@ -4,7 +4,7 @@ icon: lucide:arrow-down-0-1
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Steps.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Steps.vue
     target: _blank
 ---
 
@@ -16,17 +16,17 @@ badges:
       ### Get Starter Template
       ::code-group
         ```bash [npm]
-        npx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        npx create-shadcn-docs my-docs
         ```
         ```bash [pnpm]
-        pnpm dlx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        pnpm create shadcn-docs my-docs
         ```
         ```bash [bun]
-        bunx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+        bun create shadcn-docs my-docs
         ```
       ::
-      ::alert
-      Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/ZTL-UwU/shadcn-docs-nuxt-starter).
+      ::note
+      Add `--template i18n` for a multilingual starter.
       ::
       ### Install Dependencies
       ::code-group
@@ -59,17 +59,17 @@ badges:
     ### Get Starter Template
     ::code-group
       ```bash [npm]
-      npx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      npx create-shadcn-docs my-docs
       ```
       ```bash [pnpm]
-      pnpm dlx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      pnpm create shadcn-docs my-docs
       ```
       ```bash [bun]
-      bunx nuxi@latest init <project-name> -t github:ZTL-UwU/shadcn-docs-nuxt-starter
+      bun create shadcn-docs my-docs
       ```
     ::
-    ::alert
-    Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/ZTL-UwU/shadcn-docs-nuxt-starter).
+    ::note
+    Add `--template i18n` for a multilingual starter.
     ::
     ### Install Dependencies
     ::code-group
@@ -113,7 +113,7 @@ badges:
 
       ##### Available Headings
 
-      `h1` through `h6`. Defaults to `h3`.
+      `h2` through `h6`. Defaults to `h3`.
     ::
   ::
   ```mdc
@@ -126,11 +126,11 @@ badges:
 
     ##### Available Headings
 
-    `h1` through `h6`. Defaults to `h3`.
+    `h2` through `h6`. Defaults to `h3`.
   ::
   ```
 ::
 
 ## Props
 
-:field{name="level" type="number"}[Specify the level of headings to use]
+:field{name="level" type="2 | 3 | 4 | 5 | 6" default-value="3"}[Specify the level of headings to use]

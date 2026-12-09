@@ -5,14 +5,14 @@ description: ''
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/PmInstall.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/PmInstall.vue
     target: _blank
   - value: 0.8.0
 ---
 
 ## Usage
 
-The package managers shown can be configured in [`main.pm`](/api/configuration/shadcn-docs#main).
+The package managers shown can be configured in [`prose.pm`](/api/configuration/shadcn-docs#prose).
 
 ### Install
 

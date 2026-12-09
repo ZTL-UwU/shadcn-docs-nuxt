@@ -7,16 +7,18 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Tabs.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Tabs.vue
     target: _blank
 ---
 
 ## Usage
 
+Each tab is a `::tabs-item`{lang="mdc"} with a `label` (and an optional `icon`), or a code block, which uses its file name as the label.
+
 ::stack
   ::div{class="p-4"}
     ::tabs
-      ::div{label="PostgreSQL" icon="lucide:database"}
+      ::tabs-item{label="PostgreSQL" icon="lucide:database"}
       ### PostgreSQL column types
 
       ```ts
@@ -27,7 +29,7 @@ badges:
       });
       ```
       ::
-      ::div{label="MySQL"}
+      ::tabs-item{label="MySQL"}
       ### MySQL column types
 
       ```ts
@@ -38,7 +40,7 @@ badges:
       });
       ```
       ::
-      ::div{label="SQLite"}
+      ::tabs-item{label="SQLite"}
       ### SQLite column types
 
       ```ts
@@ -59,7 +61,7 @@ badges:
   ::
   ```mdc height=300
   ::tabs
-    ::div{label="PostgreSQL" icon="lucide:database"}
+    ::tabs-item{label="PostgreSQL" icon="lucide:database"}
     ### PostgreSQL column types
 
     ```ts
@@ -70,7 +72,7 @@ badges:
     });
     ```
     ::
-    ::div{label="MySQL"}
+    ::tabs-item{label="MySQL"}
     ### MySQL column types
 
     ```ts
@@ -81,7 +83,7 @@ badges:
     });
     ```
     ::
-    ::div{label="SQLite"}
+    ::tabs-item{label="SQLite"}
     ### SQLite column types
 
     ```ts
@@ -107,10 +109,10 @@ badges:
 ::stack
   ::div{class="p-4"}
     ::tabs{variant="card"}
-      ::div{label="Card Tab"}
+      ::tabs-item{label="Card Tab"}
       ### This is a card-style tab
       ::
-      ::div{label="Tab 2" icon="lucide:atom"}
+      ::tabs-item{label="Tab 2" icon="lucide:atom"}
       This is Tab #2
       ::
       ```ts [Code Tab]
@@ -120,10 +122,10 @@ badges:
   ::
   ```mdc
   ::tabs{variant="card"}
-    ::div{label="Card Tab"}
+    ::tabs-item{label="Card Tab"}
     ### This is a card-style tab
     ::
-    ::div{label="Tab 2" icon="lucide:atom"}
+    ::tabs-item{label="Tab 2" icon="lucide:atom"}
     This is Tab #2
     ::
     ```ts [Code Tab]
@@ -139,10 +141,10 @@ badges:
 ::stack
   ::div{class="p-4"}
     ::tabs{variant="line"}
-      ::div{label="Preview" class="border flex min-h-[200px] w-full justify-center p-10 items-center rounded-lg shadow-xs"}
+      ::tabs-item{label="Preview" class="border flex min-h-[200px] w-full justify-center p-10 items-center rounded-lg shadow-xs"}
         :badge[Badge]
       ::
-      ::div{label="Code"}
+      ::tabs-item{label="Code"}
         ```tsx
         import { Badge } from "@/components/ui/badge"
 
@@ -155,10 +157,10 @@ badges:
   ::
   ```mdc
   ::tabs{variant="line"}
-    ::div{label="Preview" class="border flex min-h-[200px] w-full justify-center p-10 items-center rounded-lg shadow-xs"}
+    ::tabs-item{label="Preview" class="border flex min-h-[200px] w-full justify-center p-10 items-center rounded-lg shadow-xs"}
       :badge[Badge]
     ::
-    ::div{label="Code"}
+    ::tabs-item{label="Code"}
       ```tsx
       import { Badge } from "@/components/ui/badge"
 
@@ -177,7 +179,7 @@ badges:
 ::stack
   ::div{class="p-4"}
     ::tabs{variant="combobox" search-placeholder="Search database..." search-empty="No database found."}
-      ::div{label="PostgreSQL"}
+      ::tabs-item{label="PostgreSQL"}
       ### PostgreSQL column types
 
       ```ts
@@ -188,7 +190,7 @@ badges:
       });
       ```
       ::
-      ::div{label="MySQL"}
+      ::tabs-item{label="MySQL"}
       ### MySQL column types
 
       ```ts
@@ -199,7 +201,7 @@ badges:
       });
       ```
       ::
-      ::div{label="SQLite"}
+      ::tabs-item{label="SQLite"}
       ### SQLite column types
 
       ```ts
@@ -220,7 +222,7 @@ badges:
   ::
   ```mdc height=300
   ::tabs{variant="combobox" search-placeholder="Search database..." search-empty="No database found."}
-    ::div{label="PostgreSQL"}
+    ::tabs-item{label="PostgreSQL"}
     ### PostgreSQL column types
 
     ```ts
@@ -231,7 +233,7 @@ badges:
     });
     ```
     ::
-    ::div{label="MySQL"}
+    ::tabs-item{label="MySQL"}
     ### MySQL column types
 
     ```ts
@@ -242,7 +244,7 @@ badges:
     });
     ```
     ::
-    ::div{label="SQLite"}
+    ::tabs-item{label="SQLite"}
     ### SQLite column types
 
     ```ts
@@ -272,7 +274,7 @@ badges:
   ::div{class="p-4 md:p-8"}
     #### Scope 1
     ::tabs{variant="card" sync="your-scope-name"}
-      ::div{label="Card Tab"}
+      ::tabs-item{label="Card Tab"}
       ### This is a card-style tab
       ::
       ```ts [Code Tab]
@@ -280,10 +282,10 @@ badges:
       ```
     ::
     ::tabs{variant="card" sync="your-scope-name"}
-      ::div{label="Card Tab"}
+      ::tabs-item{label="Card Tab"}
       ### This is a card-style tab
       ::
-      ::div{label="Tab 2" icon="lucide:atom"}
+      ::tabs-item{label="Tab 2" icon="lucide:atom"}
       This is Tab #2
       ::
       ```ts [Code Tab]
@@ -293,10 +295,10 @@ badges:
 
     #### Scope 2
     ::tabs{variant="line" sync="scope2"}
-      ::div{label="Card Tab"}
+      ::tabs-item{label="Card Tab"}
       ### This is a card-style tab
       ::
-      ::div{label="Tab 2" icon="lucide:atom"}
+      ::tabs-item{label="Tab 2" icon="lucide:atom"}
       This is Tab #2
       ::
       ```ts [Code Tab]
@@ -304,10 +306,10 @@ badges:
       ```
     ::
     ::tabs{variant="separate" sync="scope2"}
-      ::div{label="Card Tab"}
+      ::tabs-item{label="Card Tab"}
       ### This is a card-style tab
       ::
-      ::div{label="Tab 2" icon="lucide:atom"}
+      ::tabs-item{label="Tab 2" icon="lucide:atom"}
       This is Tab #2
       ::
       ```ts [Code Tab]
@@ -318,7 +320,7 @@ badges:
   ```mdc height=400
   #### Scope 1
   ::tabs{variant="card" sync="your-scope-name"}
-    ::div{label="Card Tab"}
+    ::tabs-item{label="Card Tab"}
     ### This is a card-style tab
     ::
     ```ts [Code Tab]
@@ -326,10 +328,10 @@ badges:
     ```
   ::
   ::tabs{variant="card" sync="your-scope-name"}
-    ::div{label="Card Tab"}
+    ::tabs-item{label="Card Tab"}
     ### This is a card-style tab
     ::
-    ::div{label="Tab 2" icon="lucide:atom"}
+    ::tabs-item{label="Tab 2" icon="lucide:atom"}
     This is Tab #2
     ::
     ```ts [Code Tab]
@@ -339,10 +341,10 @@ badges:
 
   #### Scope 2
   ::tabs{variant="line" sync="scope2"}
-    ::div{label="Card Tab"}
+    ::tabs-item{label="Card Tab"}
     ### This is a card-style tab
     ::
-    ::div{label="Tab 2" icon="lucide:atom"}
+    ::tabs-item{label="Tab 2" icon="lucide:atom"}
     This is Tab #2
     ::
     ```ts [Code Tab]
@@ -350,10 +352,10 @@ badges:
     ```
   ::
   ::tabs{variant="separate" sync="scope2"}
-    ::div{label="Card Tab"}
+    ::tabs-item{label="Card Tab"}
     ### This is a card-style tab
     ::
-    ::div{label="Tab 2" icon="lucide:atom"}
+    ::tabs-item{label="Tab 2" icon="lucide:atom"}
     This is Tab #2
     ::
     ```ts [Code Tab]
@@ -363,13 +365,26 @@ badges:
   ```
 ::
 
+::note
+v1 used `::div{label="..."}`{lang="mdc"} for tabs. It still works, but is deprecated.
+::
+
 ## Props
 
 ::field-group
   :field{name="variant" type="'separate' | 'card' | 'line' | 'combobox'" default-value="'separate'"}
+  :field{name="defaultValue" type="string"}[Index or label of the tab opened first]
   :field{name="padded" type="boolean" default-value="true"}
   :field{name="disableSearch" type="boolean" default-value="false"}[For combobox variant]
   :field{name="searchPlaceholder" type="string" default-value="'Search Tab...'"}[For combobox variant]
   :field{name="searchEmpty" type="string" default-value="'No tab found.'"}[For combobox variant]
   :field{name="sync" type="string"}[Sync scope]
+  :field{name="hash" type="string"}[Element id to scroll to when a tab is selected]
+::
+
+#### `::tabs-item`{lang="mdc"}
+
+::field-group
+  :field{name="label" type="string"}[Tab label]
+  :field{name="icon" type="string"}[Tab icon]
 ::

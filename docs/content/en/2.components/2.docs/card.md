@@ -10,7 +10,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Card.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Card.vue
     target: _blank
 ---
 
@@ -158,16 +158,17 @@ badges:
 
 ## Props
 
+The body goes in the default slot (or `#content`), and `#footer` adds a footer.
+
 ::field-group
-  :field{name="title" type="string"}[Card title]
-  :field{name="description" type="string"}[Card description]
-  :field{name="content" type="string"}[Card content]
-  :field{name="footer" type="string"}[Card footer]
+  :field{name="title" type="string"}[Card title. Also available as the `#title` slot]
+  :field{name="description" type="string"}[Card description. Also available as the `#description` slot]
   :field{name="icon" type="string"}[Card icon]
+  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[Tints the icon]
   :field{name="horizontal" type="boolean" default-value="false"}
   :field{name="to" type="string"}[Link URL]
   :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
-  :field{name="iconSize" type="number" default-value="24"}
+  :field{name="iconSize" type="number"}[Icon size in pixels]
   :field{name="img" type="string"}[Image URL]
   :field{name="showLinkIcon" type="boolean" default-value="true"}[Whether to show the link indicator :icon{name="lucide:arrow-up-right"}]
 ::

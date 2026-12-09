@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/ReadMore.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/ReadMore.vue
     target: _blank
 ---
 
@@ -32,7 +32,7 @@ badges:
 ## Props
 
 ::field-group
-  :field{name="title" type="string"}[Read More title]
+  :field{name="title" type="string"}[Read More title. Internal links default to the page title]
   :field{name="icon" type="string"}[Read More icon]
   :field{name="to" type="string"}[Link URL]
   :field{name="target" type="Target"}[A `target` attribute value to apply on the link]

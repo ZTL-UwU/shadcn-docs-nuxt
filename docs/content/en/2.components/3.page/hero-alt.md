@@ -4,7 +4,7 @@ icon: lucide:align-left
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/HeroAlt.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/HeroAlt.vue
     target: _blank
   - value: 0.4.0
 toc: false

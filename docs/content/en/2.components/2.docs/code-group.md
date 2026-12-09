@@ -10,7 +10,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/CodeGroup.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/CodeGroup.vue
     target: _blank
 ---
 
@@ -68,10 +68,13 @@ badges:
   ```
 ::
 
-::alert{to="/components/docs/tabs"}
-`::code-group`{lang="mdc"} is a wrapper around `::tabs{variant="card"}`{lang="mdc"}.
+::callout{to="/components/docs/tabs"}
+`::code-group`{lang="mdc"} works like `::tabs{variant="card"}`{lang="mdc"} for code blocks. The file name in `[...]` is the tab label.
 ::
 
 ## Props
 
-:field{name="sync" type="string"}[Sync scope for `::tabs`]
+::field-group
+  :field{name="sync" type="string"}[Sync scope for `::tabs`]
+  :field{name="defaultValue" type="string"}[Index or label of the tab opened first]
+::

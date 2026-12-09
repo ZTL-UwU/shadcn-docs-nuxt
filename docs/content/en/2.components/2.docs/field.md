@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Field.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Field.vue
     target: _blank
 ---
 
@@ -26,7 +26,7 @@ badges:
   ```
 ::
 
-The text `required` is configurable in [`main.fieldRequiredText`](/api/configuration/shadcn-docs#main).
+The text `required` is a UI string, translated for every [UI locale](/api/configuration/i18n#ui-translation).
 
 ## Props
 

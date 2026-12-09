@@ -4,7 +4,7 @@ icon: lucide:app-window
 badges:
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Playground.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Playground.vue
     target: _blank
 ---
 
@@ -69,11 +69,12 @@ badges:
   ::field{name="id" type="string"}
   Repository ID (e.g. for Stackblitz `github-t1vjvm`, for Codesandbox `8hq5qn`)
 
-    ::alert{icon="lucide:info" type="info"}
+    ::note
     You need to provide either `repo` or `id` prop, but not both.
     ::
   ::
   :field{name="dir" type="string" default-value="''"}[Directory to open in the playground (optional)]
   :field{name="file" type="string"}[File path to open]
   :field{name="title" type="string" default-value="Playground"}[Title of the iframe]
+  :field{name="autoload" type="boolean" default-value="false"}[Load the embed right away. By default it loads when the reader clicks it]
 ::

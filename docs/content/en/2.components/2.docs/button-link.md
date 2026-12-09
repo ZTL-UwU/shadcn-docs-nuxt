@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/ButtonLink.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/ButtonLink.vue
     target: _blank
   - value: 0.6.5
 ---
@@ -42,10 +42,11 @@ badges:
 ## Props
 
 ::field-group
+  :field{name="label" type="string"}[Button text. Also available as the default slot]
   :field{name="variant" type="'default' | 'secondary' | 'link' | 'destructive' | 'outline' | 'ghost'" default-value="'default'"}
   :field{name="size" type="'default' | 'icon' | 'sm' | 'xs' | 'lg'" default-value="'default'"}
-  :field{name="leftIcon" type="string"}[Icon on the left]
-  :field{name="rightIcon" type="string"}[Icon on the right]
+  :field{name="leftIcon" type="string"}[Icon on the left. `icon` is an alias]
+  :field{name="rightIcon" type="string"}[Icon on the right. `trailingIcon` is an alias]
   :field{name="to" type="string"}[Link URL]
   :field{name="href" type="string"}[Alias to `to`]
   :field{name="target" type="Target"}[A `target` attribute value to apply on the link]

@@ -7,7 +7,7 @@ badges:
     target: _blank
   - value: Source
     icon: lucide:code
-    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/main/components/content/Collapsible.vue
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/Collapsible.vue
     target: _blank
   - value: 0.5.8
 ---
@@ -56,6 +56,10 @@ badges:
 
 ::field-group
   :field{name="variant" type="'simple' | 'card'" default-value="'simple'"}
-  :field{name="title" type="string"}[Collapsible title]
+  :field{name="title" type="string"}[Fixed collapsible title. Also available as the `#title` slot]
+  :field{name="name" type="string" default-value="'properties'"}[Without a title, the trigger reads `Show <name>` / `Hide <name>`]
+  :field{name="openText" type="string" default-value="'Show'"}
+  :field{name="closeText" type="string" default-value="'Hide'"}
+  :field{name="icon" type="string" default-value="'lucide:chevron-down'"}[Trigger icon (`simple` variant)]
   :field{name="defaultOpen" type="boolean" default-value="false"}
 ::
