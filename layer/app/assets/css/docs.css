@@ -1,37 +1,34 @@
 /*
- * Core docs layout variables, Shiki dual-theme switching, and `data-theme`
- * scaffolding. Kept separate from `theme.css` so `shadcn-vue add` never
- * overwrites layer styles.
+ * Core docs layout variables and Shiki dual-theme switching. Kept separate
+ * from `theme.css` so `shadcn-vue add` never overwrites layer styles.
  */
 
 :root {
   --header-height: 3.5rem;
+  /* Section tab strip under the header (`navigation.sub: 'header'`), `lg` and up. */
   --sub-header-height: 0px;
+  /* Height of the sticky `AppBanner`; it sets the real value while it is shown. */
   --banner-height: 0px;
-  --docs-offset: calc(var(--header-height) + var(--sub-header-height) + var(--banner-height));
+  /* Sticky chrome above the docs asides: banner, header and section tabs. */
+  --docs-offset: calc(var(--banner-height) + var(--header-height) + var(--sub-header-height));
+  /* Sticky "On this page" bar shown below `lg` (`DocsAsideMobileBar`). */
+  --docs-mobile-bar-height: 2.75rem;
+  /* Where anchored headings land, below every sticky bar. */
+  --docs-scroll-offset: calc(var(--docs-offset) + var(--docs-mobile-bar-height) + 1.5rem);
   --container-max-width: 90rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
+  :root {
+    --docs-scroll-offset: calc(var(--docs-offset) + 1.5rem);
+  }
+
+  /* Custom properties resolve where they are declared, so the derived ones are restated. */
   .has-sub-header {
     --sub-header-height: 3rem;
+    --docs-offset: calc(var(--banner-height) + var(--header-height) + var(--sub-header-height));
+    --docs-scroll-offset: calc(var(--banner-height) + var(--header-height) + var(--sub-header-height) + 1.5rem);
   }
-}
-
-/*
- * Runtime color preset scaffolding (`data-theme` on `<html>`).
- * P2D populates the full 12 OKLCH color presets (e.g. `themes.css`).
- */
-:root[data-theme="neutral"] {
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --ring: oklch(0.708 0 0);
-}
-
-.dark[data-theme="neutral"] {
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --ring: oklch(0.556 0 0);
 }
 
 /* Dual-theme Shiki syntax highlighting (no JS flash on dark mode) */
@@ -44,8 +41,8 @@ html.dark .shiki span {
 }
 
 /* Prose heading anchor offset below sticky chrome */
-.docs-content :where(h2, h3, h4, h5, h6)[id] {
-  scroll-margin-top: calc(var(--docs-offset) + 1.5rem);
+.docs-content :where(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: var(--docs-scroll-offset);
 }
 
 /* Step counter utility for MDC `::steps` (P2B) */
