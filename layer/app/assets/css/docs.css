@@ -1,0 +1,58 @@
+/*
+ * Core docs layout variables, Shiki dual-theme switching, and `data-theme`
+ * scaffolding. Kept separate from `theme.css` so `shadcn-vue add` never
+ * overwrites layer styles.
+ */
+
+:root {
+  --header-height: 3.5rem;
+  --sub-header-height: 0px;
+  --banner-height: 0px;
+  --docs-offset: calc(var(--header-height) + var(--sub-header-height) + var(--banner-height));
+  --container-max-width: 90rem;
+}
+
+@media (min-width: 1024px) {
+  .has-sub-header {
+    --sub-header-height: 3rem;
+  }
+}
+
+/*
+ * Runtime color preset scaffolding (`data-theme` on `<html>`).
+ * P2D populates the full 12 OKLCH color presets (e.g. `themes.css`).
+ */
+:root[data-theme="neutral"] {
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+.dark[data-theme="neutral"] {
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --ring: oklch(0.556 0 0);
+}
+
+/* Dual-theme Shiki syntax highlighting (no JS flash on dark mode) */
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Prose heading anchor offset below sticky chrome */
+.docs-content :where(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: calc(var(--docs-offset) + 1.5rem);
+}
+
+/* Step counter utility for MDC `::steps` (P2B) */
+@utility step {
+  counter-increment: step;
+
+  &::before {
+    content: counter(step);
+  }
+}
