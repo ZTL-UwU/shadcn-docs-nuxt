@@ -39,34 +39,30 @@
     <div
       data-slot="code-body"
       class="relative"
-      :class="collapsed ? 'overflow-hidden' : 'overflow-auto'"
+      :class="[collapsed ? 'overflow-hidden' : 'overflow-auto', collapsible && expanded && 'pb-14']"
       :style="bodyStyle"
       :tabindex="0"
     >
       <pre
-        :class="cn('prose-pre', props.class, lineNumbers && 'line-numbers', showCopy && !filename && !embedded && 'pr-12')"
+        :class="cn('prose-pre', props.class, lineNumbers && 'line-numbers', showCopy && !filename && !embedded && 'has-copy')"
       ><slot><code><span
         v-for="(line, index) in code.split('\n')"
         :key="index"
         class="line"
       >{{ line }}</span></code></slot></pre>
-      <div
-        v-if="collapsed"
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-muted to-transparent"
-        aria-hidden="true"
-      />
     </div>
 
     <div
       v-if="collapsible"
       data-slot="code-collapse-toggle"
-      class="flex justify-center border-t border-border p-1.5"
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-16 items-center justify-center"
+      :class="collapsed && 'bg-linear-to-t from-muted to-transparent'"
     >
       <UiButton
         type="button"
-        variant="ghost"
-        size="xs"
-        class="text-muted-foreground"
+        variant="outline"
+        size="sm"
+        class="pointer-events-auto"
         :aria-expanded="expanded"
         @click="expanded = !expanded"
       >
@@ -166,6 +162,13 @@ const bodyStyle = computed(() => {
   display: block;
   min-height: 1lh;
   padding-inline: 1rem;
+}
+
+/* Keep long lines clear of the floating copy button. Padding goes on the lines,
+   not the <pre>, so highlighted/diff line backgrounds still reach the right edge. */
+.prose-pre.has-copy > code > :not(.line),
+.prose-pre.has-copy .line {
+  padding-right: 3rem;
 }
 
 .prose-pre.line-numbers .line::before {
