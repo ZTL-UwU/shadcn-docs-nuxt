@@ -114,8 +114,6 @@
       </div>
     </section>
 
-    <UiSeparator />
-
     <UiButton
       variant="secondary"
       size="sm"
