@@ -22,6 +22,13 @@ pnpm generate
 pnpm preview
 ```
 
+## Before you deploy
+
+The starter ships with placeholders. Replace them with your own values:
+
+- `site.url` in `nuxt.config.ts` (`https://example.com`): used for canonical links, the sitemap and OG image URLs.
+- `your-org/your-docs` in `app/app.config.ts` (`socials`, `github`, header links): used for social links and "Edit this page".
+
 ## Editing content
 
 - English content: `content/en/`
