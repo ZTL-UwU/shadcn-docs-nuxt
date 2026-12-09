@@ -167,11 +167,11 @@ Sources: content.nuxt.com/docs/getting-started/migration, CHANGELOG.md (3.0.0–
 
 P2A–P2D run in parallel after P1. Each track owns a disjoint set of files (Neon §6), and each runs in its own worktree and merges into `v2`. P3 can start during P2 for pages whose component APIs are already settled. Every phase's review includes the copy check from the rewrite rule.
 
-### 6.1 Manual browser validation (Tinsel Alpha Free)
+### 6.1 Manual browser validation (Muse Ember 1.1 Free; Tinsel Alpha Free was deprecated)
 
 From P1 on, **a phase is done only after a browser validation pass**, on top of its "Done when" checks.
 
-- **Who:** a delegate running `opencode/tinsel-alpha-free` (OpenCode provider, `role: test`). It validates and reports. It does **not** edit product code: findings go back to that phase's implementer, who reproduces each one before fixing it. Re-validation is a fresh Tinsel delegate given the previous findings.
+- **Who:** a delegate running `opencode/muse-ember-1.1-free` (OpenCode provider, `role: test`). It validates and reports. It does **not** edit product code: findings go back to that phase's implementer, who reproduces each one before fixing it. Re-validation is a fresh validator delegate given the previous findings.
 - **Browser:** Playwright with headless Chromium, both already on this machine (`/usr/bin/playwright`, browsers in `~/.cache/ms-playwright`). Throwaway driver scripts go in the scratchpad, never in the repo.
 - **Target:** the implementer's worktree, after `pnpm -F docs build && pnpm -F docs preview` (or `-F playground`). The brief names the worktree path, the port and the commit SHA.
 - **Matrix for every pass:** desktop 1440px and mobile 390px × light and dark × en (`/…`) and zh-cn (`/zh-cn/…`). Collect console errors, **hydration mismatch warnings**, failed network requests and screenshots for each check.
