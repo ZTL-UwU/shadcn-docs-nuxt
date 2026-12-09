@@ -28,9 +28,10 @@ Build sharp documentation with Nuxt and shadcn-vue
 
 #description
 An open-source Nuxt Content v3 documentation layer styled with shadcn-vue and Reka UI. Ship fast docs with OKLCH themes, instant search, i18n, blog collections, dynamic OG images, and built-in MCP & `llms.txt` endpoints.
-::
 
-:code-button{code="npx create-shadcn-docs@latest my-docs" icon="lucide:terminal" width="380"}
+#default
+:code-button{code="npx create-shadcn-docs@latest my-docs" icon="lucide:terminal"}
+::
 
 ::card-group{cols="3"}
   ::card{title="Nuxt Content v3" icon="lucide:database" to="/getting-started/writing/markdown"}

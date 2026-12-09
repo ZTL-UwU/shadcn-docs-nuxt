@@ -47,9 +47,26 @@ const props = defineProps<{
 }>();
 
 const appConfig = useAppConfig();
-const { t } = useShadcnDocsI18n();
+const { t, isEnabled, locale, locales } = useShadcnDocsI18n();
 
 const github = computed(() => appConfig.github || undefined);
+
+/**
+ * Content v3 builds `stem` from the collection prefix, so a prefixed locale's
+ * stem starts with its code (`zh-cn/...`) while the unprefixed default locale's
+ * stem drops its folder entirely. Rebuild the path inside `content/` from the
+ * locale's real folder in both cases.
+ */
+const contentPath = computed(() => {
+  const stem = props.page.stem;
+  if (!isEnabled.value) {
+    return stem;
+  }
+  const entry = locales.find(item => item.code === locale.value);
+  const folder = entry?.contentDir || locale.value;
+  const relative = stem.startsWith(`${locale.value}/`) ? stem.slice(locale.value.length + 1) : stem;
+  return joinURL(folder, relative);
+});
 
 const editUrl = computed(() => {
   if (!github.value?.url || !props.page.stem) {
@@ -61,7 +78,7 @@ const editUrl = computed(() => {
     github.value.branch || 'main',
     github.value.rootDir || '',
     'content',
-    `${props.page.stem}.${props.page.extension}`,
+    `${contentPath.value}.${props.page.extension}`,
   );
 });
 

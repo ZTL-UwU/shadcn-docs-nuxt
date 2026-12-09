@@ -40,6 +40,15 @@ const fallbackMessage = computed(() => carbonAds.value?.fallbackMessage || t('ad
 const container = ref<HTMLElement | null>(null);
 const failed = ref(false);
 
+/** How long to wait for Carbon to render before showing the fallback. */
+const RENDER_TIMEOUT = 5000;
+let renderTimer: ReturnType<typeof setTimeout> | undefined;
+
+function markFailed() {
+  failed.value = true;
+  document.getElementById(SCRIPT_ID)?.remove();
+}
+
 function scriptUrl() {
   const params = new URLSearchParams({ serve: carbonAds.value!.code!, format: format.value });
   if (carbonAds.value?.placement) {
@@ -67,11 +76,17 @@ function load() {
   script.async = true;
   script.src = scriptUrl();
   // Ad blockers reject the request, which is the case the fallback message is for.
-  script.addEventListener('error', () => {
-    failed.value = true;
-    script.remove();
-  });
+  script.addEventListener('error', markFailed);
   el.appendChild(script);
+
+  // The script can load and still render nothing (unknown code, no ad to serve,
+  // or its own request blocked), so also fall back when no ad shows up in time.
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => {
+    if (!container.value?.querySelector('#carbonads')) {
+      markFailed();
+    }
+  }, RENDER_TIMEOUT);
 }
 
 onMounted(load);
@@ -87,6 +102,7 @@ watch(() => route.path, (path, previous) => {
 });
 
 onBeforeUnmount(() => {
+  clearTimeout(renderTimer);
   container.value?.replaceChildren();
 });
 </script>

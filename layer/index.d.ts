@@ -34,6 +34,8 @@ export interface ShadcnDocsLocaleEntry {
   name?: string;
   language?: string;
   dir?: 'ltr' | 'rtl';
+  /** Folder under `content/` that holds this locale's pages (e.g. `en`, `zh-cn`). */
+  contentDir?: string;
 }
 
 export interface ShadcnDocsPublicRuntimeConfig {

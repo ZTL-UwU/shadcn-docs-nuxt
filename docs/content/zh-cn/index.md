@@ -28,9 +28,10 @@ actions:
 
 #description
 开源的 Nuxt Content v3 文档主题层，全面采用 shadcn-vue 与 Reka UI 原语。开箱即得 OKLCH 运行时主题、即时搜索、国际化、博客集合、Takumi 动态 OG 图以及 MCP 与 `llms.txt` 接口。
-::
 
-:code-button{code="npx create-shadcn-docs@latest my-docs" icon="lucide:terminal" width="380"}
+#default
+:code-button{code="npx create-shadcn-docs@latest my-docs" icon="lucide:terminal"}
+::
 
 ::card-group{cols="3"}
   ::card{title="Nuxt Content v3" icon="lucide:database" to="/getting-started/writing/markdown"}

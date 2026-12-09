@@ -70,7 +70,7 @@ export default defineNuxtModule({
 
     const existingShadcnDocs = nuxt.options.runtimeConfig.public.shadcnDocs as Partial<{
       version: string;
-      filteredLocales: Array<{ code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl' }>;
+      filteredLocales: Array<{ code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl'; contentDir?: string }>;
       defaultLocale?: string;
       i18nStrategy?: string;
     }> | undefined;
@@ -181,7 +181,7 @@ export default defineNuxtModule({
         log.info(`Locale codes are lowercased in URLs: ${renamedCodes.map(code => `${code} → ${normalizeLocale(code)}`).join(', ')}.`);
       }
 
-      const filteredLocales = normalizedLocales.filter((locale) => {
+      const filteredLocales = normalizedLocales.flatMap((locale) => {
         const localeFile = findLocaleFile(locale.code, localeFileNames);
         const contentFolder = findLocaleFolder(dir, locale.code);
 
@@ -192,7 +192,7 @@ export default defineNuxtModule({
           log.warn(`Content folder not found: content/${locale.code}/ — skipping locale "${locale.code}"`);
         }
 
-        return !!localeFile && !!contentFolder;
+        return localeFile && contentFolder ? [{ ...locale, contentDir: contentFolder }] : [];
       });
 
       const resolvedStrategy = i18nOptions.strategy || 'prefix_except_default';
@@ -205,6 +205,12 @@ export default defineNuxtModule({
         locales: normalizedLocales,
         defaultLocale: resolvedDefaultLocale,
         strategy: resolvedStrategy,
+        // The URL decides the locale. With an unprefixed default locale, browser/cookie
+        // detection would switch prerendered pages like `/` to another locale while
+        // hydrating (a mismatch) without changing the URL.
+        ...(resolvedStrategy !== 'prefix' && !('detectBrowserLanguage' in i18nOptions)
+          ? { detectBrowserLanguage: false as const }
+          : {}),
       };
 
       // `@nuxtjs/i18n` inspects each layer's own config in addition to merged options
