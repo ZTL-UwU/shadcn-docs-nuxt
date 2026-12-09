@@ -108,10 +108,11 @@ function dismiss() {
   dismissed.value = contentKey.value;
 }
 
-// Sticky chrome below the banner offsets itself by `--banner-height`.
+// Sticky chrome below the banner offsets itself by `--banner-height`. `html:root` outranks
+// the `:root` default in the layer stylesheet, whichever order the two end up in.
 useHead({
   style: computed(() => visible.value
-    ? [{ key: 'shadcn-docs-banner', textContent: `:root{--banner-height:${BANNER_HEIGHT}}` }]
+    ? [{ key: 'shadcn-docs-banner', textContent: `html:root{--banner-height:${BANNER_HEIGHT}}` }]
     : []),
 });
 </script>
