@@ -103,3 +103,59 @@ export function findNavItemByPath(
 
   return undefined;
 }
+
+/**
+ * Drops trailing slashes so `/guide/` and `/guide` compare equal.
+ */
+export function normalizePath(path: string): string {
+  return path.replace(/\/+$/, '') || '/';
+}
+
+/**
+ * Whether `path` is `base` itself or one of its descendants.
+ */
+export function isPathWithin(path: string, base: string): boolean {
+  const current = normalizePath(path);
+  const root = normalizePath(base);
+  return current === root || (root === '/' ? true : current.startsWith(`${root}/`));
+}
+
+/**
+ * Whether the navigation item or any of its descendants is the page at `path`.
+ */
+export function navigationContains(item: ContentNavigationItem, path: string): boolean {
+  const current = normalizePath(path);
+  if (normalizePath(item.path) === current) {
+    return true;
+  }
+  return !!item.children?.some(child => navigationContains(child, current));
+}
+
+export interface NavigationGroup {
+  title: string;
+  icon?: string;
+  items: ContentNavigationItem[];
+}
+
+/**
+ * Splits a navigation tree into one group per top-level folder (with its
+ * pages flattened) plus a leading untitled group for top-level pages.
+ */
+export function groupNavigation(navigation: ContentNavigationItem[] | null | undefined): NavigationGroup[] {
+  const loose: ContentNavigationItem[] = [];
+  const groups: NavigationGroup[] = [];
+
+  for (const item of navigation ?? []) {
+    if (item.children?.length) {
+      groups.push({
+        title: item.title,
+        icon: typeof item.icon === 'string' ? item.icon : undefined,
+        items: flattenNavigation(item.children),
+      });
+    } else {
+      loose.push(item);
+    }
+  }
+
+  return loose.length ? [{ title: '', items: loose }, ...groups] : groups;
+}
