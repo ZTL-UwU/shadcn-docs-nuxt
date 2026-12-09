@@ -28,6 +28,10 @@ jobs:
 
       - run: pnpm lint
 
+      - run: pnpm lint:content-order
+
+      - run: pnpm lint:locales
+
   typecheck:
     runs-on: ubuntu-latest
     steps:
@@ -71,3 +75,28 @@ jobs:
 
       - name: Build playground
         run: pnpm playground:build
+
+  cli-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pack layer tarball
+        run: |
+          mkdir -p /tmp/shadcn-docs-pack
+          pnpm -F shadcn-docs-nuxt pack --pack-destination /tmp/shadcn-docs-pack
+
+      - name: Scaffold and build default starter
+        run: |
+          TARBALL=$(ls /tmp/shadcn-docs-pack/shadcn-docs-nuxt-*.tgz)
+          SHADCN_DOCS_LAYER_SPEC="file:${TARBALL}" node cli/bin/create-shadcn-docs.mjs /tmp/shadcn-docs-smoke --template default --pm pnpm --no-git --yes
+          pnpm --dir /tmp/shadcn-docs-smoke build

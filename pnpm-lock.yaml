@@ -191,7 +191,14 @@ importers:
         specifier: ^3.4.1
         version: 3.4.1(typescript@6.0.3)
 
-  cli: {}
+  cli:
+    dependencies:
+      citty:
+        specifier: ^0.2.2
+        version: 0.2.2
+      consola:
+        specifier: ^3.4.2
+        version: 3.4.2
 
   docs:
     dependencies:
