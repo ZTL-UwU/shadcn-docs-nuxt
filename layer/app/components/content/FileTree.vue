@@ -64,7 +64,12 @@
 import { TreeItem, TreeRoot } from 'reka-ui';
 import { cn } from '../../lib/utils';
 
-type FileTreeInput = string | { [name: string]: FileTreeInput[] | null | undefined };
+interface FileTreeNamedFolder {
+  name: string;
+  children?: FileTreeInput[] | null;
+}
+
+type FileTreeInput = string | FileTreeNamedFolder | { [name: string]: FileTreeInput[] | null | undefined };
 
 interface FileTreeEntry {
   key: string;
@@ -111,14 +116,66 @@ function parseLabel(raw: string) {
   return { name, diff, highlighted };
 }
 
+function isNamedFolder(value: unknown): value is FileTreeNamedFolder {
+  return !!value
+    && typeof value === 'object'
+    && !Array.isArray(value)
+    && typeof (value as Record<string, unknown>).name === 'string';
+}
+
+/**
+ * `remark-mdc` runs `flat.unflatten()` on MDC YAML props, splitting dotted
+ * folder keys like `.github:` into `{ "": { github: [...] } }` and numeric
+ * prefixes like `1.docs:` into sparse arrays `[null, { docs: [...] }]`.
+ * Rejoin those segments back into `[rawName, children]` pairs.
+ */
+function unwrapFolderPairs(input: unknown): Array<[string, FileTreeInput[] | null | undefined]> {
+  if (!input || typeof input !== 'object') {
+    return [];
+  }
+  if (Array.isArray(input)) {
+    const pairs: Array<[string, FileTreeInput[] | null | undefined]> = [];
+    input.forEach((value, idx) => {
+      if (value === null || value === undefined) {
+        return;
+      }
+      if (Array.isArray(value)) {
+        pairs.push([String(idx), value as FileTreeInput[]]);
+      } else if (typeof value === 'object') {
+        for (const [childName, children] of unwrapFolderPairs(value)) {
+          pairs.push([`${idx}.${childName}`, children]);
+        }
+      }
+    });
+    return pairs;
+  }
+  if (isNamedFolder(input)) {
+    return [[input.name, input.children]];
+  }
+  const pairs: Array<[string, FileTreeInput[] | null | undefined]> = [];
+  for (const [rawName, value] of Object.entries(input as Record<string, unknown>)) {
+    if (value === null || value === undefined || Array.isArray(value)) {
+      pairs.push([rawName, value as FileTreeInput[] | null | undefined]);
+    } else if (typeof value === 'object') {
+      for (const [childName, children] of unwrapFolderPairs(value)) {
+        pairs.push([`${rawName}.${childName}`, children]);
+      }
+    }
+  }
+  return pairs;
+}
+
 function toEntries(inputs: FileTreeInput[] | null | undefined, parent: string): FileTreeEntry[] {
-  return (inputs ?? []).flatMap<FileTreeEntry>((input, index) => {
+  if (!Array.isArray(inputs)) {
+    return [];
+  }
+  return inputs.flatMap<FileTreeEntry>((input, index) => {
     if (typeof input === 'string') {
       const label = parseLabel(input);
       const kind = label.name === '...' || label.name === '…' ? 'ellipsis' : 'file';
       return [{ key: `${parent}/${index}:${label.name}`, kind, ...label }];
     }
-    return Object.entries(input ?? {}).map(([rawName, children], offset) => {
+    return unwrapFolderPairs(input).map(([rawName, children], offset) => {
       const label = parseLabel(rawName);
       const key = `${parent}/${index}.${offset}:${label.name}`;
       const childEntries = toEntries(children, key);

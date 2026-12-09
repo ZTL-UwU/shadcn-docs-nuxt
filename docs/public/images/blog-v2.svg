@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="88" y="88" width="56" height="56" rx="14" stroke="#fafafa" stroke-width="3.5"/>
+  <path d="M124 104L104 124M126 116L116 126" stroke="#fafafa" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="88" y="196" width="160" height="36" rx="18" fill="#18181b" stroke="#27272a"/>
+  <text x="168" y="219" fill="#d4d4d8" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" text-anchor="middle">Release v2.0</text>
+  <text x="88" y="316" fill="#fafafa" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-0.03em">shadcn-docs-nuxt v2</text>
+  <text x="88" y="376" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="400">Rebuilt on Nuxt 4, Content v3, shadcn-vue, and OKLCH themes.</text>
+  <rect x="88" y="452" width="170" height="44" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="173" y="480" fill="#e4e4e7" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" text-anchor="middle">Content v3</text>
+  <rect x="274" y="452" width="180" height="44" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="364" y="480" fill="#e4e4e7" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" text-anchor="middle">shadcn-vue</text>
+  <rect x="470" y="452" width="170" height="44" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="555" y="480" fill="#e4e4e7" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" text-anchor="middle">MCP + LLMs</text>
+  <rect x="656" y="452" width="170" height="44" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="741" y="480" fill="#e4e4e7" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" text-anchor="middle">Blog &amp; i18n</text>
+</svg>

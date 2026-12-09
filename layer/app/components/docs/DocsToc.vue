@@ -32,15 +32,15 @@
           :key="item.id"
           :data-toc-id="item.id"
         >
-          <NuxtLink
-            :to="`#${item.id}`"
+          <a
+            :href="`#${item.id}`"
             :data-active="isHighlighted(item.id) || undefined"
             class="block py-1 text-[0.8rem] leading-snug text-muted-foreground no-underline transition-colors hover:text-foreground data-active:text-foreground"
             :class="[depthClass(item.depth), progressBar && 'pl-3']"
             @click="emit('navigate', item.id)"
           >
             {{ item.text }}
-          </NuxtLink>
+          </a>
         </li>
       </ul>
     </div>
