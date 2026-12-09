@@ -75,6 +75,18 @@ export default defineNuxtModule({
       i18nStrategy?: string;
     }> | undefined;
 
+    // `@nuxt/content` registers `components/content/` without `global: true`, which shadows
+    // `@nuxtjs/mdc`'s globally registered prose components. Keep `Prose*` components registered
+    // as lazy globals (`global: true`) so `<MDC>` (e.g. footer credits, banner, user snippets)
+    // resolves `ProseP`/`ProseA`/etc. without bloating the entry bundle.
+    nuxt.hook('components:extend', (components) => {
+      for (const component of components) {
+        if (component.pascalName.startsWith('Prose') && !component.global) {
+          component.global = true;
+        }
+      }
+    });
+
     nuxt.options.runtimeConfig.public.shadcnDocs = {
       version: existingShadcnDocs?.version || meta.version || '0.0.0',
       filteredLocales: existingShadcnDocs?.filteredLocales || [],

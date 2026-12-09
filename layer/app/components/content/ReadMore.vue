@@ -1,7 +1,7 @@
 <template>
   <Callout
     :icon="icon"
-    :to="href"
+    :to="to"
     :target="resolvedTarget"
     data-slot="read-more"
   >
@@ -12,7 +12,6 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { Ref } from 'vue';
-import { isExternalLink, useLocalizedLink } from '../../utils/mdcSlots';
 import { findPageBreadcrumbs } from '../../utils/navigation';
 
 const props = withDefaults(defineProps<{
@@ -39,7 +38,8 @@ const label = computed(() => {
   if (isExternal.value) {
     return props.to.replace(/^(?:https?:)?\/\//, '').replace(/\/$/, '');
   }
-  const path = (href.value ?? '').split('#')[0]!.replace(/\/$/, '') || '/';
+  const rawPath = typeof href.value === 'string' ? href.value : '';
+  const path = rawPath.split('#')[0]!.replace(/\/$/, '') || '/';
   const trail = findPageBreadcrumbs(navigation?.value ?? undefined, path);
   return trail?.map(item => item.title).join(' › ') || props.to;
 });

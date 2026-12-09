@@ -3,7 +3,8 @@
     :to="resolved"
     :target="target"
     :external="isExternal || undefined"
-    :rel="isExternal && target === '_blank' ? 'noopener noreferrer' : undefined"
+    :prefetch="resolvedPrefetch"
+    :rel="resolvedRel"
   >
     <slot />
   </NuxtLink>
@@ -15,25 +16,13 @@ import type { RouteLocationRaw } from 'vue-router';
 const props = defineProps<{
   to?: RouteLocationRaw;
   target?: string | null;
+  prefetch?: boolean;
+  rel?: string;
 }>();
 
-const { isEnabled, locales, localePath } = useShadcnDocsI18n();
-
-const isExternal = computed(() => typeof props.to === 'string' && /^(?:[a-z][a-z\d+\-.]*:|\/\/)/i.test(props.to));
-
-/**
- * Internal string paths without a locale prefix (`/guide`) are localized,
- * paths that already carry one (content paths like `/zh-cn/guide`) are kept.
- */
-const resolved = computed(() => {
-  const to = props.to;
-  if (typeof to !== 'string' || !to.startsWith('/') || isExternal.value || !isEnabled.value) {
-    return to;
-  }
-  const firstSegment = to.split(/[/?#]/)[1]?.toLowerCase();
-  if (firstSegment && locales.some(locale => locale.code === firstSegment)) {
-    return to;
-  }
-  return localePath(to);
-});
+const isExternal = computed(() => isExternalLink(props.to));
+const isHash = computed(() => typeof props.to === 'string' && props.to.startsWith('#'));
+const resolved = useLocalizedLink(() => props.to);
+const resolvedPrefetch = computed(() => props.prefetch ?? (isHash.value ? false : undefined));
+const resolvedRel = computed(() => props.rel ?? (props.target === '_blank' ? 'noopener noreferrer' : undefined));
 </script>

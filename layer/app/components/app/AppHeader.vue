@@ -39,7 +39,7 @@
 
         <div class="flex items-center gap-0.5">
           <LazyLanguageSelect hydrate-on-idle />
-          <ThemePopover />
+          <LazyThemePopover hydrate-on-idle />
           <DarkModeToggle />
           <template v-if="hasLinks">
             <UiSeparator

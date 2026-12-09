@@ -65,6 +65,35 @@
 
           <template v-else>
             <UiCommandGroup
+              v-if="matchedThemeCommands.length"
+              :heading="t('search.theme')"
+            >
+              <UiCommandItem
+                v-for="command in matchedThemeCommands"
+                :key="command.id"
+                :value="command.id"
+                @select="command.onSelect()"
+              >
+                <Icon
+                  v-if="command.icon"
+                  :name="command.icon"
+                  class="text-muted-foreground"
+                />
+                <span
+                  v-else-if="command.swatch"
+                  class="size-3.5 shrink-0 rounded-full bg-(--swatch-light) dark:bg-(--swatch-dark)"
+                  :style="{ '--swatch-light': command.swatch.light, '--swatch-dark': command.swatch.dark }"
+                />
+                <span class="truncate">{{ command.label }}</span>
+                <Icon
+                  v-if="command.active"
+                  name="lucide:check"
+                  class="ml-auto"
+                />
+              </UiCommandItem>
+            </UiCommandGroup>
+
+            <UiCommandGroup
               v-for="group in results"
               :key="group.id"
               :heading="group.title"
@@ -107,7 +136,7 @@
             </UiCommandGroup>
 
             <p
-              v-if="!pending && !results.length"
+              v-if="!pending && !results.length && !matchedThemeCommands.length"
               class="py-10 text-center text-sm text-muted-foreground"
             >
               {{ status === 'error' ? t('search.error') : t('search.noResults') }}
@@ -138,13 +167,26 @@
 </template>
 
 <script setup lang="ts">
-import type { SearchHitGroup } from '../../composables/useContentSearch';
+import type { SearchHitGroup } from '../../composables/useSearchIndex';
+import type { ThemeColor } from '../../types';
 import { refDebounced } from '@vueuse/core';
+import { upperFirst } from 'scule';
 import { groupNavigation } from '../../utils/navigation';
+
+interface ThemeCommand {
+  id: string;
+  label: string;
+  icon?: string;
+  swatch?: { light: string; dark: string };
+  keywords: string[];
+  active: boolean;
+  onSelect: () => void;
+}
 
 const route = useRoute();
 const colorMode = useColorMode();
 const { forced: forcedColorMode } = useShadcnDocsColorMode();
+const { themes, theme, customizable, setTheme } = useThemes();
 const { t } = useShadcnDocsI18n();
 const { open, query } = useContentSearch();
 const navigation = useNavigationTree();
@@ -159,13 +201,81 @@ const colorModes = computed(() => [
   { value: 'system', label: t('theme.system'), icon: 'lucide:monitor' },
 ]);
 
+const themeCommands = computed<ThemeCommand[]>(() => {
+  const items: ThemeCommand[] = [];
+  const themeLabel = t('theme.title');
+  const searchThemeLabel = t('search.theme');
+  const modeLabel = t('theme.mode');
+  const colorLabel = t('theme.color');
+
+  if (!forcedColorMode) {
+    for (const mode of colorModes.value) {
+      items.push({
+        id: `color-mode:${mode.value}`,
+        label: mode.label,
+        icon: mode.icon,
+        keywords: [
+          mode.value,
+          mode.label,
+          'theme',
+          'mode',
+          themeLabel,
+          searchThemeLabel,
+          modeLabel,
+          ...(mode.value === 'system' ? ['auto'] : []),
+        ],
+        active: colorMode.preference === mode.value,
+        onSelect: () => setColorMode(mode.value),
+      });
+    }
+  }
+
+  if (customizable.value) {
+    for (const preset of themes) {
+      items.push({
+        id: `theme-color:${preset.name}`,
+        label: `${themeLabel}: ${upperFirst(preset.name)}`,
+        swatch: preset.swatch,
+        keywords: [
+          preset.name,
+          'theme',
+          'color',
+          themeLabel,
+          searchThemeLabel,
+          colorLabel,
+        ],
+        active: theme.value === preset.name,
+        onSelect: () => selectThemeColor(preset.name),
+      });
+    }
+  }
+
+  return items;
+});
+
+const matchedThemeCommands = computed(() => {
+  const tokens = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) {
+    return [];
+  }
+  return themeCommands.value.filter((command) => {
+    const haystack = command.keywords.map(keyword => keyword.toLocaleLowerCase());
+    return tokens.every(token => haystack.some(keyword => keyword.includes(token)));
+  });
+});
+
 const results = shallowRef<SearchHitGroup[]>([]);
 const searching = ref(false);
 const debouncedQuery = refDebounced(query, 80);
 const pending = computed(() => searching.value || status.value === 'loading');
-const resultsKey = computed(() => query.value.trim()
-  ? results.value.map(group => group.hits.map(hit => hit.id).join(',')).join('|')
-  : 'navigation');
+const resultsKey = computed(() => {
+  if (!query.value.trim()) {
+    return 'navigation';
+  }
+  const commandPart = matchedThemeCommands.value.map(command => command.id).join(',');
+  const resultPart = results.value.map(group => group.hits.map(hit => hit.id).join(',')).join('|');
+  return `${commandPart}::${resultPart}`;
+});
 
 let searchRun = 0;
 watch(debouncedQuery, async (value) => {
@@ -207,6 +317,11 @@ function go(to: string) {
 
 function setColorMode(value: string) {
   colorMode.preference = value;
+  open.value = false;
+}
+
+function selectThemeColor(value: ThemeColor) {
+  setTheme(value);
   open.value = false;
 }
 

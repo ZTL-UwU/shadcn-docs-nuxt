@@ -1,0 +1,43 @@
+# create-shadcn-docs
+
+Scaffold a new [shadcn-docs-nuxt](https://shadcn-docs-nuxt.vercel.app/) documentation site in seconds.
+
+## Usage
+
+```bash
+# Interactive setup
+npx create-shadcn-docs
+
+# Specify directory and template
+npx create-shadcn-docs my-docs --template default
+npx create-shadcn-docs my-docs --template i18n
+```
+
+Also works with `pnpm create shadcn-docs`, `yarn create shadcn-docs`, and `bun create shadcn-docs`.
+
+## Options
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `[dir]` | Target directory | `my-docs` |
+| `-t, --template <name>` | Starter template (`default` \| `i18n`) | `default` |
+| `--pm <name>` | Package manager (`pnpm` \| `npm` \| `yarn` \| `bun`) | Detected or `pnpm` |
+| `--no-install` | Skip installing dependencies | `false` |
+| `--git` / `--no-git` | Initialize a git repository | `true` |
+| `-f, --force` | Overwrite files in a non-empty directory | `false` |
+| `-y, --yes` | Skip interactive prompts and use defaults | `false` |
+
+In non-interactive environments (such as CI), omitted flags automatically fall back to sensible defaults without prompting.
+
+## Templates
+
+- **`default`** — Single-locale documentation site with a landing page, Getting Started guide, and sample `app.config.ts`.
+- **`i18n`** — Multilingual documentation site (`en` + `zh-cn`) configured with `prefix_except_default` routing.
+
+## Requirements
+
+- Node.js `>=22.22.3`
+
+## License
+
+[MIT](https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/LICENSE)

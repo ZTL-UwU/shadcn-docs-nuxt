@@ -8,7 +8,7 @@
       color="var(--primary)"
     />
 
-    <AppBanner />
+    <LazyAppBanner v-if="appConfig.banner?.enable" />
     <AppHeader v-if="$route.meta.header !== false" />
 
     <NuxtLayout>
@@ -22,19 +22,30 @@
 
     <ClientOnly>
       <AppSearch v-if="appConfig.search?.enable !== false" />
-      <UiToaster />
+      <LazyAppToaster v-if="toasterReady" />
     </ClientOnly>
   </div>
 </template>
 
 <script setup lang="ts">
-import 'vue-sonner/style.css';
-
 const appConfig = useAppConfig();
 const site = useSiteConfig();
 const colorMode = useColorMode();
 const { forced: forcedColorMode } = useShadcnDocsColorMode();
 const { lang, dir } = useShadcnDocsI18n();
+
+const toasterReady = ref(false);
+onMounted(() => {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => {
+      toasterReady.value = true;
+    }, { timeout: 1000 });
+  } else {
+    setTimeout(() => {
+      toasterReady.value = true;
+    }, 0);
+  }
+});
 
 const { htmlAttrs: themeAttrs } = useThemes();
 const favicon = computed(() => appConfig.header?.logo?.favicon || '/favicon.ico');

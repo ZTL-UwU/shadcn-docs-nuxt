@@ -27,12 +27,16 @@ function formatLastmod(value: unknown): string | undefined {
  */
 export default defineSitemapEventHandler(async (event) => {
   const config = useRuntimeConfig(event);
-  const availableLocales = getAvailableLocales(config.public as unknown as ServerLocaleConfig);
+  const serverConfig = config.public as unknown as ServerLocaleConfig;
+  const availableLocales = getAvailableLocales(serverConfig);
+
+  const hasLanding = serverConfig.shadcnDocs?.hasLanding !== false;
+  const blogCollections = serverConfig.shadcnDocs?.blogCollections;
 
   const collections = [
     ...getCollectionsToQuery(undefined, availableLocales, 'docs'),
-    ...getCollectionsToQuery(undefined, availableLocales, 'landing'),
-    ...getCollectionsToQuery(undefined, availableLocales, 'blog'),
+    ...(hasLanding ? getCollectionsToQuery(undefined, availableLocales, 'landing') : []),
+    ...(blogCollections !== undefined ? blogCollections : getCollectionsToQuery(undefined, availableLocales, 'blog')),
   ];
 
   const urls: Array<{ loc: string; lastmod?: string }> = [];

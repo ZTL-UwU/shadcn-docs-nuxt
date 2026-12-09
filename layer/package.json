@@ -1,7 +1,7 @@
 {
   "name": "shadcn-docs-nuxt",
   "type": "module",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-beta.0",
   "description": "Effortless and beautiful docs theme built with Nuxt Content and shadcn-vue.",
   "author": "Tony Zhang",
   "license": "MIT",
@@ -25,6 +25,7 @@
   "main": "./nuxt.config.ts",
   "types": "./index.d.ts",
   "files": [
+    "README.md",
     "app",
     "components.json",
     "content.config.ts",

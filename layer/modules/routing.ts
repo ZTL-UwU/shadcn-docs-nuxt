@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { createResolver, defineNuxtModule, extendPages } from '@nuxt/kit';
 import { joinURL } from 'ufo';
-import { normalizeLocale } from '../utils/locale';
+import { getLocaleKey, normalizeLocale } from '../utils/locale';
 import { blogFolderExists, findLocaleFolder, landingPageExists } from '../utils/pages';
 
 interface ShadcnDocsI18nOptions {
@@ -46,22 +46,31 @@ export default defineNuxtModule({
 
     // Determine whether optional blog routes should be injected
     const blogEnabled = nuxt.options.shadcnDocs?.blog !== false;
-    let hasBlog = false;
+    const blogCollections: string[] = [];
     if (blogEnabled) {
       if (isI18nEnabled && locales) {
-        hasBlog = locales.some((locale) => {
+        for (const locale of locales) {
           const code = normalizeLocale(typeof locale === 'string' ? locale : locale.code);
           const dir = findLocaleFolder(rootDir, code) || code;
-          return blogFolderExists(rootDir, dir);
-        });
-      } else {
-        hasBlog = blogFolderExists(rootDir);
+          if (blogFolderExists(rootDir, dir)) {
+            blogCollections.push(`blog_${getLocaleKey(code)}`);
+          }
+        }
+      } else if (blogFolderExists(rootDir)) {
+        blogCollections.push('blog');
       }
     }
+    const hasBlog = blogCollections.length > 0;
 
     const injectLanding = !landingPageExists(rootDir);
     const injectBlogIndex = hasBlog && !consumerBlogIndexExists(rootDir);
     const injectBlogPost = hasBlog && !consumerBlogPostExists(rootDir);
+
+    nuxt.options.runtimeConfig.public.shadcnDocs = {
+      ...nuxt.options.runtimeConfig.public.shadcnDocs,
+      hasLanding: injectLanding,
+      blogCollections,
+    };
 
     if (injectLanding || injectBlogIndex || injectBlogPost || isI18nEnabled) {
       extendPages((pages) => {

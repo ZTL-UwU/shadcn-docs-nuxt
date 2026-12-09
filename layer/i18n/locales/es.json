@@ -15,7 +15,12 @@
       "gpt": "Abrir en ChatGPT",
       "claude": "Abrir en Claude",
       "more": "Más opciones",
-      "copied": "¡Copiado al portapapeles!"
+      "copied": "¡Copiado al portapapeles!",
+      "linkCopied": "Enlace Markdown copiado",
+      "mcp": "Copiar URL del servidor MCP",
+      "mcpCopied": "URL del servidor MCP copiada",
+      "prompt": "Lee {url} para que pueda hacerte preguntas sobre su contenido.",
+      "failed": "No se pudo copiar al portapapeles"
     },
     "links": "Comunidad",
     "toc": "En esta página",
@@ -30,12 +35,38 @@
     "empty": {
       "title": "Página vacía",
       "description": "Empieza a escribir contenido en {fileLink} para ver esta página tomar forma."
-    }
+    },
+    "surround": "Páginas anterior y siguiente",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "getStarted": "Comenzar"
   },
   "search": {
     "placeholder": "Buscar...",
     "inputPlaceholder": "Buscar documentación...",
-    "noResults": "No se encontraron resultados."
+    "noResults": "No se encontraron resultados.",
+    "title": "Buscar",
+    "description": "Busca en la documentación o ejecuta un comando.",
+    "button": "Buscar documentación",
+    "pages": "Páginas",
+    "theme": "Tema",
+    "error": "No se pudo cargar el índice de búsqueda.",
+    "navigate": "Navegar",
+    "select": "Abrir",
+    "close": "Cerrar"
+  },
+  "header": {
+    "nav": "Principal",
+    "menu": "Alternar menú",
+    "menuDescription": "Navegación del sitio",
+    "toggleColorMode": "Cambiar modo de color"
+  },
+  "nav": {
+    "label": "Documentación",
+    "sections": "Secciones"
+  },
+  "footer": {
+    "links": "Pie de página"
   },
   "theme": {
     "title": "Tema",
@@ -45,7 +76,13 @@
     "radius": "Radio",
     "light": "Claro",
     "dark": "Oscuro",
-    "system": "Sistema"
+    "system": "Sistema",
+    "mode": "Modo",
+    "reset": "Restablecer valores predeterminados",
+    "open": "Personalizar tema",
+    "copyCss": "Copiar CSS",
+    "copied": "CSS del tema copiado al portapapeles",
+    "copyFailed": "No se pudo copiar el CSS del tema"
   },
   "language": {
     "title": "Idioma",
@@ -63,5 +100,67 @@
     "wordmarkDownloaded": "Wordmark descargado",
     "copyLogoFailed": "No se pudo copiar el logo",
     "copyWordmarkFailed": "No se pudo copiar el wordmark"
+  },
+  "banner": {
+    "label": "Anuncio",
+    "close": "Descartar anuncio"
+  },
+  "ads": {
+    "fallback": "Por favor, apóyanos desactivando tu bloqueador de anuncios.",
+    "label": "Patrocinado"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Noticias, actualizaciones y artículos.",
+    "empty": "Aún no hay publicaciones.",
+    "readMore": "Leer más",
+    "back": "Volver al blog",
+    "previous": "Publicación más reciente",
+    "next": "Publicación anterior",
+    "toc": "En esta página",
+    "by": "Por {names}"
+  },
+  "mermaid": {
+    "rendering": "Renderizando diagrama…",
+    "error": "No se pudo renderizar este diagrama:",
+    "label": "Diagrama de Mermaid"
+  },
+  "code": {
+    "copy": "Copiar código",
+    "copied": "¡Copiado!",
+    "expand": "Expandir",
+    "collapse": "Contraer",
+    "files": "Archivos"
+  },
+  "prose": {
+    "image": {
+      "zoom": "Ampliar imagen",
+      "description": "Vista ampliada de la imagen."
+    },
+    "readMore": "Lee más en",
+    "required": "obligatorio",
+    "defaultValue": "Predeterminado",
+    "collapsible": {
+      "name": "propiedades",
+      "open": "Mostrar",
+      "close": "Ocultar"
+    },
+    "codeCollapse": {
+      "name": "código",
+      "open": "Expandir",
+      "close": "Contraer"
+    },
+    "tabs": {
+      "searchPlaceholder": "Buscar pestaña...",
+      "empty": "No se encontró ninguna pestaña."
+    },
+    "playground": {
+      "title": "Playground",
+      "open": "Abrir en {provider}",
+      "load": "Cargar vista previa interactiva",
+      "loading": "Cargando {provider}…",
+      "description": "Entorno interactivo alojado en {provider}.",
+      "fallbackHint": "¿Tienes problemas para cargar el entorno integrado? Ábrelo directamente en {provider}."
+    }
   }
 }

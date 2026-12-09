@@ -1,7 +1,7 @@
 <template>
   <UiBadge
-    :as="to ? NuxtLink : 'span'"
-    :to="link"
+    :as="to ? AppLink : 'span'"
+    :to="to"
     :target="to ? target : undefined"
     :variant="tone ? 'outline' : variant"
     data-slot="prose-badge"
@@ -26,9 +26,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 import type { ProseColor } from '../../utils/mdcSlots';
-import { NuxtLink } from '#components';
+import { AppLink } from '#components';
 import { cn } from '../../lib/utils';
-import { proseColorClasses, resolveProseColor, useLocalizedLink } from '../../utils/mdcSlots';
+import { proseColorClasses, resolveProseColor } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   label?: string;
@@ -45,8 +45,6 @@ const props = withDefaults(defineProps<{
   variant: 'default',
   size: 'md',
 });
-
-const link = useLocalizedLink(() => props.to);
 
 const typeToColor: Record<string, ProseColor | undefined> = {
   default: undefined,

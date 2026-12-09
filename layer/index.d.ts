@@ -43,6 +43,8 @@ export interface ShadcnDocsPublicRuntimeConfig {
   filteredLocales: ShadcnDocsLocaleEntry[];
   defaultLocale?: string;
   i18nStrategy?: string;
+  hasLanding?: boolean;
+  blogCollections?: string[];
 }
 
 declare module '@nuxt/schema' {

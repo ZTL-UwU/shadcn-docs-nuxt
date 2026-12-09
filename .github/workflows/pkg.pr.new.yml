@@ -16,5 +16,4 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Only the layer is published; docs, playground and cli are private.
-      - run: pnpm exec pkg-pr-new publish --pnpm './layer'
+      - run: pnpm exec pkg-pr-new publish --pnpm './layer' './cli'

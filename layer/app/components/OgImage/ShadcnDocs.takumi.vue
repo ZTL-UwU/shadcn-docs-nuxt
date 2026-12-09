@@ -6,7 +6,7 @@
   >
     <!-- Soft corner highlight to give the architectural grid depth -->
     <div
-      class="pointer-events-none absolute inset-0"
+      class="absolute inset-0"
       :style="vignetteStyle"
     />
 

@@ -12,6 +12,8 @@ export interface ServerLocaleConfig {
     filteredLocales?: Array<{ code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl' }>;
     defaultLocale?: string;
     i18nStrategy?: string;
+    hasLanding?: boolean;
+    blogCollections?: string[];
   };
 }
 
