@@ -66,9 +66,8 @@ export default defineNuxtModule({
     const injectBlogIndex = hasBlog && !consumerBlogIndexExists(rootDir);
     const injectBlogPost = hasBlog && !consumerBlogPostExists(rootDir);
 
-    const existingPublic = (nuxt.options.runtimeConfig.public.shadcnDocs || {}) as Record<string, unknown>;
     nuxt.options.runtimeConfig.public.shadcnDocs = {
-      ...existingPublic,
+      ...nuxt.options.runtimeConfig.public.shadcnDocs,
       hasLanding: injectLanding,
       blogCollections,
     };
