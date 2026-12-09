@@ -208,7 +208,7 @@ const bodyStyle = computed(() => {
 }
 
 .prose-pre.has-focused .line:not(.focused) {
-  opacity: 0.45;
+  opacity: 0.6;
   filter: blur(0.08rem);
   transition: opacity 0.2s, filter 0.2s;
 }

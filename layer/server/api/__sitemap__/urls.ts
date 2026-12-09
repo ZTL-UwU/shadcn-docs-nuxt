@@ -66,6 +66,13 @@ export default defineSitemapEventHandler(async (event) => {
         loc: path,
         ...(lastmod ? { lastmod } : {}),
       });
+
+      // The blog index is a route, not a content page: list it once per locale that has posts.
+      const blogIndex = path.match(/^(.*?\/blog)(?:\/|$)/)?.[1];
+      if (collection.startsWith('blog') && blogIndex && !seen.has(blogIndex)) {
+        seen.add(blogIndex);
+        urls.push({ loc: blogIndex });
+      }
     }
   }
 

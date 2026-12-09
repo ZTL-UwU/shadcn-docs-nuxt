@@ -143,6 +143,8 @@ export function useSeo(options: UseSeoOptions) {
     description,
     ogTitle: title,
     ogDescription: description,
+    twitterTitle: title,
+    twitterDescription: description,
     ogType: type,
     ogUrl: canonicalUrl,
     ogLocale: computed(() => isI18nEnabled.value ? locale.value : undefined),
