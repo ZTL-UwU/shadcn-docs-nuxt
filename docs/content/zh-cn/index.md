@@ -34,5 +34,5 @@ actions:
 ::
 
 ::div{class="border rounded-lg shadow-md"}
-  :iframe{src="/zhcn/getting-started/introduction" height="700" width="100%" class="rounded-lg" scrolling="no" frameborder="0"}
+  :iframe{src="/zh-cn/getting-started/introduction" height="700" width="100%" class="rounded-lg" scrolling="no" frameborder="0"}
 ::
