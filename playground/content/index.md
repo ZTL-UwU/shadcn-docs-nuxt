@@ -1,12 +1,16 @@
 ---
 title: Playground
-description: A single-locale consumer of the shadcn-docs-nuxt layer.
+description: Single-locale consumer exercising shadcn-docs-nuxt v2 without i18n.
 ---
 
-# Hello from the playground
+# shadcn-docs-nuxt Playground
 
-This page is rendered by the layer's catch-all page from `content/index.md`.
+Welcome to the single-locale playground consumer.
+
+- [Introduction](/getting-started/introduction)
+- [Installation](/getting-started/installation)
+- [Theming](/guides/theming)
 
 ::ui-button
-Get started
+Get Started
 ::

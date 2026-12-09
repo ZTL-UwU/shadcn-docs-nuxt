@@ -1,12 +1,16 @@
 ---
 title: shadcn-docs-nuxt
-description: Beautiful docs with Nuxt Content and shadcn-vue.
+description: Effortless and beautiful docs built with Nuxt Content v3 and shadcn-vue.
 ---
 
-# Hello from shadcn-docs-nuxt v2
+# shadcn-docs-nuxt v2
 
-This page is rendered by the layer's catch-all page from `content/en/index.md`.
+A modern Nuxt 4 documentation layer built on Nuxt Content v3 and shadcn-vue.
+
+- [Introduction](/getting-started/introduction)
+- [Installation](/getting-started/installation)
+- [Configuration](/guides/configuration)
 
 ::ui-button
-Get started
+Get Started
 ::
