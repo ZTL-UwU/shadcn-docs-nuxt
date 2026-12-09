@@ -16,20 +16,20 @@ badges:
 ::stack
 ::div{class="p-4"}
   ::callout{icon="lucide:info"}
-  A **default** callout with `code` and a [link](/).
+  一个包含 `code` 和[链接](/zh-cn)的**默认**标注.
   ::
   ::callout{color="secondary" icon="lucide:info"}
-  A **secondary** callout with `code` and a [link](/).
+  一个包含 `code` 和[链接](/zh-cn)的**次要**标注.
   ::
 ::
 
 ```mdc
 ::callout{icon="lucide:info"}
-  A **default** callout with `code` and a [link](/).
+  一个包含 `code` 和[链接](/zh-cn)的**默认**标注.
 ::
 
 ::callout{color="secondary" icon="lucide:info"}
-  A **secondary** callout with `code` and a [link](/).
+  一个包含 `code` 和[链接](/zh-cn)的**次要**标注.
 ::
 ```
 ::
@@ -56,12 +56,12 @@ badges:
     ::stack
       ::div{class="p-3"}
       ::callout{color="info" icon="lucide:info"}
-        An **info** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**信息**标注.
       ::
       ::
       ```mdc
       ::callout{color="info" icon="lucide:info"}
-        An **info** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**信息**标注.
       ::
       ```
     ::
@@ -71,12 +71,12 @@ badges:
     ::stack
       ::div{class="p-3"}
       ::callout{color="success" icon="lucide:lightbulb"}
-        A **success** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**成功**标注.
       ::
       ::
       ```mdc
       ::callout{color="success" icon="lucide:lightbulb"}
-        A **success** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**成功**标注.
       ::
       ```
     ::
@@ -86,12 +86,12 @@ badges:
     ::stack
       ::div{class="p-3"}
       ::callout{color="warning" icon="lucide:triangle-alert"}
-        A **warning** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**警告**标注.
       ::
       ::
       ```mdc
       ::callout{color="warning" icon="lucide:triangle-alert"}
-        A **warning** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**警告**标注.
       ::
       ```
     ::
@@ -101,12 +101,12 @@ badges:
     ::stack
       ::div{class="p-3"}
       ::callout{color="error" icon="lucide:circle-x"}
-        An **error** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**错误**标注.
       ::
       ::
       ```mdc
       ::callout{color="error" icon="lucide:circle-x"}
-        An **error** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**错误**标注.
       ::
       ```
     ::
@@ -116,12 +116,12 @@ badges:
     ::stack
       ::div{class="p-3"}
       ::callout{color="primary" icon="lucide:test-tube"}
-        A **primary** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**主要**标注.
       ::
       ::
       ```mdc
       ::callout{color="primary" icon="lucide:test-tube"}
-        A **primary** callout with `code` and a [link](/).
+        一个包含 `code` 和[链接](/zh-cn)的**主要**标注.
       ::
       ```
     ::
@@ -133,12 +133,12 @@ badges:
 ::stack
   ::div{class="p-4"}
   ::callout{title="Title" icon="lucide:layout-list"}
-    An callout with a title.
+    一个带标题的标注.
   ::
   ::
   ```mdc
   ::callout{title="Title" icon="lucide:layout-list"}
-    An callout with a title.
+    一个带标题的标注.
   ::
   ```
 ::
@@ -150,33 +150,33 @@ badges:
 ::stack
   ::div{class="p-4"}
   ::note
-  Here's some additional information.
+  这是一些补充信息.
   ::
   ::tip
-  Here's a helpful suggestion.
+  这是一条实用的建议.
   ::
   ::warning
-  Be careful with this action as it might have unexpected results.
+  请谨慎操作, 这可能会产生意想不到的结果.
   ::
   ::caution
-  This action cannot be undone.
+  此操作无法撤销.
   ::
   ::
   ```mdc
   ::note
-  Here's some additional information.
+  这是一些补充信息.
   ::
 
   ::tip
-  Here's a helpful suggestion.
+  这是一条实用的建议.
   ::
 
   ::warning
-  Be careful with this action as it might have unexpected results.
+  请谨慎操作, 这可能会产生意想不到的结果.
   ::
 
   ::caution
-  This action cannot be undone.
+  此操作无法撤销.
   ::
   ```
 ::

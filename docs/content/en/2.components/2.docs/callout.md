@@ -133,12 +133,12 @@ badges:
 ::stack
   ::div{class="p-4"}
   ::callout{title="Title" icon="lucide:layout-list"}
-    An callout with a title.
+    A callout with a title.
   ::
   ::
   ```mdc
   ::callout{title="Title" icon="lucide:layout-list"}
-    An callout with a title.
+    A callout with a title.
   ::
   ```
 ::

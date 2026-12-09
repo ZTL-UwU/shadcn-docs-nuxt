@@ -33,9 +33,9 @@ badges:
       <template>
         <div>
           <h1>Welcome to the homepage</h1>
-          <AppAlert>
+          <HelloWorld>
             This is an auto-imported component
-          </AppAlert>
+          </HelloWorld>
         </div>
       </template>
       ```
@@ -58,9 +58,9 @@ badges:
     <template>
       <div>
         <h1>Welcome to the homepage</h1>
-        <AppAlert>
+        <HelloWorld>
           This is an auto-imported component
-        </AppAlert>
+        </HelloWorld>
       </div>
     </template>
     ```
