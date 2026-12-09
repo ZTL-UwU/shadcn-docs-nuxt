@@ -78,7 +78,9 @@ function createDocsSchema() {
     icon: property(z.string()).editor({ input: 'icon' }).optional(),
     badges: z.array(badgeSchema).optional(),
     navBadges: z.array(badgeSchema).optional(),
-    navTruncate: z.boolean().optional(),
+    // Content stores an unset boolean as `false`, so truncation, which is on
+    // unless a page turns it off, needs an explicit `true` default.
+    navTruncate: z.boolean().default(true),
     authors: z.array(authorSchema).optional(),
     aside: z.boolean().optional(),
     toc: z.boolean().optional(),
@@ -86,6 +88,8 @@ function createDocsSchema() {
     breadcrumb: z.boolean().optional(),
     editLink: z.boolean().optional(),
     fullpage: z.boolean().optional(),
+    // Unset reads as `false` too, so the sidebar takes a folder's tri-state
+    // `collapse` from its `navigation` object (`.navigation.yml`) instead.
     collapse: z.boolean().optional(),
     sidebar: z.object({
       style: z.enum(['default', 'tree', 'group']).optional(),
