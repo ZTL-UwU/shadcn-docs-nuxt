@@ -1,0 +1,74 @@
+{
+  "common": {
+    "or": "または",
+    "backToHome": "ホームに戻る",
+    "error": {
+      "title": "ページが見つかりません",
+      "description": "申し訳ございませんが、お探しのページは見つかりませんでした。"
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "ページをコピー",
+      "link": "Markdownページをコピー",
+      "view": "Markdownとして表示",
+      "gpt": "ChatGPTで開く",
+      "claude": "Claudeで開く",
+      "more": "その他のオプション",
+      "copied": "クリップボードにコピーされました！"
+    },
+    "links": "コミュニティ",
+    "toc": "このページの内容",
+    "menu": "メニュー",
+    "report": "問題を報告",
+    "edit": "このページを編集",
+    "backToTop": "トップに戻る",
+    "expand": "展開",
+    "collapse": "折りたたむ",
+    "readMore": "続きを読む",
+    "required": "必須",
+    "empty": {
+      "title": "空のページ",
+      "description": "{fileLink} に書き始めて、このページが少しずつ形になっていくのを見てみましょう。"
+    },
+    "mermaid": {
+      "error": "Mermaid チャートエラー：",
+      "rendering": "チャートをレンダリングしています"
+    },
+    "carbonAds": {
+      "fallback": "広告ブロッカーを無効にしてサポートしてください。"
+    }
+  },
+  "search": {
+    "placeholder": "検索...",
+    "inputPlaceholder": "ドキュメントを検索...",
+    "noResults": "結果が見つかりません。"
+  },
+  "theme": {
+    "title": "テーマ",
+    "customize": "カスタマイズ",
+    "description": "ドキュメントのスタイルと色を選択してください。",
+    "color": "色",
+    "radius": "半径",
+    "light": "明るい",
+    "dark": "暗い",
+    "system": "システム"
+  },
+  "language": {
+    "title": "言語",
+    "choose": "言語を選択"
+  },
+  "logo": {
+    "copyLogo": "ロゴをコピー",
+    "copyWordmark": "ワードマークをコピー",
+    "downloadLogo": "ロゴをダウンロード",
+    "downloadWordmark": "ワードマークをダウンロード",
+    "brandAssets": "ブランドアセット",
+    "logoCopied": "ロゴをコピーしました",
+    "wordmarkCopied": "ワードマークをコピーしました",
+    "logoDownloaded": "ロゴをダウンロードしました",
+    "wordmarkDownloaded": "ワードマークをダウンロードしました",
+    "copyLogoFailed": "ロゴのコピーに失敗しました",
+    "copyWordmarkFailed": "ワードマークのコピーに失敗しました"
+  }
+}

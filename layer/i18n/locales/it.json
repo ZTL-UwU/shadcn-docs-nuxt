@@ -1,0 +1,74 @@
+{
+  "common": {
+    "or": "o",
+    "backToHome": "Torna alla home",
+    "error": {
+      "title": "Pagina non trovata",
+      "description": "Ci scusiamo, ma sembra che questa pagina non sia disponibile."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "Copia pagina",
+      "link": "Copia pagina Markdown",
+      "view": "Visualizza come Markdown",
+      "gpt": "Apri in ChatGPT",
+      "claude": "Apri in Claude",
+      "more": "Altre opzioni",
+      "copied": "Copiato negli appunti!"
+    },
+    "links": "Comunità",
+    "toc": "In questa pagina",
+    "menu": "Menu",
+    "report": "Segnala un problema",
+    "edit": "Modifica questa pagina",
+    "backToTop": "Torna in cima",
+    "expand": "Espandi",
+    "collapse": "Comprimi",
+    "readMore": "Leggi di più su",
+    "required": "obbligatorio",
+    "empty": {
+      "title": "Pagina vuota",
+      "description": "Inizia a scrivere in {fileLink} per vedere questa pagina prendere forma."
+    },
+    "mermaid": {
+      "error": "Errore nel grafico Mermaid: ",
+      "rendering": "Rendering del grafico"
+    },
+    "carbonAds": {
+      "fallback": "Per favore sostienici disabilitando il tuo ad blocker."
+    }
+  },
+  "search": {
+    "placeholder": "Cerca...",
+    "inputPlaceholder": "Cerca nella documentazione...",
+    "noResults": "Nessun risultato trovato."
+  },
+  "theme": {
+    "title": "Tema",
+    "customize": "Personalizza",
+    "description": "Scegli uno stile e un colore per la documentazione.",
+    "color": "Colore",
+    "radius": "Raggio",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "title": "Lingua",
+    "choose": "Scegli la tua lingua"
+  },
+  "logo": {
+    "copyLogo": "Copia logo",
+    "copyWordmark": "Copia wordmark",
+    "downloadLogo": "Scarica logo",
+    "downloadWordmark": "Scarica wordmark",
+    "brandAssets": "Risorse del brand",
+    "logoCopied": "Logo copiato",
+    "wordmarkCopied": "Wordmark copiato",
+    "logoDownloaded": "Logo scaricato",
+    "wordmarkDownloaded": "Wordmark scaricato",
+    "copyLogoFailed": "Impossibile copiare il logo",
+    "copyWordmarkFailed": "Impossibile copiare il wordmark"
+  }
+}

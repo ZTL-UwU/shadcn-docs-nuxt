@@ -1,0 +1,74 @@
+{
+  "common": {
+    "or": "또는",
+    "backToHome": "홈으로 돌아가기",
+    "error": {
+      "title": "페이지를 찾을 수 없습니다",
+      "description": "죄송합니다. 찾고 계신 페이지를 찾을 수 없습니다."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "페이지 복사",
+      "link": "Markdown 페이지 복사",
+      "view": "Markdown으로 보기",
+      "gpt": "ChatGPT에서 열기",
+      "claude": "Claude에서 열기",
+      "more": "추가 옵션",
+      "copied": "클립보드에 복사됨!"
+    },
+    "links": "커뮤니티",
+    "toc": "이 페이지에서",
+    "menu": "메뉴",
+    "report": "문제 신고",
+    "edit": "이 페이지 편집",
+    "backToTop": "맨 위로",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "readMore": "더 읽기:",
+    "required": "필수",
+    "empty": {
+      "title": "빈 페이지",
+      "description": "{fileLink}에서 글쓰기를 시작하면 이 페이지가 서서히 형태를 갖춰갑니다."
+    },
+    "mermaid": {
+      "error": "Mermaid 차트 오류: ",
+      "rendering": "차트 렌더링 중"
+    },
+    "carbonAds": {
+      "fallback": "광고 차단기를 꺼서 저희를 지원해 주세요."
+    }
+  },
+  "search": {
+    "placeholder": "검색...",
+    "inputPlaceholder": "문서 검색...",
+    "noResults": "결과를 찾을 수 없습니다."
+  },
+  "theme": {
+    "title": "테마",
+    "customize": "사용자 설정",
+    "description": "문서의 스타일과 색상을 선택하세요.",
+    "color": "색상",
+    "radius": "반경",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템"
+  },
+  "language": {
+    "title": "언어",
+    "choose": "언어를 선택하세요"
+  },
+  "logo": {
+    "copyLogo": "로고 복사",
+    "copyWordmark": "워드마크 복사",
+    "downloadLogo": "로고 다운로드",
+    "downloadWordmark": "워드마크 다운로드",
+    "brandAssets": "브랜드 에셋",
+    "logoCopied": "로고가 복사되었습니다",
+    "wordmarkCopied": "워드마크가 복사되었습니다",
+    "logoDownloaded": "로고가 다운로드되었습니다",
+    "wordmarkDownloaded": "워드마크가 다운로드되었습니다",
+    "copyLogoFailed": "로고 복사 실패",
+    "copyWordmarkFailed": "워드마크 복사 실패"
+  }
+}

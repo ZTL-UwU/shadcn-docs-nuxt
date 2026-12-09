@@ -1,0 +1,74 @@
+{
+  "common": {
+    "or": "ឬ",
+    "backToHome": "ត្រឡប់ទៅទំព័រដើម",
+    "error": {
+      "title": "រកមិនឃើញទំព័រ",
+      "description": "យើងសុំទោស ប៉ុន្តែទំព័រដែលអ្នកកំពុងស្វែងរកមិនអាចរកឃើញទេ។"
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "ចម្លងទំព័រ",
+      "link": "ចម្លងទំព័រ Markdown",
+      "view": "មើលជា Markdown",
+      "gpt": "បើកនៅ ChatGPT",
+      "claude": "បើកនៅ Claude",
+      "more": "ជម្រើសបន្ថែម",
+      "copied": "បានចម្លងទុកទៅកាន់ក្តារចម្លង!"
+    },
+    "links": "សហគមន៍",
+    "toc": "នៅលើទំព័រនេះ",
+    "menu": "ម៉ឺនុយ",
+    "report": "រាយការណ៍បញ្ហា",
+    "edit": "កែសម្រួលទំព័រនេះ",
+    "backToTop": "រំកិលទៅខាងលើវិញ",
+    "expand": "ពន្លាតបង្ហាញ",
+    "collapse": "បង្រួម",
+    "readMore": "អានបន្ថែមនៅ",
+    "required": "តម្រូវឲ្យមានជាដាច់ខាត",
+    "empty": {
+      "title": "ទំព័រទទេ",
+      "description": "ចាប់ផ្តើមសរសេរនៅក្នុង {fileLink} ដើម្បីឲ្យទំព័រនេះបង្ហាញខ្លួនបន្តិចម្តងៗ។"
+    },
+    "mermaid": {
+      "error": "កំហុសតារាង Mermaid៖ ",
+      "rendering": "កំពុងបង្ហាញតារាង"
+    },
+    "carbonAds": {
+      "fallback": "សូមគាំទ្រពួកយើងដោយការបិទកម្មវិធីរាំងខ្ទប់ពាណិជ្ជកម្ម"
+    }
+  },
+  "search": {
+    "placeholder": "ស្វែងរក...",
+    "inputPlaceholder": "ស្វែងរកឯកសារ...",
+    "noResults": "មិនមានលទ្ធផលទេ"
+  },
+  "theme": {
+    "title": "ផ្ទៃស្បែក",
+    "customize": "ប្ដូរតាមចំណង់ចំណូលចិត្ត",
+    "description": "ជ្រើសរើសរចនាប័ទ្ម និងពណ៌សម្រាប់ឯកសារ",
+    "color": "ពណ៌",
+    "radius": "កាំកំណោង",
+    "light": "ផ្ទៃភ្លឺ",
+    "dark": "ផ្ទៃងងឹត",
+    "system": "តាមប្រព័ន្ធ"
+  },
+  "language": {
+    "title": "ភាសា",
+    "choose": "ជ្រើសរើសភាសារបស់អ្នក"
+  },
+  "logo": {
+    "copyLogo": "ចម្លងនិមិត្តសញ្ញា",
+    "copyWordmark": "ចម្លង wordmark",
+    "downloadLogo": "ទាញយកនិមិត្តសញ្ញា",
+    "downloadWordmark": "ទាញយក wordmark",
+    "brandAssets": "ទ្រព្យសម្បត្តិម៉ាក",
+    "logoCopied": "បានចម្លងនិមិត្តសញ្ញា",
+    "wordmarkCopied": "បានចម្លង wordmark",
+    "logoDownloaded": "បានទាញយកនិមិត្តសញ្ញា",
+    "wordmarkDownloaded": "បានទាញយក wordmark",
+    "copyLogoFailed": "មិនអាចចម្លងនិមិត្តសញ្ញាបានទេ",
+    "copyWordmarkFailed": "មិនអាចចម្លង wordmark បានទេ"
+  }
+}

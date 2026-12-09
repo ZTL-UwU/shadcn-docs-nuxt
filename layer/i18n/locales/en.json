@@ -1,0 +1,74 @@
+{
+  "common": {
+    "or": "or",
+    "backToHome": "Back to home",
+    "error": {
+      "title": "Page not found",
+      "description": "We are sorry but this page could not be found."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "Copy page",
+      "link": "Copy Markdown page",
+      "view": "View as Markdown",
+      "gpt": "Open in ChatGPT",
+      "claude": "Open in Claude",
+      "more": "More options",
+      "copied": "Copied to clipboard!"
+    },
+    "links": "Community",
+    "toc": "On this page",
+    "menu": "Menu",
+    "report": "Report an issue",
+    "edit": "Edit this page",
+    "backToTop": "Back to Top",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "readMore": "Read more at",
+    "required": "required",
+    "empty": {
+      "title": "Empty page",
+      "description": "Start writing in {fileLink} to see this page taking shape."
+    },
+    "mermaid": {
+      "error": "Mermaid Chart Error: ",
+      "rendering": "Rendering Chart"
+    },
+    "carbonAds": {
+      "fallback": "Please support us by disabling your ad blocker."
+    }
+  },
+  "search": {
+    "placeholder": "Search...",
+    "inputPlaceholder": "Search documentation...",
+    "noResults": "No results found."
+  },
+  "theme": {
+    "title": "Theme",
+    "customize": "Customize",
+    "description": "Pick a style and color for the docs.",
+    "color": "Color",
+    "radius": "Radius",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "title": "Language",
+    "choose": "Choose your language"
+  },
+  "logo": {
+    "copyLogo": "Copy logo",
+    "copyWordmark": "Copy wordmark",
+    "downloadLogo": "Download logo",
+    "downloadWordmark": "Download wordmark",
+    "brandAssets": "Brand assets",
+    "logoCopied": "Logo copied",
+    "wordmarkCopied": "Wordmark copied",
+    "logoDownloaded": "Logo downloaded",
+    "wordmarkDownloaded": "Wordmark downloaded",
+    "copyLogoFailed": "Failed to copy logo",
+    "copyWordmarkFailed": "Failed to copy wordmark"
+  }
+}
