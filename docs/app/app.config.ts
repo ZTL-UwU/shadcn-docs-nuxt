@@ -1,17 +1,13 @@
 export default defineAppConfig({
   docs: {
     locale: 'en',
-    data: {
-      projectName: 'shadcn-docs-nuxt',
-      version: '2.0',
-      framework: 'Nuxt 4',
-    },
+    data: {},
   },
 
   seo: {
-    titleTemplate: '%s - shadcn-docs-nuxt',
-    title: 'shadcn-docs-nuxt',
-    description: 'Documentation theme for Nuxt Content v3 built with shadcn-vue, reka-ui, Tailwind CSS v4, and OKLCH themes.',
+    titleTemplate: '%s - shadcn-docs',
+    title: 'shadcn-docs',
+    description: 'Beautifully designed Nuxt Content template built with shadcn-vue. Customizable. Compatible. Open Source.',
     ogImage: {
       component: 'ShadcnDocs',
       colorMode: 'light',
@@ -41,90 +37,100 @@ export default defineAppConfig({
     },
   },
 
-  header: {
-    title: 'shadcn-docs-nuxt',
-    showTitle: true,
-    showTitleInMobile: false,
+  theme: {
+    customizable: true,
+    color: 'zinc',
+    radius: 0.5,
+  },
+
+  banner: {
+    enable: false,
+    showClose: true,
+    content: 'Welcome to **shadcn-docs-nuxt**',
+    to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
+    target: '_blank',
     border: true,
+  },
+
+  header: {
+    title: 'shadcn-docs',
+    showTitle: true,
+    border: false,
     logo: {
       light: '/logo.svg',
       dark: '/logo-dark.svg',
-      alt: 'shadcn-docs-nuxt',
-      favicon: '/favicon.svg',
+      alt: 'shadcn-docs',
+      favicon: '/favicon.ico',
     },
-    nav: [
-      {
-        title: 'Docs',
-        links: [
-          {
-            title: 'Getting Started',
-            description: 'Install, write markdown, deploy, and upgrade from v1.',
-            to: '/getting-started/introduction',
-            icon: 'lucide:rocket',
-          },
-          {
-            title: 'Components',
-            description: 'Prose elements, code containers, and MDC UI components.',
-            to: '/components/prose/markdown',
-            icon: 'lucide:box',
-          },
-          {
-            title: 'API & Config',
-            description: 'App config, Nuxt config, integrations, themes, and composables.',
-            to: '/api/configuration/app-config',
-            icon: 'lucide:code',
-          },
-        ],
-      },
-      {
-        title: 'Blog',
-        to: '/blog',
-      },
-      {
-        title: 'Credits',
-        links: [
-          {
-            title: 'shadcn/ui',
-            description: 'Design system, tokens, and component philosophy.',
-            to: 'https://ui.shadcn.com/',
-            target: '_blank',
-          },
-          {
-            title: 'shadcn-vue',
-            description: 'Vue port of shadcn/ui powered by Reka UI.',
-            to: 'https://www.shadcn-vue.com/',
-            target: '_blank',
-          },
-          {
-            title: 'Docus',
-            description: 'Architectural inspiration and canonical MDC conventions.',
-            to: 'https://docus.dev/',
-            target: '_blank',
-          },
-          {
-            title: 'Nuxt Content',
-            description: 'Git-based CMS with collections and SQLite querying.',
-            to: 'https://content.nuxt.com/',
-            target: '_blank',
-          },
-        ],
-      },
-    ],
+    nav: [{
+      title: 'Docs',
+      links: [{
+        title: 'Getting Started',
+        to: '/getting-started/introduction',
+        description: 'Start building your document with shadcn-docs-nuxt',
+        icon: 'lucide:rocket',
+      }, {
+        title: 'Components',
+        to: '/components/prose/markdown',
+        description: 'Explore available UI components and usage examples.',
+        icon: 'lucide:box',
+      }, {
+        title: 'API',
+        to: '/api/configuration/shadcn-docs',
+        description: 'Discover the configurations and exposed APIs.',
+        target: '_self',
+        icon: 'lucide:code',
+      }],
+    }, {
+      title: 'Credits',
+      links: [{
+        title: 'shadcn-ui',
+        to: 'https://ui.shadcn.com/',
+        description: 'For the beautiful component design & docs design',
+        target: '_blank',
+      }, {
+        title: 'shadcn-vue',
+        to: 'https://www.shadcn-vue.com/',
+        description: 'For the vue port of shadcn-ui & some docs component source',
+        target: '_blank',
+      }, {
+        title: 'Docus',
+        to: 'https://docus.dev/',
+        description: 'For inspiration & some docs component source',
+        target: '_blank',
+      }, {
+        title: 'Nuxt Content',
+        to: 'https://content.nuxt.com/',
+        description: 'Content made easy for Vue Developers',
+        target: '_blank',
+      }],
+    }, {
+      title: 'Blog',
+      to: '/blog',
+      target: '_self',
+      showLinkIcon: false,
+    }],
     links: [
       {
         icon: 'lucide:coffee',
         to: 'https://ko-fi.com/ztl_uwu',
         target: '_blank',
-        label: 'Sponsor on Ko-fi',
+        label: 'Ko-fi',
+      },
+      {
+        icon: 'simple-icons:github',
+        to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
+        target: '_blank',
+        label: 'GitHub',
       },
     ],
   },
 
-  socials: {
-    github: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
-    x: 'https://x.com/ZTL_UwU',
-    bluesky: 'https://bsky.app/profile/ztl-uwu.bsky.social',
-    discord: 'https://discord.gg/9P5HzAz8DT',
+  navigation: {
+    sub: 'aside',
+    collapse: false,
+    collapseLevel: 1,
+    folderStyle: 'default',
   },
 
   github: {
@@ -135,50 +141,62 @@ export default defineAppConfig({
     rootDir: 'docs',
   },
 
-  search: {
-    enable: true,
-    fts: false,
-    inAside: false,
-    style: 'input',
+  prose: {
+    breadcrumb: true,
+    backToTop: true,
+    codeCopyToast: false,
   },
 
-  theme: {
-    customizable: true,
-    color: 'neutral',
-    radius: 0.625,
-  },
-
-  banner: {
-    enable: false,
-    showClose: true,
-    content: '',
-    to: '',
-    target: '_blank',
+  footer: {
     border: true,
+    credits: 'Made with ❤️ by [**Tony Zhang**](https://github.com/ZTL-UwU/)',
+    links: [
+      {
+        icon: 'lucide:heart',
+        title: 'Sponsor Me',
+        to: 'https://ko-fi.com/ztl_uwu',
+        target: '_blank',
+      },
+      {
+        icon: 'simple-icons:x',
+        to: 'https://x.com/ZTL_UwU',
+        target: '_blank',
+      },
+      {
+        icon: 'simple-icons:bluesky',
+        to: 'https://bsky.app/profile/ztl-uwu.bsky.social',
+        target: '_blank',
+      },
+      {
+        icon: 'simple-icons:discord',
+        to: 'https://discord.gg/9P5HzAz8DT',
+        target: '_blank',
+      },
+      {
+        icon: 'simple-icons:github',
+        to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
+        target: '_blank',
+      },
+    ],
   },
 
   toc: {
     enable: true,
     progressBar: true,
     bottom: {
-      title: 'Community',
+      title: '',
       links: [
         {
-          icon: 'lucide:star',
           label: 'Star on GitHub',
+          icon: 'lucide:star',
           to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
           target: '_blank',
         },
         {
+          label: 'Create Issues',
           icon: 'lucide:circle-dot',
-          label: 'Report an Issue',
           to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt/issues',
           target: '_blank',
-        },
-        {
-          icon: 'lucide:arrow-up-circle',
-          label: 'v1 → v2 Upgrade Guide',
-          to: '/getting-started/upgrade/v1-to-v2',
         },
       ],
       iconLinks: [
@@ -213,43 +231,16 @@ export default defineAppConfig({
       disableInDev: true,
       disableInMobile: false,
       fallback: false,
-      fallbackMessage: 'Please support us by disabling your ad blocker.',
       code: 'CW7ITKJN',
       placement: 'shadcn-docs-nuxtvercelapp',
       format: 'cover',
     },
   },
 
-  footer: {
-    border: true,
-    credits: 'MIT Licensed · Built with [shadcn-docs-nuxt](https://github.com/ZTL-UwU/shadcn-docs-nuxt)',
-    links: [
-      {
-        title: 'Sponsor',
-        icon: 'lucide:heart',
-        to: 'https://ko-fi.com/ztl_uwu',
-        target: '_blank',
-      },
-      {
-        icon: 'simple-icons:x',
-        to: 'https://x.com/ZTL_UwU',
-        target: '_blank',
-      },
-      {
-        icon: 'simple-icons:bluesky',
-        to: 'https://bsky.app/profile/ztl-uwu.bsky.social',
-        target: '_blank',
-      },
-      {
-        icon: 'simple-icons:discord',
-        to: 'https://discord.gg/9P5HzAz8DT',
-        target: '_blank',
-      },
-      {
-        icon: 'simple-icons:github',
-        to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
-        target: '_blank',
-      },
-    ],
+  search: {
+    enable: true,
+    fts: false,
+    inAside: false,
+    style: 'input',
   },
 });

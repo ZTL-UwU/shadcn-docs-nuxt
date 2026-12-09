@@ -30,7 +30,7 @@ Use `--template i18n` for a multilingual starter (`en` + `zh-cn`):
 npx create-shadcn-docs my-docs --template i18n
 ```
 
-See the full [documentation](https://shadcn-docs-nuxt.vercel.app/) and the [v1 → v2 upgrade guide](https://shadcn-docs-nuxt.vercel.app/getting-started/upgrade/v1-to-v2).
+See the full [documentation](https://shadcn-docs-nuxt.vercel.app/) and the [v1 → v2 upgrade guide](https://shadcn-docs-nuxt.vercel.app/getting-started/upgrade/v2).
 
 ## Workspace layout
 
