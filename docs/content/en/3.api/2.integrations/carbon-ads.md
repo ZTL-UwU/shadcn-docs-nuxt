@@ -4,23 +4,21 @@ icon: lucide:chart-line
 description: Run ads at the bottom of the TOC section.
 ---
 
-**shadcn-docs-nuxt** uses [Nuxt Scripts](https://scripts.nuxt.com/scripts/ads/carbon-ads) under the hood for [Carbon Ads](https://www.carbonads.net/). Add your Carbon Ads credentials to `app.config.ts` and ads will be displayed at the bottom of the toc section.
+**shadcn-docs-nuxt** has built-in support for [Carbon Ads](https://www.carbonads.net/). Add your Carbon Ads credentials to `app.config.ts` and ads will be displayed at the bottom of the toc section.
 
 ```ts [app.config.ts]
 export default defineAppConfig({
-  shadcnDocs: {
-    toc: {
+  toc: {
+    enable: true,
+    carbonAds: {
       enable: true,
-      carbonAds: {
-        enable: true,
-        disableInDev: false,
-        disableInMobile: false,
-        fallback: false, // whether to show fallback message when blocked by ad blockers
-        code: 'your-carbon-code', // aka the 'serve' code
-        placement: 'your-carbon-placement',
-        format: 'your-carbon-format', // defaults to 'cover'
-      },
-    }
+      disableInDev: false,
+      disableInMobile: false,
+      fallback: false, // whether to show fallback message when blocked by ad blockers
+      code: 'your-carbon-code', // aka the 'serve' code
+      placement: 'your-carbon-placement',
+      format: 'cover', // 'cover' | 'responsive'
+    },
   },
 });
 ```
@@ -29,12 +27,12 @@ export default defineAppConfig({
 
 ### Disabling on certain pages
 
+Ads live in the toc section, so turning the toc off on a page hides them too.
+
 ```md
 ---
 title: Page Title
-toc:
-  carbonAds:
-    enable: false
+toc: false
 ---
 
 <!-- Page Content -->
@@ -46,7 +44,7 @@ toc:
   ::field{name="enable" type="boolean" default-value="false"}
   Whether to turn on Carbon Ads.
   ::
-  ::field{name="disableInDev" type="boolean" default-value="false"}
+  ::field{name="disableInDev" type="boolean" default-value="true"}
   Whether to disable Carbon Ads in dev environment.
   ::
   ::field{name="disableInMobile" type="boolean" default-value="false"}
@@ -56,7 +54,7 @@ toc:
   Whether to show fallback message when blocked by ad blockers
   ::
   ::field{name="fallbackMessage" type="string" default-value="'Please support us by disabling your ad blocker.'"}
-  Fallback message.
+  Fallback message. Defaults to the translated UI string.
   ::
   ::field{name="code" type="string"}
   Carbon Ads serve code.

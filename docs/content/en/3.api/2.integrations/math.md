@@ -4,28 +4,33 @@ title: Math Equations
 description: Write LaTeX in shadcn-docs-nuxt.
 ---
 
+shadcn-docs-nuxt doesn't bundle a math renderer. Install the plugins you want and register them in Nuxt Content's `build.markdown` options.
+
 ::tabs{variant="line"}
-  ::div{label="KaTeX"}
+  ::tabs-item{label="KaTeX"}
     ::steps
       ### Install Plugins
-      :pm-install{name="remark-math rehype-katex" save-dev}
+      :pm-install{name="remark-math rehype-katex katex" save-dev}
 
       ### Add Plugins to Nuxt Config
       ```ts [nuxt.config.ts]
       export default defineNuxtConfig({
-        devtools: { enabled: true },
         extends: ['shadcn-docs-nuxt'],
         css: [
           'katex/dist/katex.min.css',
         ],
         content: {
-          markdown: {
-            remarkPlugins: [
-              'remark-math',
-            ],
-            rehypePlugins: {
-              'rehype-katex': {
-                output: 'html',
+          build: {
+            markdown: {
+              remarkPlugins: {
+                'remark-math': {},
+              },
+              rehypePlugins: {
+                'rehype-katex': {
+                  options: {
+                    output: 'html',
+                  },
+                },
               },
             },
           },
@@ -49,7 +54,7 @@ description: Write LaTeX in shadcn-docs-nuxt.
       ````
     ::
   ::
-  ::div{label="MathJax"}
+  ::tabs-item{label="MathJax"}
     ::steps
       ### Install Plugins
       :pm-install{name="remark-math rehype-mathjax" save-dev}
@@ -57,16 +62,17 @@ description: Write LaTeX in shadcn-docs-nuxt.
       ### Add Plugins to Nuxt Config
       ```ts [nuxt.config.ts]
       export default defineNuxtConfig({
-        devtools: { enabled: true },
         extends: ['shadcn-docs-nuxt'],
         content: {
-          markdown: {
-            remarkPlugins: [
-              'remark-math',
-            ],
-            rehypePlugins: [
-              'rehype-mathjax',
-            ],
+          build: {
+            markdown: {
+              remarkPlugins: {
+                'remark-math': {},
+              },
+              rehypePlugins: {
+                'rehype-mathjax': {},
+              },
+            },
           },
         },
       });
