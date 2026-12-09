@@ -4,7 +4,7 @@
     class="my-6 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-muted/40 text-sm md:grid-cols-[minmax(10rem,14rem)_minmax(0,1fr)]"
     :style="{ '--code-tree-height': `${height}px` }"
   >
-    <div class="flex max-h-56 min-w-0 flex-col border-b border-border md:max-h-(--code-tree-height) md:border-r md:border-b-0">
+    <div class="flex h-56 min-w-0 flex-col border-b border-border md:h-(--code-tree-height) md:border-r md:border-b-0">
       <div class="flex h-10 shrink-0 items-center gap-2 border-b border-border px-4 text-[0.8125rem] font-medium">
         <Icon
           name="lucide:folder-tree"
@@ -44,7 +44,7 @@
       </TreeRoot>
     </div>
 
-    <div class="flex min-w-0 flex-col md:max-h-(--code-tree-height)">
+    <div class="flex h-(--code-tree-height) min-w-0 flex-col">
       <div class="flex h-10 shrink-0 items-center gap-2 border-b border-border pr-1.5 pl-4 text-[0.8125rem]">
         <template v-if="activeItem">
           <Icon
