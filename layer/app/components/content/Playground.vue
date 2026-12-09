@@ -66,9 +66,9 @@ const baseUrl = computed(() => {
   const dir = props.dir.replace(/^\/+|\/+$/g, '');
   if (props.provider === 'codesandbox') {
     if (props.id) {
-      return `https://codesandbox.io/p/devbox/${props.id}`;
+      return `https://codesandbox.io/embed/${props.id}`;
     }
-    return `https://codesandbox.io/p/github/${props.repo}/${props.branch}${dir ? `/${dir}` : ''}`;
+    return `https://codesandbox.io/p/sandbox/github/${props.repo}/tree/${props.branch}${dir ? `/${dir}` : ''}`;
   }
   if (props.id) {
     return `https://stackblitz.com/edit/${props.id}`;
