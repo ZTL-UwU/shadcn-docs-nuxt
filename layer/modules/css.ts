@@ -67,6 +67,7 @@ export default defineNuxtModule({
       getContents: () => [
         `@import ${JSON.stringify(toPosix(themeCss))};`,
         `@import ${JSON.stringify(toPosix(docsCss))};`,
+        `@import ${JSON.stringify(toPosix(resolveLayer('../app/assets/css/themes.css')))};`,
         '',
         ...sources.map(source => `@source ${JSON.stringify(toPosix(source))};`),
         ...(userCssPath ? ['', `@import ${JSON.stringify(toPosix(userCssPath))};`] : []),

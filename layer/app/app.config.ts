@@ -99,10 +99,17 @@ export default defineAppConfig({
   banner: {
     enable: false,
     showClose: true,
-    content: '',
+    content: '' as string | Record<string, string>,
     to: '',
     target: '_blank',
     border: true,
+  },
+
+  blog: {
+    title: '',
+    description: '',
+    toc: true,
+    prevNext: true,
   },
 
   footer: {

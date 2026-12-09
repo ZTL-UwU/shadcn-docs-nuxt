@@ -154,6 +154,27 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // Mermaid (~2 MB with its layout engines) loads only when a diagram scrolls into view.
+    // Skip Nuxt's default prefetch hint so pages without diagrams never request it.
+    'build:manifest': (manifest) => {
+      const visited = new Set<string>();
+      const skipPrefetch = (key: string) => {
+        const chunk = manifest[key];
+        if (!chunk || visited.has(key)) {
+          return;
+        }
+        visited.add(key);
+        chunk.prefetch = false;
+        for (const dependency of [...(chunk.imports ?? []), ...(chunk.dynamicImports ?? [])]) {
+          skipPrefetch(dependency);
+        }
+      };
+      for (const key of Object.keys(manifest)) {
+        if (/\/mermaid\/dist\//.test(key)) {
+          skipPrefetch(key);
+        }
+      }
+    },
     'nitro:config': (nitroConfig) => {
       const nuxt = useNuxt();
       const i18nOptions = (nuxt.options as unknown as { i18n?: false | ShadcnDocsI18nOptions }).i18n;

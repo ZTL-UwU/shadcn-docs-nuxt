@@ -52,7 +52,13 @@
     "radius": "Radius",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "mode": "Mode",
+    "reset": "Reset to defaults",
+    "open": "Customize theme",
+    "copyCss": "Copy CSS",
+    "copied": "Theme CSS copied to clipboard",
+    "copyFailed": "Could not copy the theme CSS"
   },
   "language": {
     "title": "Language",
@@ -70,5 +76,29 @@
     "wordmarkDownloaded": "Wordmark downloaded",
     "copyLogoFailed": "Failed to copy logo",
     "copyWordmarkFailed": "Failed to copy wordmark"
+  },
+  "banner": {
+    "label": "Announcement",
+    "close": "Dismiss announcement"
+  },
+  "ads": {
+    "fallback": "Please support us by disabling your ad blocker.",
+    "label": "Sponsored"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "News, updates and articles.",
+    "empty": "No posts yet.",
+    "readMore": "Read more",
+    "back": "Back to blog",
+    "previous": "Newer post",
+    "next": "Older post",
+    "toc": "On this page",
+    "by": "By {names}"
+  },
+  "mermaid": {
+    "rendering": "Rendering diagram…",
+    "error": "Could not render this diagram:",
+    "label": "Mermaid diagram"
   }
 }
