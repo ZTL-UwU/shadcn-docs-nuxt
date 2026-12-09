@@ -1,11 +1,9 @@
 <template>
   <div
-    v-if="links.length || iconLinks.length || backToTop"
+    v-if="links.length || iconLinks.length"
     data-slot="docs-aside-right-bottom"
     class="flex flex-col gap-4"
   >
-    <UiSeparator v-if="separated" />
-
     <div
       v-if="links.length"
       class="flex flex-col gap-2"
@@ -60,23 +58,13 @@
         </AppLink>
       </UiButton>
     </div>
-
-    <DocsBackToTop v-if="backToTop" />
   </div>
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{
-  /** Draw a separator above the block (when it follows the TOC). */
-  separated?: boolean;
-}>(), {
-  separated: true,
-});
-
 const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
 
 const links = computed(() => appConfig.toc?.bottom?.links ?? []);
 const iconLinks = computed(() => appConfig.toc?.bottom?.iconLinks ?? []);
-const backToTop = computed(() => appConfig.prose?.backToTop !== false);
 </script>

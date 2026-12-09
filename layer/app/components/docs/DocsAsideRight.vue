@@ -8,7 +8,7 @@
         v-if="links.length"
         :links="links"
       />
-      <DocsAsideRightBottom :separated="links.length > 0" />
+      <DocsAsideRightBottom />
       <div class="flex-1" />
       <DocsCarbonAds />
     </div>

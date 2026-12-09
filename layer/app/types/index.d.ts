@@ -289,7 +289,6 @@ export interface ShadcnDocsAppConfig {
   };
   prose: {
     breadcrumb?: boolean;
-    backToTop?: boolean;
     imageZoom?: boolean;
     codeCopyToast?: boolean;
     pm?: PackageManager[];

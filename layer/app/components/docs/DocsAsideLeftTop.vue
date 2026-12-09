@@ -35,7 +35,6 @@
           </AppLink>
         </li>
       </ul>
-      <UiSeparator />
     </template>
   </div>
 </template>

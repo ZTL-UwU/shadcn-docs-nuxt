@@ -1,7 +1,7 @@
 <template>
   <header
     data-slot="docs-page-header"
-    class="flex flex-col gap-3 border-b pb-6"
+    class="flex flex-col gap-3"
   >
     <slot name="headline">
       <DocsBreadcrumb

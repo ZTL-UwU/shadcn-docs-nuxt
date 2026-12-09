@@ -120,7 +120,6 @@ export default defineAppConfig({
 
   prose: {
     breadcrumb: true,
-    backToTop: true,
     imageZoom: true,
     codeCopyToast: false,
     pm: ['npm', 'pnpm', 'bun', 'yarn'] as PackageManager[],

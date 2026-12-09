@@ -143,7 +143,6 @@ export default defineAppConfig({
 
   prose: {
     breadcrumb: true,
-    backToTop: true,
     codeCopyToast: false,
   },
 
