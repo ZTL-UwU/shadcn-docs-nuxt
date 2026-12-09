@@ -68,20 +68,20 @@
 
     <div
       v-else
-      :class="variant === 'card' ? 'border-b border-border bg-muted/40 px-2' : ''"
+      :class="variant === 'card' ? 'border-b border-border bg-muted/40 p-1.5' : ''"
     >
       <UiTabsList
-        :variant="variant === 'line' || variant === 'card' ? 'line' : 'default'"
+        :variant="variant === 'line' ? 'line' : 'default'"
         :class="cn(
           'max-w-full justify-start overflow-x-auto [scrollbar-width:none]',
-          variant === 'card' && 'h-10! gap-0 p-0',
+          variant === 'card' && 'h-auto! gap-1 rounded-none bg-transparent p-0',
         )"
       >
         <UiTabsTrigger
           v-for="item in items"
           :key="item.value"
           :value="item.value"
-          :class="cn('flex-none px-2.5', variant === 'card' && 'h-full! rounded-none group-data-horizontal/tabs:after:bottom-0')"
+          :class="cn('flex-none px-2.5', variant === 'card' && 'h-7! px-2 data-active:border-border data-active:shadow-none!')"
         >
           <Icon
             v-if="item.icon"
