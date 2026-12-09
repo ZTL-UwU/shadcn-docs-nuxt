@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HighlightPart } from '../../composables/useContentSearch';
+import type { HighlightPart } from '../../composables/useSearchIndex';
 
 defineProps<{
   parts: HighlightPart[];

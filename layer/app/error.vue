@@ -1,10 +1,10 @@
 <template>
   <div class="flex min-h-svh flex-col bg-background text-foreground antialiased">
-    <AppBanner />
+    <LazyAppBanner v-if="appConfig.banner?.enable" />
     <AppHeader />
 
     <main class="mx-auto flex w-full max-w-(--container-max-width) flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
-      <AppError
+      <LazyAppError
         :status-code="statusCode"
         :title="errorTitle"
         :description="errorDescription"
@@ -16,14 +16,13 @@
 
     <ClientOnly>
       <AppSearch v-if="appConfig.search?.enable !== false" />
-      <UiToaster />
+      <LazyAppToaster v-if="toasterReady" />
     </ClientOnly>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { NuxtError } from '#app';
-import 'vue-sonner/style.css';
 
 const props = defineProps<{
   error: NuxtError;
@@ -31,6 +30,11 @@ const props = defineProps<{
 
 const appConfig = useAppConfig();
 const { lang, dir, localePath, t } = useShadcnDocsI18n();
+
+const toasterReady = ref(false);
+onMounted(() => {
+  toasterReady.value = true;
+});
 
 const { htmlAttrs: themeAttrs } = useThemes();
 
