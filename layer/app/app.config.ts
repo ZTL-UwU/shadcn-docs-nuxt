@@ -1,4 +1,4 @@
-import type { PackageManager, ThemeColor } from './types';
+import type { PackageManager, SeoOgImageConfig, SeoSchemaConfig, ThemeColor } from './types';
 
 export default defineAppConfig({
   docs: {
@@ -15,7 +15,11 @@ export default defineAppConfig({
     titleTemplate: '',
     title: '',
     description: '',
-    schema: undefined,
+    ogImage: {
+      component: 'ShadcnDocs',
+      colorMode: 'light',
+    } as SeoOgImageConfig,
+    schema: undefined as SeoSchemaConfig | undefined,
   },
 
   header: {
