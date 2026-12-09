@@ -1,5 +1,5 @@
 ---
-title: shadcn-docs-nuxt
+title: Modern Nuxt Documentation Theme
 description: Documentation theme for Nuxt Content v3 built with shadcn-vue, reka-ui, Tailwind CSS v4, and OKLCH themes.
 ---
 

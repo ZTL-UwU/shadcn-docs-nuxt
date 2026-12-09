@@ -1,5 +1,5 @@
 ---
-title: shadcn-docs-nuxt
+title: 现代 Nuxt 文档主题
 description: 基于 Nuxt Content v3、shadcn-vue、Reka UI、Tailwind CSS v4 与 OKLCH 主题构建的现代文档主题层。
 ---
 
