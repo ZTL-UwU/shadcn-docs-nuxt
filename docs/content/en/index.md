@@ -2,14 +2,16 @@
 title: Home
 navigation: false
 description: Beautifully designed Nuxt Content template built with shadcn-vue. Customizable. Compatible. Open Source.
+seo:
+  ogImage: /hero.png
 ---
 
 ::hero
 ---
 announcement:
-  title: 'Upgrade to Nuxt 4'
-  icon: 'vscode-icons:file-type-nuxt'
-  to: /getting-started/upgrade/v1-2
+  title: 'shadcn-docs-nuxt v2'
+  icon: 'lucide:rocket'
+  to: /getting-started/upgrade/v2
 actions:
   - name: Get Started
     to: /getting-started/introduction
