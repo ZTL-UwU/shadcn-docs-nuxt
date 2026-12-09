@@ -2,7 +2,7 @@
   <component
     :is="as"
     data-slot="field-group"
-    class="my-6 divide-y divide-border border-y border-border"
+    class="my-6 divide-y divide-border"
   >
     <slot />
   </component>
