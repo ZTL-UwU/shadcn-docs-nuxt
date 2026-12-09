@@ -1,0 +1,17 @@
+{
+  "name": "create-shadcn-docs",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Create a new shadcn-docs-nuxt project.",
+  "license": "MIT",
+  "bin": {
+    "create-shadcn-docs": "./bin/create-shadcn-docs.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22.22.3"
+  }
+}
