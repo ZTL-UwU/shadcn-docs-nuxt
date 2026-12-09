@@ -16,7 +16,9 @@
 
     <AppFooter v-if="$route.meta.footer !== false" />
 
-    <UiSonner />
+    <ClientOnly>
+      <UiSonner />
+    </ClientOnly>
   </div>
 </template>
 

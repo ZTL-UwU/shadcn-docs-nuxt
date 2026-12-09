@@ -40,10 +40,8 @@
           :aria-label="t('theme.title')"
           @click="toggleColorMode"
         >
-          <Icon
-            :name="colorMode.value === 'dark' ? 'lucide:sun' : 'lucide:moon'"
-            class="size-4"
-          />
+          <Icon name="lucide:moon" class="size-4 dark:hidden" />
+          <Icon name="lucide:sun" class="hidden size-4 dark:block" />
         </UiButton>
       </div>
     </div>
