@@ -73,7 +73,7 @@
       <UiTabsList
         :variant="variant === 'line' ? 'line' : 'default'"
         :class="cn(
-          'max-w-full justify-start overflow-x-auto [scrollbar-width:none]',
+          'max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none]',
           variant === 'card' && 'h-auto! gap-1 rounded-none bg-transparent p-0',
         )"
       >
@@ -81,7 +81,7 @@
           v-for="item in items"
           :key="item.value"
           :value="item.value"
-          :class="cn('flex-none px-2.5', variant === 'card' && 'h-7! px-2 data-active:border-border data-active:shadow-none!')"
+          :class="cn('flex-none px-2.5', variant === 'line' && 'group-data-horizontal/tabs:after:bottom-[-3px]', variant === 'card' && 'h-7! px-2 data-active:border-border data-active:shadow-none!')"
         >
           <Icon
             v-if="item.icon"

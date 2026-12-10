@@ -5,7 +5,7 @@
     class="my-6 gap-0 overflow-hidden rounded-xl border border-border bg-muted/40 text-sm"
   >
     <div class="flex items-center gap-2 border-b border-border p-1.5">
-      <UiTabsList class="h-auto! min-w-0 flex-1 justify-start gap-1 overflow-x-auto rounded-none bg-transparent p-0 [scrollbar-width:none]">
+      <UiTabsList class="h-auto! min-w-0 flex-1 justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0 [scrollbar-width:none]">
         <UiTabsTrigger
           v-for="item in items"
           :key="item.value"
