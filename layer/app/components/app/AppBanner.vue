@@ -1,59 +1,21 @@
 <template>
-  <div
+  <AppBannerBar
     v-if="visible"
-    class="sticky top-0 z-50 h-(--banner-height) w-full bg-muted/60 text-sm text-foreground backdrop-blur supports-backdrop-filter:bg-muted/40"
-    :class="{ 'border-b border-border': banner?.border !== false }"
+    :content="content"
+    :to="banner?.to"
+    :target="banner?.target"
+    :border="banner?.border"
+    :show-close="banner?.showClose"
+    class="sticky top-0 z-50"
     role="region"
     :aria-label="t('banner.label')"
     data-slot="app-banner"
-  >
-    <div class="mx-auto flex h-full w-full max-w-(--container-max-width) items-center gap-2 px-4 sm:px-6 lg:px-8">
-      <div
-        class="flex-1"
-        aria-hidden="true"
-      />
-
-      <AppLink
-        v-if="banner?.to"
-        :to="banner.to"
-        :target="banner?.target || undefined"
-        class="group inline-flex min-w-0 items-center gap-1.5 font-medium underline-offset-4 hover:underline"
-      >
-        <MDC
-          :value="content"
-          tag="span"
-          unwrap="p"
-          class="truncate"
-        />
-        <Icon
-          name="lucide:arrow-right"
-          class="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
-        />
-      </AppLink>
-      <MDC
-        v-else
-        :value="content"
-        tag="span"
-        unwrap="p"
-        class="min-w-0 truncate font-medium [&_a]:underline [&_a]:underline-offset-4"
-      />
-
-      <div class="flex flex-1 justify-end">
-        <UiButton
-          v-if="banner?.showClose !== false"
-          variant="ghost"
-          size="icon-xs"
-          :aria-label="t('banner.close')"
-          @click="dismiss"
-        >
-          <Icon name="lucide:x" />
-        </UiButton>
-      </div>
-    </div>
-  </div>
+    @close="dismiss"
+  />
 </template>
 
 <script setup lang="ts">
+// Matches the `h-10` of `AppBannerBar`.
 const BANNER_HEIGHT = '2.5rem';
 
 const appConfig = useAppConfig();
