@@ -75,5 +75,5 @@ badges:
   :field{name="dir" type="string" default-value="''"}[Directory to open in the playground (optional)]
   :field{name="file" type="string"}[File path to open]
   :field{name="title" type="string" default-value="Playground"}[Title of the iframe]
-  :field{name="autoload" type="boolean" default-value="false"}[Load the embed right away. By default it loads when the reader clicks it]
+  :field{name="autoload" type="boolean" default-value="true"}[Load the embed right away. Set to `false` to show a placeholder and load the embed when the reader clicks it]
 ::

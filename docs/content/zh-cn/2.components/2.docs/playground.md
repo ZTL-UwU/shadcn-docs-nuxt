@@ -75,5 +75,5 @@ badges:
   :field{name="dir" type="string" default-value="''"}[要在演示区中打开的目录 (可选)]
   :field{name="file" type="string"}[要打开的文件路径]
   :field{name="title" type="string" default-value="Playground"}[iframe 的标题]
-  :field{name="autoload" type="boolean" default-value="false"}[立即加载嵌入内容. 默认在读者点击后加载]
+  :field{name="autoload" type="boolean" default-value="true"}[立即加载嵌入内容. 设为 `false` 时先显示占位内容, 在读者点击后再加载]
 ::

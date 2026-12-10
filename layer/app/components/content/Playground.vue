@@ -97,16 +97,19 @@
         />
         <span>{{ t('prose.playground.loading', { provider: providerName }) }}</span>
       </div>
-      <iframe
-        :src="embedUrl"
-        :title="title || t('prose.playground.title')"
-        loading="lazy"
-        class="block size-full border-0 bg-background"
-        allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
-        sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
-        @load="ready = true"
-        @error="failed = true"
-      />
+      <!-- Client-only so `@load` is bound before the frame starts loading. -->
+      <ClientOnly>
+        <iframe
+          :src="embedUrl"
+          :title="title || t('prose.playground.title')"
+          loading="lazy"
+          class="block size-full border-0 bg-background"
+          allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
+          sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+          @load="ready = true"
+          @error="failed = true"
+        />
+      </ClientOnly>
     </div>
   </figure>
 </template>
@@ -126,13 +129,13 @@ const props = withDefaults(defineProps<{
   /** File opened in the editor. */
   file?: string;
   title?: string;
-  /** Mount the embed immediately instead of waiting for user interaction. */
+  /** Mount the embed right away. Set to `false` to wait for the reader to click. */
   autoload?: boolean;
 }>(), {
   provider: 'stackblitz',
   branch: 'main',
   dir: '',
-  autoload: false,
+  autoload: true,
 });
 
 const { t } = useShadcnDocsI18n();
