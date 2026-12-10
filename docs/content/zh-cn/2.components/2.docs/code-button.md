@@ -1,9 +1,6 @@
 ---
 title: 代码按钮
 icon: lucide:square-code
-navBadges:
-  - value: New
-    type: lime
 badges:
   - value: 源代码
     icon: lucide:code

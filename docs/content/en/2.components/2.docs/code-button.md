@@ -1,9 +1,6 @@
 ---
 title: Code Button
 icon: lucide:square-code
-navBadges:
-  - value: New
-    type: lime
 badges:
   - value: Source
     icon: lucide:code
