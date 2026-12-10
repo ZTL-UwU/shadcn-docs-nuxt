@@ -38,7 +38,7 @@
               <Icon
                 v-if="link.icon"
                 :name="link.icon"
-                class="mt-0.5 text-muted-foreground"
+                class="mt-0.5 size-4 shrink-0 text-muted-foreground"
               />
               <span class="flex min-w-0 flex-col gap-0.5">
                 <span class="font-medium">{{ link.title }}</span>
