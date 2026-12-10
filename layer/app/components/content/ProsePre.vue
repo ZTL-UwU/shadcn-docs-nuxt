@@ -158,6 +158,16 @@ const bodyStyle = computed(() => {
   padding-inline: 1rem;
 }
 
+/* Unhighlighted blocks (no language) render bare text inside <code>, with no
+   .line spans for the rule above to pad, so pad the <code> itself. */
+.prose-pre > code:not(:has(> *)) {
+  padding-inline: 1rem;
+}
+
+.prose-pre.has-copy > code:not(:has(> *)) {
+  padding-right: 3rem;
+}
+
 .prose-pre .line {
   display: block;
   min-height: 1lh;
