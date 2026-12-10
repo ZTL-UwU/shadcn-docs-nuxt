@@ -16,27 +16,27 @@ badges:
 
 包裹较长的代码块或代码组, 在读者展开之前只显示前几行.
 
-::stack
-  ::div{class="p-4"}
-    ::code-collapse
-    ```ts [nuxt.config.ts]
-    export default defineNuxtConfig({
-      extends: ['shadcn-docs-nuxt'],
-      i18n: {
-        defaultLocale: 'en',
-        locales: [
-          { code: 'en', name: 'English', language: 'en-US' },
-          { code: 'zh-cn', name: '简体中文', language: 'zh-CN' },
-        ],
-      },
-      site: {
-        url: 'https://example.com',
-      },
-      compatibilityDate: '2026-12-01',
-    });
-    ```
-    ::
+::code-preview
+  ::code-collapse
+  ```ts [nuxt.config.ts]
+  export default defineNuxtConfig({
+    extends: ['shadcn-docs-nuxt'],
+    i18n: {
+      defaultLocale: 'en',
+      locales: [
+        { code: 'en', name: 'English', language: 'en-US' },
+        { code: 'zh-cn', name: '简体中文', language: 'zh-CN' },
+      ],
+    },
+    site: {
+      url: 'https://example.com',
+    },
+    compatibilityDate: '2026-12-01',
+  });
+  ```
   ::
+
+#code
   ````mdc
   ::code-collapse
   ```ts [nuxt.config.ts]

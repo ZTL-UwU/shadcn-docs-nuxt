@@ -11,156 +11,156 @@ badges:
 
 ## 使用
 
-::stack
-::div{class="p-4"}
-  ::code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
+::code-preview
+::code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
 
-  ```css [app/assets/main.css]
-  @import "tailwindcss" theme(static);
-  @import "@nuxt/ui-pro";
-  ```
+```css [app/assets/main.css]
+@import "tailwindcss" theme(static);
+@import "@nuxt/ui-pro";
+```
 
-  ```ts [app/app.config.ts]
-  export default defineAppConfig({
-    ui: {
-      colors: {
-        primary: 'sky',
-        colors: 'slate'
-      }
-    }
-  });
-  ```
-
-  ```vue [app/app.vue]
-  <template>
-    <UApp>
-      <NuxtPage />
-    </UApp>
-  </template>
-  ```
-
-  ```json [package.json]
-  {
-    "name": "nuxt-app",
-    "private": true,
-    "type": "module",
-    "scripts": {
-      "build": "nuxt build",
-      "dev": "nuxt dev",
-      "generate": "nuxt generate",
-      "preview": "nuxt preview",
-      "postinstall": "nuxt prepare",
-      "typecheck": "nuxt typecheck"
-    },
-    "dependencies": {
-      "@iconify-json/lucide": "^1.2.18",
-      "@nuxt/ui-pro": "3.0.0-alpha.10",
-      "nuxt": "^3.15.1"
-    },
-    "devDependencies": {
-      "typescript": "^5.7.2",
-      "vue-tsc": "^2.2.0"
+```ts [app/app.config.ts]
+export default defineAppConfig({
+  ui: {
+    colors: {
+      primary: 'sky',
+      colors: 'slate'
     }
   }
-  ```
+});
+```
 
-  ```json [tsconfig.json]
-  {
-    "extends": "./.nuxt/tsconfig.json"
+```vue [app/app.vue]
+<template>
+  <UApp>
+    <NuxtPage />
+  </UApp>
+</template>
+```
+
+```json [package.json]
+{
+  "name": "nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.18",
+    "@nuxt/ui-pro": "3.0.0-alpha.10",
+    "nuxt": "^3.15.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vue-tsc": "^2.2.0"
   }
-  ```
+}
+```
 
-  ```ts [nuxt.config.ts]
-  export default defineNuxtConfig({
-    modules: ['@nuxt/ui-pro'],
+```json [tsconfig.json]
+{
+  "extends": "./.nuxt/tsconfig.json"
+}
+```
 
-    future: {
-      compatibilityVersion: 4
-    },
+```ts [nuxt.config.ts]
+export default defineNuxtConfig({
+  modules: ['@nuxt/ui-pro'],
 
-    css: ['~/assets/main.css']
-  });
-  ```
+  future: {
+    compatibilityVersion: 4
+  },
 
-  ````md [README.md]
-  # Nuxt 3 Minimal Starter
+  css: ['~/assets/main.css']
+});
+```
 
-  Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+````md [README.md]
+# Nuxt 3 Minimal Starter
 
-  ## Setup
+Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-  Make sure to install the dependencies:
+## Setup
 
-  ```bash
-  # npm
-  npm install
+Make sure to install the dependencies:
 
-  # pnpm
-  pnpm install
+```bash
+# npm
+npm install
 
-  # yarn
-  yarn install
+# pnpm
+pnpm install
 
-  # bun
-  bun install
-  ```
+# yarn
+yarn install
 
-  ## Development Server
+# bun
+bun install
+```
 
-  Start the development server on `http://localhost:3000`:
+## Development Server
 
-  ```bash
-  # npm
-  npm run dev
+Start the development server on `http://localhost:3000`:
 
-  # pnpm
-  pnpm run dev
+```bash
+# npm
+npm run dev
 
-  # yarn
-  yarn dev
+# pnpm
+pnpm run dev
 
-  # bun
-  bun run dev
-  ```
+# yarn
+yarn dev
 
-  ## Production
+# bun
+bun run dev
+```
 
-  Build the application for production:
+## Production
 
-  ```bash
-  # npm
-  npm run build
+Build the application for production:
 
-  # pnpm
-  pnpm run build
+```bash
+# npm
+npm run build
 
-  # yarn
-  yarn build
+# pnpm
+pnpm run build
 
-  # bun
-  bun run build
-  ```
+# yarn
+yarn build
 
-  Locally preview production build:
+# bun
+bun run build
+```
 
-  ```bash
-  # npm
-  npm run preview
+Locally preview production build:
 
-  # pnpm
-  pnpm run preview
+```bash
+# npm
+npm run preview
 
-  # yarn
-  yarn preview
+# pnpm
+pnpm run preview
 
-  # bun
-  bun run preview
-  ```
+# yarn
+yarn preview
 
-  Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-  ````
-  ::
+# bun
+bun run preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+````
 ::
+
+#code
 `````mdc height=400
 ::code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
 

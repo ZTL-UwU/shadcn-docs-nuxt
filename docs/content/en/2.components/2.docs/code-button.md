@@ -14,12 +14,11 @@ badges:
 
 ## Usage
 
-::stack
-  ::div{class="p-4"}
-    :code-button{code="npm create nuxt@latest" icon="lucide:terminal"}
-    :code-button{code="npx nuxi@latest module add @nuxt/content" icon="lucide:package-plus"}
-  ::
+::code-preview
+  :code-button{code="npm create nuxt@latest" icon="lucide:terminal"}
+  :code-button{code="npx nuxi@latest module add @nuxt/content" icon="lucide:package-plus"}
 
+#code
   ```mdc
   :code-button{code="npm create nuxt@latest" icon="lucide:terminal"}
   :code-button{code="npx nuxi@latest module add @nuxt/content" icon="lucide:package-plus"}
@@ -30,10 +29,10 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="outline"}
-    ::stack
-      ::div{class="p-4"}
-        :code-button{code="pnpm i" variant="outline"}
-      ::
+    ::code-preview
+      :code-button{code="pnpm i" variant="outline"}
+
+    #code
       ```mdc
       :code-button{code="pnpm i" variant="outline"}
       ```
@@ -41,10 +40,10 @@ badges:
   ::
 
   ::tabs-item{label="default"}
-    ::stack
-      ::div{class="p-4"}
-        :code-button{code="pnpm dev" variant="default"}
-      ::
+    ::code-preview
+      :code-button{code="pnpm dev" variant="default"}
+
+    #code
       ```mdc
       :code-button{code="pnpm dev" variant="default"}
       ```
@@ -52,10 +51,10 @@ badges:
   ::
 
   ::tabs-item{label="secondary"}
-    ::stack
-      ::div{class="p-4"}
-        :code-button{code="pnpm lint" variant="secondary"}
-      ::
+    ::code-preview
+      :code-button{code="pnpm lint" variant="secondary"}
+
+    #code
       ```mdc
       :code-button{code="pnpm lint" variant="secondary"}
       ```
@@ -63,10 +62,10 @@ badges:
   ::
 
   ::tabs-item{label="destructive"}
-    ::stack
-      ::div{class="p-4"}
-        :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
-      ::
+    ::code-preview
+      :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
+
+    #code
       ```mdc
       :code-button{code="rm -rf .output" variant="destructive" icon="lucide:triangle-alert"}
       ```
@@ -76,11 +75,10 @@ badges:
 
 ### Custom Copy Icon
 
-::stack
-  ::div{class="p-4"}
-    :code-button{code="pnpm dlx shadcn-vue@latest add button" icon="lucide:wand-sparkles" copyIcon="lucide:clipboard" width="420"}
-  ::
+::code-preview
+  :code-button{code="pnpm dlx shadcn-vue@latest add button" icon="lucide:wand-sparkles" copyIcon="lucide:clipboard" width="420"}
 
+#code
   ```mdc
   :code-button{code="pnpm dlx shadcn-vue@latest add button" icon="lucide:wand-sparkles" copyIcon="lucide:clipboard" width="420"}
   ```

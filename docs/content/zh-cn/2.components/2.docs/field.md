@@ -13,12 +13,12 @@ badges:
 
 ## 使用
 
-::stack
-  ::div{class="p-4"}
-    ::field{name="Field" type="string" defaultValue="'default'" required}
-    The _description_ can be set as prop or in the default slot with full **markdown** support.
-    ::
+::code-preview
+  ::field{name="Field" type="string" defaultValue="'default'" required}
+  The _description_ can be set as prop or in the default slot with full **markdown** support.
   ::
+
+#code
   ```mdc
   ::field{name="Field" type="string" defaultValue="'default'" required}
   The _description_ can be set as prop or in the default slot with full **markdown** support.

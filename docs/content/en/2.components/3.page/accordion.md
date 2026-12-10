@@ -11,26 +11,26 @@ badges:
 
 ## Usage
 
-::stack
-::div{class="p-4"}
-  ::accordion{default-value="first-item" collapsible}
-    ::accordion-item{value="first-item" icon="lucide:accessibility"}
-    #title
-    Is it accessible?
+::code-preview
+::accordion{default-value="first-item" collapsible}
+  ::accordion-item{value="first-item" icon="lucide:accessibility"}
+  #title
+  Is it accessible?
 
-    #content
-    Yes. It adheres to the WAI-ARIA design pattern.
-    ::
-    ::accordion-item
-    #title
-    Is it unstyled?
-
-    #content
-    Yes. It's unstyled by default, giving you freedom over the look and feel.
-    ::
-    :accordion-item{label="Can it be animated?" content="Yes! You can use the transition prop to configure the animation."}
+  #content
+  Yes. It adheres to the WAI-ARIA design pattern.
   ::
+  ::accordion-item
+  #title
+  Is it unstyled?
+
+  #content
+  Yes. It's unstyled by default, giving you freedom over the look and feel.
+  ::
+  :accordion-item{label="Can it be animated?" content="Yes! You can use the transition prop to configure the animation."}
 ::
+
+#code
 ```mdc
 ::accordion{default-value="first-item" collapsible}
   ::accordion-item{value="first-item" icon="lucide:accessibility"}

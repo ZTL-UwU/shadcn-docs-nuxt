@@ -16,17 +16,17 @@ badges:
 
 Show a rendered example above the code that produces it. The example goes in the default slot and the code in `#code`.
 
-::stack
-  ::div{class="p-4"}
-    ::code-preview
-    :badge[Badge] :badge[Outline]{variant="outline"}
+::code-preview
+  :::code-preview
+  :badge[Badge] :badge[Outline]{variant="outline"}
 
-    #code
-    ```mdc
-    :badge[Badge] :badge[Outline]{variant="outline"}
-    ```
-    ::
-  ::
+  #code
+  ```mdc
+  :badge[Badge] :badge[Outline]{variant="outline"}
+  ```
+  :::
+
+#code
   ````mdc
   ::code-preview
   :badge[Badge] :badge[Outline]{variant="outline"}

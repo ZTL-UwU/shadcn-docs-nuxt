@@ -11,8 +11,7 @@ badges:
 
 ## 使用
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   tree:
@@ -27,29 +26,29 @@ badges:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-tree:
-  - app:
-    - components:
-      - Header.vue
-      - Footer.vue
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^ # This is highlighted
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  tree:
+    - app:
+      - components:
+        - Header.vue
+        - Footer.vue
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^ # This is highlighted
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ### 自定义
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   title: File Tree Title
@@ -69,33 +68,33 @@ tree:
         - ...
   ---
   ::
-::
-```mdc
-::file-tree
----
-title: File Tree Title
-icon: lucide:folder-tree
-autoSlash: false   # 是否自动在每个文件夹后添加斜杠
-showArrow: true    # 是否显示折叠箭头
-tree:
-  - components:
-    - layout:
-      - Header.vue
-      - Footer.vue
-      - ...
-    - content:
-      - Accordion.vue
-      - Alert.vue
-      - ProseCode.vue
-      - ...
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  title: File Tree Title
+  icon: lucide:folder-tree
+  autoSlash: false   # 是否自动在每个文件夹后添加斜杠
+  showArrow: true    # 是否显示折叠箭头
+  tree:
+    - components:
+      - layout:
+        - Header.vue
+        - Footer.vue
+        - ...
+      - content:
+        - Accordion.vue
+        - Alert.vue
+        - ProseCode.vue
+        - ...
+  ---
+  ::
+  ```
 ::
 ### 禁用图标
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   showIcon: false
@@ -111,30 +110,30 @@ tree:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-showIcon: false
-tree:
-  - app:
-    - components:
-      - Header.vue
-      - Footer.vue
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  showIcon: false
+  tree:
+    - app:
+      - components:
+        - Header.vue
+        - Footer.vue
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ### 差异
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   showIcon: false
@@ -150,24 +149,25 @@ tree:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-showIcon: false
-tree:
-  - app:
-    - + components:
-      - Header.vue
-      - "- Footer.vue"
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  showIcon: false
+  tree:
+    - app:
+      - + components:
+        - Header.vue
+        - "- Footer.vue"
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ## 属性

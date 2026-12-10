@@ -16,16 +16,16 @@ badges:
 
 在浅色和深色模式下显示不同的图片. 切换仅通过 CSS 完成, 因此首次绘制时就会显示正确的图片.
 
-::stack
-  ::div{class="p-4"}
-    ::color-mode-image
-    ---
-    light: /prose-img/light.png
-    dark: /prose-img/dark.png
-    alt: 颜色模式图像
-    ---
-    ::
+::code-preview
+  ::color-mode-image
+  ---
+  light: /prose-img/light.png
+  dark: /prose-img/dark.png
+  alt: 颜色模式图像
+  ---
   ::
+
+#code
   ```mdc
   ::color-mode-image
   ---

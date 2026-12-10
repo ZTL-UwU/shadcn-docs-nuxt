@@ -16,27 +16,27 @@ badges:
 
 Wrap a long code block, or a code group, to show only its first lines until the reader expands it.
 
-::stack
-  ::div{class="p-4"}
-    ::code-collapse
-    ```ts [nuxt.config.ts]
-    export default defineNuxtConfig({
-      extends: ['shadcn-docs-nuxt'],
-      i18n: {
-        defaultLocale: 'en',
-        locales: [
-          { code: 'en', name: 'English', language: 'en-US' },
-          { code: 'zh-cn', name: '简体中文', language: 'zh-CN' },
-        ],
-      },
-      site: {
-        url: 'https://example.com',
-      },
-      compatibilityDate: '2026-12-01',
-    });
-    ```
-    ::
+::code-preview
+  ::code-collapse
+  ```ts [nuxt.config.ts]
+  export default defineNuxtConfig({
+    extends: ['shadcn-docs-nuxt'],
+    i18n: {
+      defaultLocale: 'en',
+      locales: [
+        { code: 'en', name: 'English', language: 'en-US' },
+        { code: 'zh-cn', name: '简体中文', language: 'zh-CN' },
+      ],
+    },
+    site: {
+      url: 'https://example.com',
+    },
+    compatibilityDate: '2026-12-01',
+  });
+  ```
   ::
+
+#code
   ````mdc
   ::code-collapse
   ```ts [nuxt.config.ts]

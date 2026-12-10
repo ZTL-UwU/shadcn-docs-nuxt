@@ -13,16 +13,15 @@ badges:
 
 ## 使用
 
-::stack
-::div{class="p-4"}
-  ::callout{icon="lucide:info"}
-  一个包含 `code` 和[链接](/zh-cn)的**默认**标注.
-  ::
-  ::callout{color="secondary" icon="lucide:info"}
-  一个包含 `code` 和[链接](/zh-cn)的**次要**标注.
-  ::
+::code-preview
+::callout{icon="lucide:info"}
+一个包含 `code` 和[链接](/zh-cn)的**默认**标注.
+::
+::callout{color="secondary" icon="lucide:info"}
+一个包含 `code` 和[链接](/zh-cn)的**次要**标注.
 ::
 
+#code
 ```mdc
 ::callout{icon="lucide:info"}
   一个包含 `code` 和[链接](/zh-cn)的**默认**标注.
@@ -36,12 +35,12 @@ badges:
 
 ### 链接
 
-::stack
-  ::div{class="p-4"}
-    ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
-      A **link** callout.
-    ::
+::code-preview
+  ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
+    A **link** callout.
   ::
+
+#code
   ```mdc
   ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
     A **link** callout.
@@ -53,12 +52,12 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="info" icon="lucide:info"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="info" icon="lucide:info"}
         一个包含 `code` 和[链接](/zh-cn)的**信息**标注.
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="info" icon="lucide:info"}
         一个包含 `code` 和[链接](/zh-cn)的**信息**标注.
@@ -68,12 +67,12 @@ badges:
   ::
 
   ::tabs-item{label="success" icon="lucide:lightbulb"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="success" icon="lucide:lightbulb"}
         一个包含 `code` 和[链接](/zh-cn)的**成功**标注.
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="success" icon="lucide:lightbulb"}
         一个包含 `code` 和[链接](/zh-cn)的**成功**标注.
@@ -83,12 +82,12 @@ badges:
   ::
 
   ::tabs-item{label="warning" icon="lucide:triangle-alert"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="warning" icon="lucide:triangle-alert"}
         一个包含 `code` 和[链接](/zh-cn)的**警告**标注.
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="warning" icon="lucide:triangle-alert"}
         一个包含 `code` 和[链接](/zh-cn)的**警告**标注.
@@ -98,12 +97,12 @@ badges:
   ::
 
   ::tabs-item{label="error" icon="lucide:circle-x"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="error" icon="lucide:circle-x"}
         一个包含 `code` 和[链接](/zh-cn)的**错误**标注.
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="error" icon="lucide:circle-x"}
         一个包含 `code` 和[链接](/zh-cn)的**错误**标注.
@@ -113,12 +112,12 @@ badges:
   ::
 
   ::tabs-item{label="primary" icon="lucide:test-tube"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="primary" icon="lucide:test-tube"}
         一个包含 `code` 和[链接](/zh-cn)的**主要**标注.
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="primary" icon="lucide:test-tube"}
         一个包含 `code` 和[链接](/zh-cn)的**主要**标注.
@@ -130,12 +129,12 @@ badges:
 
 ### 标题
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::callout{title="Title" icon="lucide:layout-list"}
     一个带标题的标注.
   ::
-  ::
+
+#code
   ```mdc
   ::callout{title="Title" icon="lucide:layout-list"}
     一个带标题的标注.
@@ -147,21 +146,21 @@ badges:
 
 `::note`{lang="mdc"}, `::tip`{lang="mdc"}, `::warning`{lang="mdc"} 和 `::caution`{lang="mdc"} 是预设了颜色和图标的标注. 它们支持其他所有标注属性.
 
-::stack
-  ::div{class="p-4"}
-    ::note
-      这是一些补充信息.
-    ::
-    ::tip
-      这是一条实用的建议.
-    ::
-    ::warning
-      请谨慎操作, 这可能会产生意想不到的结果.
-    ::
-    ::caution
-      此操作无法撤销.
-    ::
-  ::
+::code-preview
+::note
+  这是一些补充信息.
+::
+::tip
+  这是一条实用的建议.
+::
+::warning
+  请谨慎操作, 这可能会产生意想不到的结果.
+::
+::caution
+  此操作无法撤销.
+::
+
+#code
 ```mdc
 ::note
 这是一些补充信息.

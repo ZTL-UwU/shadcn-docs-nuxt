@@ -13,14 +13,13 @@ badges:
 
 ## Usage
 
-::stack
-  ::div{class="p-4"}
-    :read-more{to="/getting-started/writing/markdown"}
-    :read-more{title="Nuxt website" to="https://nuxt.com/"}
-    :read-more{to="https://nuxt.com/"}
-    :read-more{icon="lucide:link" to="https://nuxt.com/"}
-  ::
+::code-preview
+  :read-more{to="/getting-started/writing/markdown"}
+  :read-more{title="Nuxt website" to="https://nuxt.com/"}
+  :read-more{to="https://nuxt.com/"}
+  :read-more{icon="lucide:link" to="https://nuxt.com/"}
 
+#code
   ```mdc
   :read-more{to="/getting-started/writing/markdown"}
   :read-more{title="Nuxt website" to="https://nuxt.com/"}

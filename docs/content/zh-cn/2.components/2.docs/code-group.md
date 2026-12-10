@@ -16,32 +16,31 @@ badges:
 
 ## 使用
 
-::stack
-  ::div{class="p-4"}
-    ::code-group
-      ```vue [app.vue]
-      <template>
-        <div>
-          <NuxtLayout>
-            <NuxtPage />
-          </NuxtLayout>
-        </div>
-      </template>
-      ```
+::code-preview
+  ::code-group
+    ```vue [app.vue]
+    <template>
+      <div>
+        <NuxtLayout>
+          <NuxtPage />
+        </NuxtLayout>
+      </div>
+    </template>
+    ```
 
-      ```vue [pages/index.vue]
-      <template>
-        <div>
-          <h1>Welcome to the homepage</h1>
-          <HelloWorld>
-            This is an auto-imported component
-          </HelloWorld>
-        </div>
-      </template>
-      ```
-    ::
+    ```vue [pages/index.vue]
+    <template>
+      <div>
+        <h1>Welcome to the homepage</h1>
+        <HelloWorld>
+          This is an auto-imported component
+        </HelloWorld>
+      </div>
+    </template>
+    ```
   ::
 
+#code
   ```mdc
   ::code-group
     ```vue [app.vue]

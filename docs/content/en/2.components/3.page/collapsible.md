@@ -16,16 +16,16 @@ badges:
 
 ### Simple
 
-::stack
-  ::div{class="p-4 md:p-6"}
-    ::collapsible
-    #title
-    Show properties
+::code-preview
+  ::collapsible
+  #title
+  Show properties
 
-    #content
-    This is a **Simple** style collapsible.
-    ::
+  #content
+  This is a **Simple** style collapsible.
   ::
+
+#code
   ```mdc
   ::collapsible
   #title
@@ -39,12 +39,12 @@ badges:
 
 ### Card
 
-::stack
-  ::div{class="p-4 md:p-6"}
-    ::collapsible{variant="card" title="@peduarte starred 3 repositories"}
-    @radix-ui/primitives
-    ::
+::code-preview
+  ::collapsible{variant="card" title="@peduarte starred 3 repositories"}
+  @radix-ui/primitives
   ::
+
+#code
   ```mdc
   ::collapsible{variant="card" title="@peduarte starred 3 repositories"}
   @radix-ui/primitives

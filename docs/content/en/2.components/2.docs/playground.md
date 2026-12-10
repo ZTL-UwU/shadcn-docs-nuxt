@@ -12,17 +12,17 @@ badges:
 
 ### Stackblitz
 
-::stack
-  ::div{class="p-4"}
-    ::playground
-    ---
-    provider: stackblitz
-    repo: nuxt/starter
-    branch: v3
-    file: app.vue
-    ---
-    ::
+::code-preview
+  ::playground
+  ---
+  provider: stackblitz
+  repo: nuxt/starter
+  branch: v3
+  file: app.vue
+  ---
   ::
+
+#code
   ```mdc
   ::playground
   ---
@@ -37,17 +37,17 @@ badges:
 
 ### CodeSandbox
 
-::stack
-  ::div{class="p-4"}
-    ::playground
-    ---
-    provider: codesandbox
-    repo: nuxt/starter
-    branch: v3
-    file: app.vue
-    ---
-    ::
+::code-preview
+  ::playground
+  ---
+  provider: codesandbox
+  repo: nuxt/starter
+  branch: v3
+  file: app.vue
+  ---
   ::
+
+#code
   ```mdc
   ::playground
   ---

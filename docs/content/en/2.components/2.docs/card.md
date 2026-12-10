@@ -16,8 +16,7 @@ badges:
 
 ## Usage
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::card
   ---
   icon: lucide:box
@@ -35,7 +34,8 @@ badges:
   #footer
   Footer
   ::
-  ::
+
+#code
   ```mdc
   ::card
   ---
@@ -59,8 +59,7 @@ badges:
 
 ### Link
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::card
   ---
   to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
@@ -74,7 +73,8 @@ badges:
   #content
   Beautifully designed **Nuxt Content** template with **shadcn-vue**. _Customizable. Compatible. Open Source._
   ::
-  ::
+
+#code
   ```mdc
   ::card
   ---
@@ -94,8 +94,7 @@ badges:
 
 ### Horizontal
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::card
   ---
   icon: 'lucide:fold-horizontal'
@@ -109,7 +108,8 @@ badges:
   #description
   Beautifully designed **Nuxt Content** template with **shadcn-vue**. _Customizable. Compatible. Open Source._
   ::
-  ::
+
+#code
   ```mdc
   ::card
   ---
@@ -129,8 +129,7 @@ badges:
 
 ### Image
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::card
   ---
   img: /og-nuxt.png
@@ -141,7 +140,8 @@ badges:
   #content
   Beautifully designed **Nuxt Content** template with **shadcn-vue**. _Customizable. Compatible. Open Source._
   ::
-  ::
+
+#code
   ```mdc
   ::card
   ---

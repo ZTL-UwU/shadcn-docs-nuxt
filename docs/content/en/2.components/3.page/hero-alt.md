@@ -12,29 +12,29 @@ toc: false
 
 ## Usage
 
-::stack
-  ::div{class="p-4"}
-    ::hero-alt
-    ---
-    announcement:
-      title: 'Introducing Charts'
-      icon: 'lucide:pie-chart'
+::code-preview
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
       to: /getting-started
-    actions:
-      - name: Get Started
-        to: /getting-started
-      - name: GitHub
-        variant: ghost
-        to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
-    ---
+    - name: GitHub
+      variant: ghost
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+  ---
 
-    #title
-    Build your component library
+  #title
+  Build your component library
 
-    #description
-    Beautifully designed components that you can copy and paste into your apps.
-    ::
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
   ::
+
+#code
   ```mdc
   ::hero-alt
   ---
@@ -62,33 +62,33 @@ toc: false
 
 ### Right
 
-::stack
-  ::div{class="p-4"}
-    ::hero-alt
-    ---
-    announcement:
-      title: 'Introducing Charts'
-      icon: 'lucide:pie-chart'
+::code-preview
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
       to: /getting-started
-    actions:
-      - name: Get Started
-        to: /getting-started
-      - name: GitHub
-        variant: ghost
-        to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
-    mobileRight: 'top' # 'top' | 'bottom'
-    ---
+    - name: GitHub
+      variant: ghost
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+  mobileRight: 'top' # 'top' | 'bottom'
+  ---
 
-    #title
-    Build your component library
+  #title
+  Build your component library
 
-    #description
-    Beautifully designed components that you can copy and paste into your apps.
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
 
-    #right
-    ![logo](/logo.svg)
-    ::
+  #right
+  ![logo](/logo.svg)
   ::
+
+#code
   ```mdc
   ::hero-alt
   ---

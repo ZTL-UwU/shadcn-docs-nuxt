@@ -11,8 +11,7 @@ badges:
 
 ## 使用
 
-::stack
-::div{class="p-4 md:p-8"}
+::code-preview
   ::stack
   ::div{class="p-6 text-3xl font-bold"}
   ✨ shadcn-docs-nuxt
@@ -36,32 +35,33 @@ badges:
   See MDC components provided by **shadcn-docs-nuxt**.
   ::
   ::
-::
-````mdc
-::stack
-  ::div{class="p-6 text-3xl font-bold"}
-  ✨ shadcn-docs-nuxt
-  ::
-  ```mdc
-  ---
-  title: Installation
-  description: How to install shadcn-docs-nuxt in your app.
-  icon: lucide:play
-  ---
 
-  ## Using the starter template
-  ```
-  :pm-x{command="create-shadcn-docs my-docs"}
-  :read-more{title="Installation" to="/getting-started/installation"}
-  ::card
-  ---
-  title: Components
-  icon: lucide:box
-  ---
-  See MDC components provided by **shadcn-docs-nuxt**.
+#code
+  ````mdc
+  ::stack
+    ::div{class="p-6 text-3xl font-bold"}
+    ✨ shadcn-docs-nuxt
+    ::
+    ```mdc
+    ---
+    title: Installation
+    description: How to install shadcn-docs-nuxt in your app.
+    icon: lucide:play
+    ---
+
+    ## Using the starter template
+    ```
+    :pm-x{command="create-shadcn-docs my-docs"}
+    :read-more{title="Installation" to="/getting-started/installation"}
+    ::card
+    ---
+    title: Components
+    icon: lucide:box
+    ---
+    See MDC components provided by **shadcn-docs-nuxt**.
+    ::
   ::
-::
-````
+  ````
 ::
 
 可堆叠组件:

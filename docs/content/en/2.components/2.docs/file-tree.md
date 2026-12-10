@@ -11,8 +11,7 @@ badges:
 
 ## Usage
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   tree:
@@ -27,29 +26,29 @@ badges:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-tree:
-  - app:
-    - components:
-      - Header.vue
-      - Footer.vue
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^ # This is highlighted
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  tree:
+    - app:
+      - components:
+        - Header.vue
+        - Footer.vue
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^ # This is highlighted
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ### Customizations
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   title: File Tree Title
@@ -69,33 +68,33 @@ tree:
         - ...
   ---
   ::
-::
-```mdc
-::file-tree
----
-title: File Tree Title
-icon: lucide:folder-tree
-autoSlash: false   # Whether to add a slash after every folder automatically
-showArrow: true    # Whether to show the collapse arrow
-tree:
-  - components:
-    - layout:
-      - Header.vue
-      - Footer.vue
-      - ...
-    - content:
-      - Accordion.vue
-      - Alert.vue
-      - ProseCode.vue
-      - ...
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  title: File Tree Title
+  icon: lucide:folder-tree
+  autoSlash: false   # Whether to add a slash after every folder automatically
+  showArrow: true    # Whether to show the collapse arrow
+  tree:
+    - components:
+      - layout:
+        - Header.vue
+        - Footer.vue
+        - ...
+      - content:
+        - Accordion.vue
+        - Alert.vue
+        - ProseCode.vue
+        - ...
+  ---
+  ::
+  ```
 ::
 ### Disable Icons
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   showIcon: false
@@ -111,30 +110,30 @@ tree:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-showIcon: false
-tree:
-  - app:
-    - components:
-      - Header.vue
-      - Footer.vue
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  showIcon: false
+  tree:
+    - app:
+      - components:
+        - Header.vue
+        - Footer.vue
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ### Diff
 
-::stack
-::div{class="p-4"}
+::code-preview
   ::file-tree
   ---
   showIcon: false
@@ -150,24 +149,25 @@ tree:
       - index.md
   ---
   ::
-::
-```mdc
-::file-tree
----
-showIcon: false
-tree:
-  - app:
-    - + components:
-      - Header.vue
-      - "- Footer.vue"
-    - composables:
-      - useErrorHandler.ts
-    - ^app.vue^
-  - docs:
-    - index.md
----
-::
-```
+
+#code
+  ```mdc
+  ::file-tree
+  ---
+  showIcon: false
+  tree:
+    - app:
+      - + components:
+        - Header.vue
+        - "- Footer.vue"
+      - composables:
+        - useErrorHandler.ts
+      - ^app.vue^
+    - docs:
+      - index.md
+  ---
+  ::
+  ```
 ::
 
 ## Props

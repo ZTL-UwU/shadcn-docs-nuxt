@@ -16,17 +16,17 @@ badges:
 
 在代码上方显示其渲染效果. 示例放在默认插槽中, 代码放在 `#code` 中.
 
-::stack
-  ::div{class="p-4"}
-    ::code-preview
-    :badge[Badge] :badge[Outline]{variant="outline"}
+::code-preview
+  :::code-preview
+  :badge[Badge] :badge[Outline]{variant="outline"}
 
-    #code
-    ```mdc
-    :badge[Badge] :badge[Outline]{variant="outline"}
-    ```
-    ::
-  ::
+  #code
+  ```mdc
+  :badge[Badge] :badge[Outline]{variant="outline"}
+  ```
+  :::
+
+#code
   ````mdc
   ::code-preview
   :badge[Badge] :badge[Outline]{variant="outline"}

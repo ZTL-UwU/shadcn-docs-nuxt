@@ -14,8 +14,7 @@ badges:
 
 ## 使用
 
-::stack
-  ::div{class="p-3 flex gap-4"}
+::code-preview
   ::button-link{right-icon="lucide:arrow-up-right" to="/getting-started" target="_blank"}
     Get Started
   ::
@@ -25,7 +24,8 @@ badges:
   ::button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/ZTL-UwU/shadcn-docs-nuxt" blank}
     Ghost
   ::
-  ::
+
+#code
   ```mdc
   ::button-link{right-icon="lucide:arrow-up-right" to="/getting-started" target="_blank"}
     Get Started

@@ -16,16 +16,16 @@ badges:
 
 Show a different image in light and dark mode. The switch is done with CSS only, so the right image is there on the first paint.
 
-::stack
-  ::div{class="p-4"}
-    ::color-mode-image
-    ---
-    light: /prose-img/light.png
-    dark: /prose-img/dark.png
-    alt: Color Mode Image
-    ---
-    ::
+::code-preview
+  ::color-mode-image
+  ---
+  light: /prose-img/light.png
+  dark: /prose-img/dark.png
+  alt: Color Mode Image
+  ---
   ::
+
+#code
   ```mdc
   ::color-mode-image
   ---

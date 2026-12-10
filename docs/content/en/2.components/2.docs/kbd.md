@@ -11,11 +11,11 @@ badges:
 
 ## Usage
 
-::stack
-::div{class="p-4"}
-  :kbd{value="meta"} :kbd{value="K"} :br
-  :kbd{value="xs" size="xs"} :kbd{value="sm"} :kbd{value="md" size="md"}
-::
+::code-preview
+:kbd{value="meta"} :kbd{value="K"} :br
+:kbd{value="xs" size="xs"} :kbd{value="sm"} :kbd{value="md" size="md"}
+
+#code
 ```mdc
 :kbd{value="meta"} :kbd{value="K"}
 

@@ -13,16 +13,15 @@ badges:
 
 ## Usage
 
-::stack
-::div{class="p-4"}
-  ::callout{icon="lucide:info"}
-  A **default** callout with `code` and a [link](/).
-  ::
-  ::callout{color="secondary" icon="lucide:info"}
-  A **secondary** callout with `code` and a [link](/).
-  ::
+::code-preview
+::callout{icon="lucide:info"}
+A **default** callout with `code` and a [link](/).
+::
+::callout{color="secondary" icon="lucide:info"}
+A **secondary** callout with `code` and a [link](/).
 ::
 
+#code
 ```mdc
 ::callout{icon="lucide:info"}
   A **default** callout with `code` and a [link](/).
@@ -36,12 +35,12 @@ badges:
 
 ### Link
 
-::stack
-  ::div{class="p-4"}
-    ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
-      A **link** callout.
-    ::
+::code-preview
+  ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
+    A **link** callout.
   ::
+
+#code
   ```mdc
   ::callout{to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank" icon="lucide:link"}
     A **link** callout.
@@ -53,12 +52,12 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="info" icon="lucide:info"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="info" icon="lucide:info"}
         An **info** callout with `code` and a [link](/).
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="info" icon="lucide:info"}
         An **info** callout with `code` and a [link](/).
@@ -68,12 +67,12 @@ badges:
   ::
 
   ::tabs-item{label="success" icon="lucide:lightbulb"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="success" icon="lucide:lightbulb"}
         A **success** callout with `code` and a [link](/).
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="success" icon="lucide:lightbulb"}
         A **success** callout with `code` and a [link](/).
@@ -83,12 +82,12 @@ badges:
   ::
 
   ::tabs-item{label="warning" icon="lucide:triangle-alert"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="warning" icon="lucide:triangle-alert"}
         A **warning** callout with `code` and a [link](/).
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="warning" icon="lucide:triangle-alert"}
         A **warning** callout with `code` and a [link](/).
@@ -98,12 +97,12 @@ badges:
   ::
 
   ::tabs-item{label="error" icon="lucide:circle-x"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="error" icon="lucide:circle-x"}
         An **error** callout with `code` and a [link](/).
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="error" icon="lucide:circle-x"}
         An **error** callout with `code` and a [link](/).
@@ -113,12 +112,12 @@ badges:
   ::
 
   ::tabs-item{label="primary" icon="lucide:test-tube"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       ::callout{color="primary" icon="lucide:test-tube"}
         A **primary** callout with `code` and a [link](/).
       ::
-      ::
+
+    #code
       ```mdc
       ::callout{color="primary" icon="lucide:test-tube"}
         A **primary** callout with `code` and a [link](/).
@@ -130,12 +129,12 @@ badges:
 
 ### Title
 
-::stack
-  ::div{class="p-4"}
+::code-preview
   ::callout{title="Title" icon="lucide:layout-list"}
     A callout with a title.
   ::
-  ::
+
+#code
   ```mdc
   ::callout{title="Title" icon="lucide:layout-list"}
     A callout with a title.
@@ -147,21 +146,21 @@ badges:
 
 `::note`{lang="mdc"}, `::tip`{lang="mdc"}, `::warning`{lang="mdc"} and `::caution`{lang="mdc"} are callouts with a preset color and icon. They take every other callout prop.
 
-::stack
-  ::div{class="p-4"}
-    ::note
-      Here's some additional information.
-    ::
-    ::tip
-      Here's a helpful suggestion.
-    ::
-    ::warning
-      Be careful with this action as it might have unexpected results.
-    ::
-    ::caution
-      This action cannot be undone.
-    ::
-  ::
+::code-preview
+::note
+  Here's some additional information.
+::
+::tip
+  Here's a helpful suggestion.
+::
+::warning
+  Be careful with this action as it might have unexpected results.
+::
+::caution
+  This action cannot be undone.
+::
+
+#code
 ```mdc
 ::note
 Here's some additional information.

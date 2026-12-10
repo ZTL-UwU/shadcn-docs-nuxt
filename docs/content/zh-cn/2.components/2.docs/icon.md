@@ -17,14 +17,13 @@ badges:
 
 ## 使用
 
-::stack
-  ::div{class="p-4 space-x-2"}
-    :icon{name="lucide:box"}
-    :icon{name="vscode-icons:file-type-js-official"}
-    :icon{name="vscode-icons:file-type-vue"}
-    :icon{name="vscode-icons:file-type-nuxt" :size="30"}
-  ::
+::code-preview
+  :icon{name="lucide:box"}
+  :icon{name="vscode-icons:file-type-js-official"}
+  :icon{name="vscode-icons:file-type-vue"}
+  :icon{name="vscode-icons:file-type-nuxt" :size="30"}
 
+#code
   ```mdc
   :icon{name="lucide:box"}
   :icon{name="vscode-icons:file-type-js-official"}
@@ -47,8 +46,7 @@ npm i -D @iconify-json/collection-name
 
 你可以在 `smart-icon` 中使用 iconify 图标, emoji 和 url. Smart icon 会自动渲染它们. 在 v2 中, `:icon` 是 `:smart-icon` 的别名, 因此同样支持这三种.
 
-::stack
-::div{class="p-4"}
+::code-preview
   **Iconify**
   <div class="space-x-2">
 
@@ -74,8 +72,8 @@ npm i -D @iconify-json/collection-name
   :smart-icon{name="https://vueuse.org/favicon.svg" :size="40"}
 
   </div>
-::
 
+#code
   ```mdc
   **Iconify**
   :smart-icon{name="lucide:box"}

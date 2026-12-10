@@ -13,15 +13,15 @@ badges:
 
 ## Usage
 
-::stack
-  ::div{class="p-3"}
+::code-preview
   ::badge
     Default
   ::
   ::badge{size="sm"}
     Small
   ::
-  ::
+
+#code
   ```mdc
   ::badge
     Default
@@ -36,10 +36,10 @@ badges:
 
 ::tabs{variant="line"}
   ::tabs-item{label="outline"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Outline]{variant="outline"}
-      ::
+
+    #code
       ```mdc
       :badge[Outline]{variant="outline"}
       ```
@@ -47,10 +47,10 @@ badges:
   ::
 
   ::tabs-item{label="secondary"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Secondary]{variant="secondary"}
-      ::
+
+    #code
       ```mdc
       :badge[Secondary]{variant="secondary"}
       ```
@@ -58,10 +58,10 @@ badges:
   ::
 
   ::tabs-item{label="info"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Info]{color="info"}
-      ::
+
+    #code
       ```mdc
       :badge[Info]{color="info"}
       ```
@@ -69,10 +69,10 @@ badges:
   ::
 
   ::tabs-item{label="warning"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Warning]{color="warning"}
-      ::
+
+    #code
       ```mdc
       :badge[Warning]{color="warning"}
       ```
@@ -80,10 +80,10 @@ badges:
   ::
 
   ::tabs-item{label="success"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Success]{color="success"}
-      ::
+
+    #code
       ```mdc
       :badge[Success]{color="success"}
       ```
@@ -91,10 +91,10 @@ badges:
   ::
 
   ::tabs-item{label="error"}
-    ::stack
-      ::div{class="p-3"}
+    ::code-preview
       :badge[Error]{color="error"}
-      ::
+
+    #code
       ```mdc
       :badge[Error]{color="error"}
       ```
@@ -104,12 +104,12 @@ badges:
 
 ### Link
 
-::stack
-  ::div{class="p-3"}
+::code-preview
   ::badge{variant="outline" color="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
   Link
   ::
-  ::
+
+#code
   ```mdc
   ::badge{variant="outline" color="info" to="https://github.com/ZTL-UwU/shadcn-docs-nuxt" target="_blank"}
   Link
