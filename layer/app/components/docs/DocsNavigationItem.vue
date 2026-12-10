@@ -9,7 +9,10 @@
         class="flex items-center gap-2 px-2 pb-1.5 text-xs font-medium text-muted-foreground"
         :class="level === 0 ? 'pt-4' : 'pt-3'"
       >
-        <DocsNavigationLabel :item="item" />
+        <DocsNavigationLabel
+          :item="item"
+          hide-icon
+        />
       </div>
       <DocsNavigationList
         :items="item.children!"
@@ -23,7 +26,7 @@
       v-model:open="open"
     >
       <UiCollapsibleTrigger
-        :class="cn(rowClass, 'w-full cursor-pointer text-left', containsActive && !open ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')"
+        :class="cn(rowClass, 'w-full cursor-pointer text-left hover:bg-accent hover:text-accent-foreground', containsActive && !open && 'bg-accent text-accent-foreground')"
       >
         <Icon
           v-if="folderStyle === 'tree'"
@@ -60,7 +63,7 @@
       :aria-current="isActive ? 'page' : undefined"
       :class="cn(rowClass, isActive
         ? 'bg-accent text-accent-foreground'
-        : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground')"
+        : 'hover:bg-accent hover:text-accent-foreground')"
     >
       <DocsNavigationLabel :item="item" />
     </AppLink>
@@ -121,7 +124,7 @@ watch(containsActive, (value) => {
 });
 
 const rowClass = computed(() => cn(
-  'flex w-full min-w-0 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50',
+  'flex w-full min-w-0 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium text-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50',
   props.item.navTruncate === false ? 'min-h-8 py-1.5' : 'h-8',
 ));
 </script>

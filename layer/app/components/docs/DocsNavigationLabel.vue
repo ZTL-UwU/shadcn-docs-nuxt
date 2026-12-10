@@ -1,6 +1,6 @@
 <template>
   <Icon
-    v-if="icon"
+    v-if="icon && !hideIcon"
     :name="icon"
     class="size-4 shrink-0"
   />
@@ -26,6 +26,7 @@ import type { PageBadge } from '../../types';
 
 const props = defineProps<{
   item: ContentNavigationItem;
+  hideIcon?: boolean;
 }>();
 
 const icon = computed(() => typeof props.item.icon === 'string' ? props.item.icon : undefined);

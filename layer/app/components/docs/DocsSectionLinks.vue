@@ -1,7 +1,7 @@
 <template>
   <ul
     data-slot="docs-section-links"
-    class="flex flex-col gap-1 border-b pb-4"
+    class="flex flex-col gap-0.5 border-b pb-4"
   >
     <li
       v-for="section in sections"
@@ -10,10 +10,10 @@
       <AppLink
         :to="section.to"
         :aria-current="section.active ? 'page' : undefined"
-        class="flex h-8 items-center gap-2 rounded-md px-2 text-[0.8rem] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        class="flex h-8 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium text-foreground transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         :class="section.active
-          ? 'bg-muted font-medium text-primary'
-          : 'text-foreground/80 hover:bg-muted hover:text-primary'"
+          ? 'bg-accent text-accent-foreground'
+          : 'hover:bg-accent hover:text-accent-foreground'"
         @click="emit('navigate')"
       >
         <Icon
