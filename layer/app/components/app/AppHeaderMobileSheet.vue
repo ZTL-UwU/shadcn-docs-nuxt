@@ -53,25 +53,10 @@
           </template>
         </div>
 
-        <div
+        <DocsSectionLinks
           v-if="subNavigationMode && sections.length"
-          class="mb-4 flex flex-col gap-0.5 border-b pb-4"
-        >
-          <AppLink
-            v-for="section in sections"
-            :key="section.to"
-            :to="section.to"
-            class="flex h-8 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium transition-colors"
-            :class="section.active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'"
-          >
-            <Icon
-              v-if="section.icon"
-              :name="section.icon"
-              class="size-4"
-            />
-            {{ section.label }}
-          </AppLink>
-        </div>
+          class="mb-4"
+        />
 
         <AppSearchButton
           v-if="searchInAside"

@@ -1,5 +1,6 @@
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { Ref } from 'vue';
+import type { PageBadge } from '../types';
 
 export function getFirstPagePath(item: ContentNavigationItem): string {
   if (typeof item.redirect === 'string' && item.redirect) {
@@ -50,6 +51,7 @@ export function useSubNavigation(providedNavigation?: Ref<ContentNavigationItem[
       .map(item => ({
         label: item.title,
         icon: item.icon as string | undefined,
+        badges: (Array.isArray(item.navBadges) ? item.navBadges : []) as PageBadge[],
         to: getFirstPagePath(item),
         active: route.path === item.path || route.path.startsWith(`${item.path}/`),
       }));
