@@ -60,7 +60,7 @@
       v-else
       :to="item.path"
       :data-active="isActive || undefined"
-      :aria-current="isActive ? 'page' : undefined"
+      :aria-current="isCurrentRoute ? 'page' : undefined"
       :class="cn(rowClass, isActive
         ? 'bg-accent text-accent-foreground'
         : 'hover:bg-accent hover:text-accent-foreground')"
@@ -72,8 +72,9 @@
 
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content';
+import type { MaybeRefOrGetter } from 'vue';
 import { cn } from '../../lib/utils';
-import { navigationContains, normalizePath } from '../../utils/navigation';
+import { DOCS_NAVIGATION_ACTIVE_PATH, navigationContains, normalizePath } from '../../utils/navigation';
 
 const props = defineProps<{
   item: ContentNavigationItem;
@@ -87,8 +88,14 @@ const collapsedMap = useCollapsedMap();
 type FolderStyle = 'default' | 'tree' | 'group';
 
 const isFolder = computed(() => !!props.item.children?.length);
-const isActive = computed(() => normalizePath(props.item.path) === normalizePath(route.path));
-const containsActive = computed(() => isFolder.value && navigationContains(props.item, route.path));
+// Previews (such as the landing page showcase) can mark a page other than
+// the current route as active.
+const activePathOverride = inject<MaybeRefOrGetter<string | undefined> | undefined>(DOCS_NAVIGATION_ACTIVE_PATH, undefined);
+const activePath = computed(() => toValue(activePathOverride) ?? route.path);
+const isActive = computed(() => normalizePath(props.item.path) === normalizePath(activePath.value));
+// `aria-current` always follows the real route, even in a preview.
+const isCurrentRoute = computed(() => normalizePath(props.item.path) === normalizePath(route.path));
+const containsActive = computed(() => isFolder.value && navigationContains(props.item, activePath.value));
 
 const folderStyle = computed<FolderStyle>(() => {
   const own = (props.item.sidebar as { style?: FolderStyle } | undefined)?.style;

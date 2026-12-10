@@ -2,7 +2,7 @@
   <div
     v-if="page"
     data-slot="landing"
-    class="mx-auto w-full max-w-(--container-max-width) px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+    class="mx-auto w-full max-w-(--container-max-width) px-4 pb-16 sm:px-6 md:pb-24 lg:px-8"
   >
     <ContentRenderer
       :value="page"

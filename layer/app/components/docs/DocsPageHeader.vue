@@ -17,9 +17,12 @@
     </slot>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-      <h1 class="scroll-m-24 text-3xl font-semibold tracking-tight text-balance text-foreground">
+      <component
+        :is="titleAs"
+        class="scroll-m-24 text-3xl font-semibold tracking-tight text-balance text-foreground"
+      >
         {{ page.title }}
-      </h1>
+      </component>
       <div
         v-if="$slots.links || page.links?.length"
         class="flex shrink-0 flex-wrap items-center gap-2 sm:pt-1"
@@ -120,9 +123,13 @@ import type { DocsPageBase } from '../../types';
 import { findPageHeadline } from '@nuxt/content/utils';
 import AppLink from '../app/AppLink.vue';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   page: DocsPageBase;
-}>();
+  /** Element for the title; previews embedded in another page use `h2`. */
+  titleAs?: 'h1' | 'h2';
+}>(), {
+  titleAs: 'h1',
+});
 
 const appConfig = useAppConfig();
 const navigation = useNavigationTree();

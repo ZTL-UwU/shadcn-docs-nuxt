@@ -72,7 +72,6 @@
         v-if="post.authors?.length"
         :authors="post.authors"
         :linked="false"
-        class="border-t border-border pt-3"
       />
     </div>
   </article>

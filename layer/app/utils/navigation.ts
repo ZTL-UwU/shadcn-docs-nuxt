@@ -159,3 +159,9 @@ export function groupNavigation(navigation: ContentNavigationItem[] | null | und
 
   return loose.length ? [{ title: '', items: loose }, ...groups] : groups;
 }
+
+/**
+ * Provide a path (or a getter/ref) under this key to make the docs navigation
+ * below treat it as the current page, e.g. in a preview on another route.
+ */
+export const DOCS_NAVIGATION_ACTIVE_PATH = 'shadcn-docs:navigation-active-path';
