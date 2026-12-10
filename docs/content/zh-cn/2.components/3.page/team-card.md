@@ -60,7 +60,6 @@ badges:
         to: https://ko-fi.com/ztl_uwu
     ---
     ::
-
     ::team-card
     ---
     center: false
