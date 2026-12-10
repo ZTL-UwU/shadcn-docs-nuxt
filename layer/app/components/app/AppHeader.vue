@@ -1,7 +1,7 @@
 <template>
   <header
     data-slot="app-header"
-    class="sticky top-(--banner-height) z-40 w-full bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80"
+    class="sticky top-(--banner-height) z-40 w-full bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 max-lg:[html:has([data-slot=docs-aside-mobile-bar])_&]:backdrop-filter-none"
     :class="appConfig.header?.border !== false && 'border-b'"
   >
     <div class="mx-auto flex h-(--header-height) w-full max-w-(--container-max-width) items-center gap-2 px-4 sm:px-6 lg:px-8">

@@ -6,7 +6,7 @@
     :target="banner?.target"
     :border="banner?.border"
     :show-close="banner?.showClose"
-    class="sticky top-0 z-50"
+    class="sticky top-0 z-50 max-lg:[html:has([data-slot=docs-aside-mobile-bar])_&]:backdrop-filter-none"
     role="region"
     :aria-label="t('banner.label')"
     data-slot="app-banner"

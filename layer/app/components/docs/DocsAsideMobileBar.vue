@@ -1,9 +1,16 @@
 <template>
+  <!--
+    The blur sits on a layer (`before`) that reaches up behind the banner and
+    header, which drop their own blur while this bar is on the page. Two stacked
+    blurs would each sample only what is under them and split at the seam. The
+    tint (`after`) is a layer above the blur, since the blur covers the bar's own
+    background.
+  -->
   <UiCollapsible
     v-if="links.length"
     v-model:open="open"
     data-slot="docs-aside-mobile-bar"
-    class="sticky top-(--docs-offset) z-30 -mx-4 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 sm:-mx-6 lg:hidden"
+    class="sticky top-(--docs-offset) z-30 -mx-4 border-b sm:-mx-6 lg:hidden before:pointer-events-none before:absolute before:inset-x-0 before:-top-(--docs-offset) before:bottom-0 before:-z-20 before:backdrop-blur after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-background/95 supports-backdrop-filter:after:bg-background/80"
   >
     <UiCollapsibleTrigger class="flex h-(--docs-mobile-bar-height) w-full cursor-pointer items-center gap-2 px-4 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-6">
       <Icon
