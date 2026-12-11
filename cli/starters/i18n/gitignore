@@ -1,20 +1,25 @@
-# Generated Nuxt and Content v3 directories
-.nuxt/
-.output/
-.data/
-.nitro/
-.cache/
-dist/
+# Nuxt build and runtime output (.data holds the Content v3 SQLite db)
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
 
-# Installed packages
-node_modules/
+# Dependencies
+node_modules
 
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Debug logs and OS metadata
+# Logs
+logs
 *.log
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
 .DS_Store
 Thumbs.db
+.idea
+.fleet
