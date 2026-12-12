@@ -1,6 +1,6 @@
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery';
 import { existsSync, readdirSync } from 'node:fs';
-import { createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
+import { addPlugin, createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git';
 import { findLocaleFile, getLocaleDir, normalizeLocale } from '../utils/locale';
@@ -14,6 +14,7 @@ interface ShadcnDocsI18nOptions {
   locales?: I18nLocaleInput[];
   defaultLocale?: string;
   strategy?: 'prefix_except_default' | 'prefix' | 'prefix_and_default' | 'no_prefix';
+  bundle?: Record<string, unknown>;
 }
 interface ShadcnDocsMcpOptions {
   route?: string;
@@ -217,6 +218,11 @@ export default defineNuxtModule({
         locales: normalizedLocales,
         defaultLocale: resolvedDefaultLocale,
         strategy: resolvedStrategy,
+        // Drop unused `<i18n-t>`/`<i18n-n>`/`<i18n-d>` global components while
+        // keeping the message compiler so JSON locale messages interpolate on the client.
+        bundle: defu(i18nOptions.bundle, {
+          fullInstall: false,
+        }),
         // The URL decides the locale. With an unprefixed default locale, browser/cookie
         // detection would switch prerendered pages like `/` to another locale while
         // hydrating (a mismatch) without changing the URL.
@@ -282,9 +288,13 @@ export default defineNuxtModule({
         });
       });
 
+      addPlugin(resolve('./runtime/i18n-redirect'));
+
       if (!hasNuxtModule('@nuxtjs/i18n')) {
         await installModule('@nuxtjs/i18n');
       }
+    } else {
+      addPlugin(resolve('./runtime/i18n-fallback'));
     }
   },
 });
