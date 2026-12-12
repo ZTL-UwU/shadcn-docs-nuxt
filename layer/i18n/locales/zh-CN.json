@@ -1,0 +1,165 @@
+{
+  "common": {
+    "or": "或",
+    "backToHome": "返回首页",
+    "error": {
+      "title": "页面未找到",
+      "description": "很抱歉，您访问的页面未找到。"
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "复制页面",
+      "link": "复制页面（Markdown）",
+      "view": "以 Markdown 格式查看",
+      "gpt": "在 ChatGPT 中打开",
+      "claude": "在 Claude 中打开",
+      "more": "更多选项",
+      "copied": "已复制到剪贴板！",
+      "linkCopied": "已复制 Markdown 链接",
+      "mcp": "复制 MCP 服务器地址",
+      "mcpCopied": "已复制 MCP 服务器地址",
+      "prompt": "请阅读 {url}，以便我就其内容提问。",
+      "failed": "无法复制到剪贴板"
+    },
+    "links": "社区",
+    "toc": "在此页面上",
+    "menu": "菜单",
+    "report": "提交问题报告",
+    "edit": "编辑此页面",
+    "expand": "展开",
+    "collapse": "折叠",
+    "readMore": "阅读更多于",
+    "required": "必填",
+    "empty": {
+      "title": "空页面",
+      "description": "开始在 {fileLink} 中书写，让这个页面慢慢成型。"
+    },
+    "surround": "上一页和下一页",
+    "prev": "上一页",
+    "next": "下一页",
+    "getStarted": "开始使用"
+  },
+  "search": {
+    "placeholder": "搜索...",
+    "inputPlaceholder": "搜索文档...",
+    "noResults": "没有找到结果。",
+    "title": "搜索",
+    "description": "搜索文档或执行命令。",
+    "button": "搜索文档",
+    "pages": "页面",
+    "theme": "主题",
+    "error": "无法加载搜索索引。",
+    "navigate": "切换",
+    "select": "打开",
+    "close": "关闭"
+  },
+  "header": {
+    "nav": "主导航",
+    "menu": "切换菜单",
+    "menuDescription": "站点导航",
+    "toggleColorMode": "切换颜色模式"
+  },
+  "nav": {
+    "label": "文档",
+    "sections": "分区"
+  },
+  "footer": {
+    "links": "页脚"
+  },
+  "theme": {
+    "title": "主题",
+    "customize": "自定义",
+    "description": "选择文档的样式和颜色。",
+    "color": "颜色",
+    "radius": "圆角",
+    "light": "明亮",
+    "dark": "黑暗",
+    "system": "系统",
+    "mode": "模式",
+    "reset": "恢复默认",
+    "open": "自定义主题",
+    "copyCss": "复制 CSS",
+    "copied": "主题 CSS 已复制到剪贴板",
+    "copyFailed": "无法复制主题 CSS"
+  },
+  "language": {
+    "title": "语言",
+    "choose": "选择语言"
+  },
+  "logo": {
+    "copyLogo": "复制图标",
+    "copyWordmark": "复制文字标识",
+    "downloadLogo": "下载图标",
+    "downloadWordmark": "下载文字标识",
+    "brandAssets": "品牌资源",
+    "logoCopied": "图标已复制",
+    "wordmarkCopied": "文字标识已复制",
+    "logoDownloaded": "图标已下载",
+    "wordmarkDownloaded": "文字标识已下载",
+    "copyLogoFailed": "复制图标失败",
+    "copyWordmarkFailed": "复制文字标识失败"
+  },
+  "banner": {
+    "label": "公告",
+    "close": "关闭公告"
+  },
+  "ads": {
+    "fallback": "请关闭广告拦截器以支持我们。",
+    "label": "赞助"
+  },
+  "blog": {
+    "title": "博客",
+    "description": "新闻、更新与文章。",
+    "empty": "暂无文章。",
+    "readMore": "阅读全文",
+    "back": "返回博客",
+    "previous": "较新的文章",
+    "next": "较早的文章",
+    "toc": "本页目录",
+    "by": "作者：{names}"
+  },
+  "mermaid": {
+    "rendering": "正在渲染图表…",
+    "error": "无法渲染此图表：",
+    "label": "Mermaid 图表"
+  },
+  "code": {
+    "copy": "复制代码",
+    "copied": "已复制！",
+    "expand": "展开",
+    "collapse": "折叠",
+    "files": "文件"
+  },
+  "prose": {
+    "image": {
+      "zoom": "放大图片",
+      "description": "图片的放大视图。"
+    },
+    "readMore": "阅读更多：",
+    "required": "必填",
+    "defaultValue": "默认值",
+    "collapsible": {
+      "name": "属性",
+      "open": "显示",
+      "close": "隐藏"
+    },
+    "codeCollapse": {
+      "name": "代码",
+      "open": "展开",
+      "close": "折叠"
+    },
+    "tabs": {
+      "searchPlaceholder": "搜索标签...",
+      "empty": "未找到标签。"
+    },
+    "playground": {
+      "title": "在线演示",
+      "open": "在 {provider} 中打开",
+      "load": "加载交互式预览",
+      "loading": "正在加载 {provider}…",
+      "description": "由 {provider} 托管的交互式沙盒。",
+      "fallbackHint": "嵌入预览加载遇到问题？请直接在 {provider} 中打开。"
+    }
+  }
+}

@@ -1,0 +1,244 @@
+import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
+import tailwindcss from '@tailwindcss/vite';
+import { defineNuxtConfig } from 'nuxt/config';
+import { getLocaleRedirect, localeUsesPrefix, normalizeLocale } from './utils/locale';
+
+const { resolve } = createResolver(import.meta.url);
+
+interface ShadcnDocsI18nOptions {
+  locales?: Array<string | { code: string }>;
+  defaultLocale?: string;
+  strategy?: string;
+}
+
+export default defineNuxtConfig({
+  modules: [
+    resolve('./modules/config'),
+    resolve('./modules/routing'),
+    resolve('./modules/css'),
+    '@nuxt/content',
+    '@nuxtjs/color-mode',
+    '@nuxt/fonts',
+    '@nuxt/icon',
+    '@nuxt/image',
+    '@vueuse/nuxt',
+    'shadcn-nuxt',
+    'nuxt-agent-discovery',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
+    '@nuxtjs/mcp-toolkit',
+    'nuxt-schema-org',
+    'nuxt-og-image',
+    'nuxt-llms',
+    (_options, nuxt) => {
+      // Modules list nested deps as `@nuxtjs/mdc > remark-gfm`. Consumers only see the
+      // layer, so prefix them with it or Vite cannot pre-bundle them under pnpm.
+      // Runs after `modules:done` so the entries `@nuxtjs/mdc` adds are covered too.
+      if (nuxt.options.rootDir === resolve('.')) {
+        return;
+      }
+      nuxt.hook('modules:done', () => {
+        extendViteConfig((config) => {
+          const include = config.optimizeDeps?.include;
+          if (!include) {
+            return;
+          }
+          config.optimizeDeps!.include = include.map(id => /^@nuxt(?:js)?\/(?:content|mdc) > /.test(id) ? `shadcn-docs-nuxt > ${id}` : id);
+        });
+      });
+    },
+  ],
+
+  // Layer code imports through this alias, never through `@/` or `~/`,
+  // which point at the consumer's app once the layer is extended.
+  alias: {
+    '#shadcn-docs': resolve('./app'),
+  },
+
+  colorMode: {
+    classSuffix: '',
+  },
+
+  content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
+    build: {
+      markdown: {
+        toc: {
+          depth: 3,
+          searchDepth: 3,
+        },
+        highlight: {
+          theme: {
+            default: 'github-light',
+            dark: 'github-dark',
+          },
+          langs: ['bash', 'diff', 'json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml'],
+        },
+        remarkPlugins: {
+          // Drop the `<p>` wrapper around a component's lone text slot.
+          'remark-mdc': {
+            options: {
+              autoUnwrap: true,
+            },
+          },
+        },
+      },
+    },
+    renderer: {
+      // P2B: `:icon{name}` renders SmartIcon (Iconify name, emoji or image URL);
+      // `kbd` is a native tag, so `:kbd{value}` needs an explicit mapping.
+      alias: {
+        icon: 'smart-icon',
+        kbd: 'prose-kbd',
+      },
+      anchorLinks: {
+        h2: true,
+        h3: true,
+        h4: true,
+      },
+    },
+  },
+
+  mdc: {
+    highlight: {
+      shikiEngine: 'javascript',
+    },
+  },
+
+  shadcn: {
+    prefix: 'Ui',
+    // Absolute, so it resolves to the layer and not to the consumer's root.
+    componentDir: resolve('./app/components/ui'),
+  },
+
+  icon: {
+    // Emit the icon CSS in Tailwind's `base` layer so utilities such as
+    // `size-4` or `hidden` on `<Icon>` win over its `width/height: 1em`.
+    cssLayer: 'base',
+    clientBundle: {
+      scan: true,
+    },
+  },
+
+  fonts: {
+    families: [
+      // Hoist only Inter's variable range into `<head>` for fast font discovery;
+      // Noto Sans SC is resolved on demand (e.g. by `nuxt-og-image` for CJK cards)
+      // without inlining 200 KB of unused `@font-face` rules into every page's HTML.
+      { name: 'Inter', weights: ['400 700'], global: true },
+      { name: 'Noto Sans SC', weights: [400, 700] },
+    ],
+  },
+
+  mcp: {
+    llms: false,
+  },
+
+  ogImage: {
+    zeroRuntime: true,
+  },
+
+  robots: {
+    groups: [{ userAgent: '*', allow: '/' }],
+  },
+
+  sitemap: {
+    // Content is the single source of truth so pages with `sitemap: false` stay excluded
+    // and `/sitemap.xml` serves every locale's real pages directly without fabricating missing translations.
+    autoI18n: false,
+    excludeAppSources: true,
+    sources: ['/api/__sitemap__/urls'],
+  },
+
+  nitro: {
+    compressPublicAssets: {
+      gzip: true,
+      brotli: false,
+    },
+    prerender: {
+      crawlLinks: true,
+      failOnError: false,
+      // Keep subfolder index files (`<route>/index.html`) so Nitro's node-server
+      // serves prerendered HTML (including `zeroRuntime` OG meta tags) directly.
+      autoSubfolderIndex: true,
+    },
+    externals: {
+      external: ['yaml'],
+    },
+  },
+
+  hooks: {
+    // Mermaid (~2 MB with its layout engines) loads only when a diagram scrolls into view.
+    // Skip Nuxt's default prefetch hint so pages without diagrams never request it.
+    'build:manifest': (manifest) => {
+      const visited = new Set<string>();
+      const skipPrefetch = (key: string) => {
+        const chunk = manifest[key];
+        if (!chunk || visited.has(key)) {
+          return;
+        }
+        visited.add(key);
+        chunk.prefetch = false;
+        for (const dependency of [...(chunk.imports ?? []), ...(chunk.dynamicImports ?? [])]) {
+          skipPrefetch(dependency);
+        }
+      };
+      for (const key of Object.keys(manifest)) {
+        if (/\/mermaid\/dist\//.test(key)) {
+          skipPrefetch(key);
+        }
+      }
+    },
+    'nitro:config': (nitroConfig) => {
+      const nuxt = useNuxt();
+      const i18nOptions = (nuxt.options as unknown as { i18n?: false | ShadcnDocsI18nOptions }).i18n;
+      const locales: Array<string | { code: string }> | undefined = i18nOptions && typeof i18nOptions === 'object' ? i18nOptions.locales : undefined;
+
+      const routes: string[] = [];
+      nitroConfig.prerender = nitroConfig.prerender || {};
+
+      if (!locales?.length) {
+        routes.push('/');
+      } else {
+        const strategy = i18nOptions && typeof i18nOptions === 'object'
+          ? (i18nOptions.strategy || 'prefix_except_default')
+          : 'prefix_except_default';
+        const localeCodes = locales.map(locale => normalizeLocale(typeof locale === 'string' ? locale : locale.code));
+        const defaultLocale = (i18nOptions && typeof i18nOptions === 'object' && i18nOptions.defaultLocale)
+          ? normalizeLocale(i18nOptions.defaultLocale)
+          : localeCodes[0];
+
+        for (const code of localeCodes) {
+          routes.push(localeUsesPrefix(code, defaultLocale, strategy) ? `/${code}` : '/');
+        }
+
+        nitroConfig.prerender.ignore = nitroConfig.prerender.ignore || [];
+        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, localeCodes, defaultLocale, strategy));
+      }
+
+      nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
+      nitroConfig.prerender.routes.push(...new Set(routes));
+      nitroConfig.prerender.routes.push('/openapi.json');
+    },
+  },
+
+  experimental: {
+    asyncContext: true,
+  },
+
+  // With isolated installs (pnpm), consumers cannot resolve the layer's own
+  // dependencies. Look them up in the layer too, and hoist `@nuxt/content`
+  // so the generated collection types augment the copy the layer uses.
+  modulesDir: [resolve('./node_modules')],
+  typescript: {
+    hoist: ['@nuxt/content'],
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
+  compatibilityDate: '2026-12-01',
+});

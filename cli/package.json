@@ -1,0 +1,40 @@
+{
+  "name": "create-shadcn-docs",
+  "type": "module",
+  "version": "2.0.0-beta.0",
+  "description": "Create a new shadcn-docs-nuxt documentation site.",
+  "author": "Tony Zhang",
+  "license": "MIT",
+  "homepage": "https://shadcn-docs-nuxt.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZTL-UwU/shadcn-docs-nuxt.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/ZTL-UwU/shadcn-docs-nuxt/issues",
+  "keywords": [
+    "shadcn-docs-nuxt",
+    "create-shadcn-docs",
+    "nuxt",
+    "nuxt-content",
+    "shadcn-vue",
+    "documentation",
+    "starter",
+    "cli"
+  ],
+  "bin": {
+    "create-shadcn-docs": "./bin/create-shadcn-docs.mjs"
+  },
+  "files": [
+    "README.md",
+    "bin",
+    "starters"
+  ],
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "dependencies": {
+    "citty": "^0.2.2",
+    "consola": "^3.4.2"
+  }
+}
