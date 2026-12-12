@@ -124,8 +124,11 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Inter', weights: [400, 500, 600, 700], global: true },
-      { name: 'Noto Sans SC', weights: [400, 700], global: true },
+      // Hoist only Inter's variable range into `<head>` for fast font discovery;
+      // Noto Sans SC is resolved on demand (e.g. by `nuxt-og-image` for CJK cards)
+      // without inlining 200 KB of unused `@font-face` rules into every page's HTML.
+      { name: 'Inter', weights: ['400 700'], global: true },
+      { name: 'Noto Sans SC', weights: [400, 700] },
     ],
   },
 
