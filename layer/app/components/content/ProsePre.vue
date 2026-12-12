@@ -1,5 +1,5 @@
 <template>
-  <MermaidRenderer
+  <LazyMermaidRenderer
     v-if="language === 'mermaid'"
     :code="code"
   />

@@ -48,7 +48,10 @@ type MermaidApi = typeof import('mermaid').default;
 
 // Shared across instances: the library is fetched once, and only when a diagram scrolls into view.
 let mermaidPromise: Promise<MermaidApi> | undefined;
-function loadMermaid() {
+function loadMermaid(): Promise<MermaidApi> {
+  if (!import.meta.client) {
+    return Promise.reject(new Error('Mermaid only runs on the client.'));
+  }
   mermaidPromise ??= import('mermaid').then(module => module.default);
   return mermaidPromise;
 }
