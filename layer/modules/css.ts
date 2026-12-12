@@ -70,6 +70,8 @@ export default defineNuxtModule({
         `@import ${JSON.stringify(toPosix(resolveLayer('../app/assets/css/themes.css')))};`,
         '',
         ...sources.map(source => `@source ${JSON.stringify(toPosix(source))};`),
+        // Server-only Takumi OG templates carry large fixed pixel utilities never rendered in the browser.
+        `@source not ${JSON.stringify(toPosix(resolveLayer('../app/components/OgImage')))};`,
         ...(userCssPath ? ['', `@import ${JSON.stringify(toPosix(userCssPath))};`] : []),
         '',
       ].join('\n'),
