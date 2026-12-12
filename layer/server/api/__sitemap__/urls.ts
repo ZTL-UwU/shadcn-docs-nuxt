@@ -42,14 +42,25 @@ export default defineSitemapEventHandler(async (event) => {
   const urls: Array<{ loc: string; lastmod?: string }> = [];
   const seen = new Set<string>();
 
-  for (const collection of collections) {
-    // Optional collections (such as `landing` or `blog`) may not exist; skip silently.
-    const pages = await (
-      queryCollection as unknown as (e: unknown, name: string) => { all: () => Promise<SitemapContentPage[]> }
-    )(event, collection)
-      .all()
-      .catch(() => [] as SitemapContentPage[]);
+  interface SitemapQuery {
+    select: (...fields: string[]) => { all: () => Promise<SitemapContentPage[]> };
+  }
 
+  const results = await Promise.all(
+    collections.map(async (collection) => {
+      // Optional collections (such as `landing` or `blog`) may not exist; skip silently.
+      const fields = collection.startsWith('blog')
+        ? ['path', 'sitemap', 'modifiedAt', 'meta', 'date']
+        : ['path', 'sitemap', 'modifiedAt', 'meta'];
+      const pages = await (queryCollection as unknown as (e: unknown, name: string) => SitemapQuery)(event, collection)
+        .select(...fields)
+        .all()
+        .catch(() => [] as SitemapContentPage[]);
+      return { collection, pages };
+    }),
+  );
+
+  for (const { collection, pages } of results) {
     for (const page of pages) {
       const meta = page.meta || {};
       const path = page.path || '/';

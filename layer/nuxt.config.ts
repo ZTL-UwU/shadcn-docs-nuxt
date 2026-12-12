@@ -153,6 +153,10 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    compressPublicAssets: {
+      gzip: true,
+      brotli: false,
+    },
     prerender: {
       crawlLinks: true,
       failOnError: false,

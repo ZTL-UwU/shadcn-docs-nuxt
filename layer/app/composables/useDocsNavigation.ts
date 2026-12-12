@@ -2,6 +2,7 @@ import type { ContentNavigationItem, PageCollections } from '@nuxt/content';
 import type { Ref } from 'vue';
 import { getLocaleKey } from '../../utils/locale';
 import { transformNavigation } from '../utils/navigation';
+import { cachedServerQuery } from '../utils/serverCache';
 
 /**
  * Frontmatter and `.navigation.yml` fields the sidebar reads (all declared in
@@ -30,9 +31,20 @@ export async function useDocsNavigation() {
 
   const request = useAsyncData(
     () => `shadcn-docs:navigation:${collection.value}`,
-    () => queryCollectionNavigation(collection.value, NAVIGATION_FIELDS as never[]),
+    async () => {
+      const target = collection.value;
+      const i18nEnabled = isEnabled.value;
+      const activeLocale = locale.value;
+
+      return await cachedServerQuery(
+        'navigation',
+        `${String(target)}:${i18nEnabled ? activeLocale : ''}`,
+        () => queryCollectionNavigation(target, NAVIGATION_FIELDS as never[])
+          .then(items => transformNavigation(items, i18nEnabled, activeLocale)),
+        64,
+      );
+    },
     {
-      transform: (items: ContentNavigationItem[]) => transformNavigation(items, isEnabled.value, locale.value),
       watch: [collection],
     },
   );

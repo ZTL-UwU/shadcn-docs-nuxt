@@ -73,11 +73,12 @@
 </template>
 
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content';
+import type { Collections, ContentNavigationItem } from '@nuxt/content';
 import type { DocsPageBase } from '../../types';
 import { kebabCase } from 'scule';
 import { withoutTrailingSlash } from 'ufo';
 import { findPageBreadcrumbs } from '../../utils/navigation';
+import { cachedServerQuery } from '../../utils/serverCache';
 
 definePageMeta({
   layout: 'docs',
@@ -109,18 +110,32 @@ watch(() => route.path, (path) => {
 const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
     () => `docs:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
-    () => queryCollection(collectionName.value as keyof Collections)
-      .path(normalizedPath.value)
-      .first() as Promise<DocsPageBase | null>,
+    () => {
+      const targetCollection = collectionName.value as keyof Collections;
+      const targetPath = normalizedPath.value;
+      return cachedServerQuery(
+        'docs-page',
+        `${String(targetCollection)}:${targetPath}`,
+        () => queryCollection(targetCollection).path(targetPath).first() as Promise<DocsPageBase | null>,
+      );
+    },
     { watch: [normalizedPath, collectionName] },
   ),
   useAsyncData(
     () => `docs-surround:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
-    () => queryCollectionItemSurroundings(
-      collectionName.value,
-      normalizedPath.value,
-      { fields: ['description'] },
-    ),
+    () => {
+      const targetCollection = collectionName.value;
+      const targetPath = normalizedPath.value;
+      return cachedServerQuery<ContentNavigationItem[]>(
+        'docs-surround',
+        `${String(targetCollection)}:${targetPath}`,
+        () => queryCollectionItemSurroundings(
+          targetCollection,
+          targetPath,
+          { fields: ['description'] },
+        ),
+      );
+    },
     { watch: [normalizedPath, collectionName] },
   ),
 ]);

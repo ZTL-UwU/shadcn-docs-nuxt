@@ -9,10 +9,25 @@
   />
 </template>
 
-<script lang="ts">
-import type { MDCParserResult } from '@nuxtjs/mdc';
+<script setup lang="ts">
+import type { MDCRoot } from '@nuxtjs/mdc';
+import { parseInlineMarkdown } from '../../utils/inlineMarkdown';
+import { cachedServerQuery } from '../../utils/serverCache';
 
-const serverCache = import.meta.server ? new Map<string, Promise<MDCParserResult>>() : undefined;
+interface InlineMarkdownResult {
+  body: MDCRoot;
+  data: Record<string, unknown>;
+}
+
+const props = withDefaults(defineProps<{
+  value: string;
+  tag?: string | boolean;
+  unwrap?: boolean | string;
+  class?: string | Record<string, unknown>;
+}>(), {
+  tag: 'span',
+  unwrap: 'p',
+});
 
 function hashMarkdown(value: string): string {
   let hash = 0x811C9DC5;
@@ -22,46 +37,27 @@ function hashMarkdown(value: string): string {
   }
   return (hash >>> 0).toString(36);
 }
-</script>
-
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue';
-import { parseInlineMarkdown } from '../../utils/inlineMarkdown';
-
-const props = withDefaults(defineProps<{
-  value: string;
-  tag?: string | boolean;
-  unwrap?: boolean | string;
-  class?: HTMLAttributes['class'];
-}>(), {
-  tag: 'span',
-  unwrap: 'p',
-});
 
 const key = computed(() => `shadcn-docs:inline-md:${hashMarkdown(props.value)}`);
 
-const { data: parsed } = await useAsyncData<MDCParserResult>(
+const { data: parsed } = await useAsyncData<InlineMarkdownResult>(
   key,
   async () => {
     const value = props.value;
     if (import.meta.server) {
-      let pending = serverCache?.get(value);
-      if (!pending) {
-        pending = import('@nuxtjs/mdc/runtime').then(({ parseMarkdown }) =>
-          parseMarkdown(value, {
+      return await cachedServerQuery<InlineMarkdownResult>(
+        'inline-markdown',
+        value,
+        () => import('@nuxtjs/mdc/runtime').then(async ({ parseMarkdown }) => {
+          const result = await parseMarkdown(value, {
             highlight: false,
             toc: false,
             contentHeading: false,
-          }),
-        );
-        if (serverCache) {
-          if (serverCache.size >= 256) {
-            serverCache.clear();
-          }
-          serverCache.set(value, pending);
-        }
-      }
-      return await pending;
+          });
+          return { body: result.body, data: result.data };
+        }),
+        256,
+      );
     }
     return {
       body: parseInlineMarkdown(value),
