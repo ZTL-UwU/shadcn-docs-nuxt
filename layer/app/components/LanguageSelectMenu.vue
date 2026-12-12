@@ -3,9 +3,6 @@
     align="end"
     class="w-44"
   >
-    <UiDropdownMenuLabel class="text-xs text-muted-foreground">
-      {{ t('language.title') }}
-    </UiDropdownMenuLabel>
     <UiDropdownMenuItem
       v-for="item in locales"
       :key="item.code"
@@ -28,5 +25,5 @@
 </template>
 
 <script setup lang="ts">
-const { locale, locales, switchLocalePath, t } = useShadcnDocsI18n();
+const { locale, locales, switchLocalePath } = useShadcnDocsI18n();
 </script>
