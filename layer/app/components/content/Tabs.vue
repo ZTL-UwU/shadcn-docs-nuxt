@@ -9,62 +9,16 @@
       props.class,
     )"
   >
-    <UiPopover
+    <LazyDocsTabsCombobox
       v-if="variant === 'combobox'"
-      v-model:open="comboboxOpen"
-    >
-      <UiPopoverTrigger as-child>
-        <UiButton
-          variant="outline"
-          role="combobox"
-          :aria-expanded="comboboxOpen"
-          class="w-60 max-w-full justify-between font-normal"
-        >
-          <span class="flex min-w-0 items-center gap-2">
-            <Icon
-              v-if="activeItem?.icon"
-              :name="activeItem.icon"
-              class="size-4"
-            />
-            <span class="truncate">{{ activeItem?.label }}</span>
-          </span>
-          <Icon
-            name="lucide:chevrons-up-down"
-            class="size-4 opacity-50"
-          />
-        </UiButton>
-      </UiPopoverTrigger>
-      <UiPopoverContent
-        align="start"
-        class="w-60 p-0"
-      >
-        <UiCommand>
-          <UiCommandInput
-            v-if="!disableSearch"
-            :placeholder="searchPlaceholder || t('prose.tabs.searchPlaceholder')"
-          />
-          <UiCommandList>
-            <UiCommandEmpty>{{ searchEmpty || t('prose.tabs.empty') }}</UiCommandEmpty>
-            <UiCommandGroup>
-              <UiCommandItem
-                v-for="item in items"
-                :key="item.value"
-                :value="item.label"
-                :data-checked="item.value === active"
-                @select="selectFromCombobox(item.value)"
-              >
-                <Icon
-                  v-if="item.icon"
-                  :name="item.icon"
-                  class="size-4"
-                />
-                {{ item.label }}
-              </UiCommandItem>
-            </UiCommandGroup>
-          </UiCommandList>
-        </UiCommand>
-      </UiPopoverContent>
-    </UiPopover>
+      :items="items"
+      :active="active"
+      :active-item="activeItem"
+      :disable-search="disableSearch"
+      :search-placeholder="searchPlaceholder"
+      :search-empty="searchEmpty"
+      @select="active = $event"
+    />
 
     <div
       v-else
@@ -131,7 +85,6 @@ const props = withDefaults(defineProps<{
 });
 
 const slots = useSlots();
-const { t } = useShadcnDocsI18n();
 
 const renderCount = ref(0);
 onBeforeUpdate(() => renderCount.value++);
@@ -152,7 +105,6 @@ function isTabsItem(item: MdcSlotItem) {
 const variant = computed(() => props.variant);
 const synced = useSyncedTab(() => props.sync);
 const selected = ref<string>();
-const comboboxOpen = ref(false);
 
 const active = computed<string | undefined>({
   get: () => {
@@ -179,11 +131,6 @@ const active = computed<string | undefined>({
 });
 
 const activeItem = computed(() => items.value.find(item => item.value === active.value));
-
-function selectFromCombobox(value: string) {
-  active.value = value;
-  comboboxOpen.value = false;
-}
 
 function panelClass(item: MdcSlotItem) {
   const flow = '[&>*:first-child]:mt-0! [&>*:last-child]:mb-0!';

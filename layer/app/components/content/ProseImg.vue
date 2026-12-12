@@ -1,35 +1,27 @@
 <template>
-  <UiDialog v-if="zoomable">
-    <UiDialogTrigger as-child>
-      <button
-        type="button"
-        data-slot="prose-img"
-        class="group/img relative inline-block max-w-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        :aria-label="t('prose.image.zoom')"
-      >
-        <NuxtImg
-          :src="src"
-          :alt="alt"
-          :width="width"
-          :height="height"
-          :class="imageClass"
-        />
-      </button>
-    </UiDialogTrigger>
-    <UiDialogContent class="w-auto max-w-[calc(100%-2rem)] p-2 sm:max-w-[min(64rem,calc(100%-4rem))]">
-      <UiDialogTitle class="sr-only">
-        {{ alt || t('prose.image.zoom') }}
-      </UiDialogTitle>
-      <UiDialogDescription class="sr-only">
-        {{ t('prose.image.description') }}
-      </UiDialogDescription>
+  <template v-if="zoomable">
+    <button
+      type="button"
+      data-slot="prose-img"
+      class="group/img relative inline-block max-w-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      :aria-label="t('prose.image.zoom')"
+      @click="openZoom"
+    >
       <NuxtImg
         :src="src"
         :alt="alt"
-        class="max-h-[85svh] w-auto rounded-lg object-contain"
+        :width="width"
+        :height="height"
+        :class="imageClass"
       />
-    </UiDialogContent>
-  </UiDialog>
+    </button>
+    <LazyDocsImageZoomDialog
+      v-if="zoomRequested"
+      v-model:open="zoomOpen"
+      :src="src"
+      :alt="alt"
+    />
+  </template>
   <NuxtImg
     v-else
     data-slot="prose-img"
@@ -64,6 +56,13 @@ const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
 
 const zoomable = computed(() => props.zoom ?? appConfig.prose?.imageZoom !== false);
+const zoomRequested = ref(false);
+const zoomOpen = ref(false);
+
+function openZoom() {
+  zoomRequested.value = true;
+  zoomOpen.value = true;
+}
 
 const imageClass = computed(() => cn(
   'h-auto max-w-full rounded-lg',

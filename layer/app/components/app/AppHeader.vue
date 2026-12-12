@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <AppHeaderBottom v-if="subNavigationMode === 'header'" />
+    <LazyAppHeaderBottom v-if="subNavigationMode === 'header'" />
   </header>
 </template>
 

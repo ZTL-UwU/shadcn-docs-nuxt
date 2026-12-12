@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { toast } from 'vue-sonner';
+import { showToast } from '../../utils/toast';
 
 /** A one-line command that copies itself on click. */
 const props = withDefaults(defineProps<{
@@ -45,7 +45,7 @@ const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 2000 });
 async function copyCode() {
   await copy(props.code);
   if (appConfig.prose?.codeCopyToast) {
-    toast.success(t('code.copied'));
+    await showToast('success', t('code.copied'));
   }
 }
 </script>

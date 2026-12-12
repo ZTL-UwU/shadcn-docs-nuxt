@@ -9,10 +9,13 @@
       class="min-w-0 flex-1 pb-16"
       :class="isFullpage ? 'pt-8 lg:pt-10' : 'pt-6 lg:pt-8'"
     >
-      <DocsAsideMobileBar
+      <LazyDocsAsideMobileBar
         v-if="showToc"
+        :key="mobileBarKey"
         :links="tocLinks"
+        hydrate-on-media-query="not all and (min-width: 64rem)"
         class="-mt-6 mb-6"
+        @hydrated="mobileBarHydrated = true"
       />
 
       <DocsPageHeader :page="page">
@@ -46,9 +49,10 @@
       </div>
 
       <div class="mt-12 flex flex-col gap-8">
-        <DocsEditLinks
+        <LazyDocsEditLinks
           v-if="showEditLink"
           :page="page"
+          hydrate-on-visible
         />
         <LazyDocsSurround
           v-if="showPrevNext"
@@ -58,9 +62,12 @@
       </div>
     </article>
 
-    <DocsAsideRight
+    <LazyDocsAsideRight
       v-if="showToc"
+      :key="rightAsideKey"
       :links="tocLinks"
+      hydrate-on-media-query="(min-width: 64rem)"
+      @hydrated="rightAsideHydrated = true"
     />
   </div>
 </template>
@@ -83,6 +90,21 @@ const navigation = useNavigationTree();
 const collectionName = useDocsCollection();
 
 const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/');
+
+// Server markup rendered for an earlier route must not be hydrated against a
+// newer one, so until a media-gated aside hydrates, a route change remounts it.
+const mobileBarKey = ref(route.path);
+const mobileBarHydrated = ref(false);
+const rightAsideKey = ref(route.path);
+const rightAsideHydrated = ref(false);
+watch(() => route.path, (path) => {
+  if (!mobileBarHydrated.value) {
+    mobileBarKey.value = path;
+  }
+  if (!rightAsideHydrated.value) {
+    rightAsideKey.value = path;
+  }
+});
 
 const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(

@@ -128,7 +128,7 @@
 
 <script setup lang="ts">
 import type { ColorModePreference } from '../composables/useThemes';
-import { toast } from 'vue-sonner';
+import { showToast } from '../utils/toast';
 
 const { t } = useShadcnDocsI18n();
 const {
@@ -171,9 +171,9 @@ async function copyCss() {
     copied.value = true;
     clearTimeout(copiedTimer);
     copiedTimer = setTimeout(() => (copied.value = false), 2000);
-    toast.success(t('theme.copied'));
+    await showToast('success', t('theme.copied'));
   } catch {
-    toast.error(t('theme.copyFailed'));
+    await showToast('error', t('theme.copyFailed'));
   }
 }
 

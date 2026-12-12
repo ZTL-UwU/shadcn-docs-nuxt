@@ -72,7 +72,7 @@
 
 <script setup lang="ts">
 import { joinURL } from 'ufo';
-import { toast } from 'vue-sonner';
+import { showToast } from '../../utils/toast';
 
 const props = defineProps<{
   path: string;
@@ -117,18 +117,18 @@ async function copyPage() {
       await navigator.clipboard.writeText(await markdown);
     }
     markCopied();
-    toast.success(t('docs.copy.copied'));
+    await showToast('success', t('docs.copy.copied'));
   } catch {
-    toast.error(t('docs.copy.failed'));
+    await showToast('error', t('docs.copy.failed'));
   }
 }
 
 async function copyText(text: string, message: string) {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(message);
+    await showToast('success', message);
   } catch {
-    toast.error(t('docs.copy.failed'));
+    await showToast('error', t('docs.copy.failed'));
   }
 }
 

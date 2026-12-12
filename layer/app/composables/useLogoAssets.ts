@@ -1,4 +1,4 @@
-import { toast } from 'vue-sonner';
+import { showToast } from '../utils/toast';
 
 export interface LogoAssetAction {
   label: string;
@@ -83,14 +83,14 @@ export function useLogoAssets() {
     const failed = t(kind === 'logo' ? 'logo.copyLogoFailed' : 'logo.copyWordmarkFailed');
     const svg = await readSvg(kind);
     if (!svg) {
-      toast.error(failed);
+      await showToast('error', failed);
       return;
     }
     try {
       await navigator.clipboard.writeText(svg);
-      toast.success(t(kind === 'logo' ? 'logo.logoCopied' : 'logo.wordmarkCopied'));
+      await showToast('success', t(kind === 'logo' ? 'logo.logoCopied' : 'logo.wordmarkCopied'));
     } catch {
-      toast.error(failed);
+      await showToast('error', failed);
     }
   }
 
@@ -100,7 +100,7 @@ export function useLogoAssets() {
     if (isSvg(url)) {
       const svg = await readSvg(kind);
       if (!svg) {
-        toast.error(t(kind === 'logo' ? 'logo.copyLogoFailed' : 'logo.copyWordmarkFailed'));
+        await showToast('error', t(kind === 'logo' ? 'logo.copyLogoFailed' : 'logo.copyWordmarkFailed'));
         return;
       }
       const objectUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
@@ -109,7 +109,7 @@ export function useLogoAssets() {
     } else {
       saveFile(url, filename);
     }
-    toast.success(t(kind === 'logo' ? 'logo.logoDownloaded' : 'logo.wordmarkDownloaded'));
+    await showToast('success', t(kind === 'logo' ? 'logo.logoDownloaded' : 'logo.wordmarkDownloaded'));
   }
 
   /** Context menu groups; each inner array is separated from the next. */

@@ -18,9 +18,9 @@
 
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import { toast } from 'vue-sonner';
 import { cn } from '../../lib/utils';
 import { stripCodeNotations } from '../../utils/mdcSlots';
+import { showToast } from '../../utils/toast';
 
 const props = defineProps<{
   code?: string;
@@ -34,7 +34,7 @@ const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 2000 });
 async function copyCode() {
   await copy(stripCodeNotations(props.code ?? '').trimEnd());
   if (appConfig.prose?.codeCopyToast) {
-    toast.success(t('code.copied'));
+    await showToast('success', t('code.copied'));
   }
 }
 </script>
