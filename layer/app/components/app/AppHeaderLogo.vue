@@ -1,5 +1,8 @@
 <template>
-  <UiContextMenu v-if="hasLogo && actions.length">
+  <UiContextMenu
+    v-if="hasLogo && actions.length"
+    @update:open="requested = true"
+  >
     <UiContextMenuTrigger as-child>
       <AppLink
         to="/"
@@ -26,22 +29,10 @@
         >{{ title }}</span>
       </AppLink>
     </UiContextMenuTrigger>
-    <UiContextMenuContent class="w-52">
-      <template
-        v-for="(group, index) in actions"
-        :key="index"
-      >
-        <UiContextMenuSeparator v-if="index > 0" />
-        <UiContextMenuItem
-          v-for="action in group"
-          :key="action.label"
-          @select="action.onSelect"
-        >
-          <Icon :name="action.icon" />
-          {{ action.label }}
-        </UiContextMenuItem>
-      </template>
-    </UiContextMenuContent>
+    <LazyAppHeaderLogoMenu
+      v-if="requested"
+      :actions="actions"
+    />
   </UiContextMenu>
 
   <AppLink
@@ -79,6 +70,7 @@ const props = defineProps<{
   alwaysShowTitle?: boolean;
 }>();
 
+const requested = ref(false);
 const appConfig = useAppConfig();
 const site = useSiteConfig();
 const { hasLogo, showWordmark, headerImages, actions } = useLogoAssets();

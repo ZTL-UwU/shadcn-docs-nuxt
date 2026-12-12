@@ -9,7 +9,7 @@
       <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" />
       {{ t('docs.copy.page') }}
     </UiButton>
-    <UiDropdownMenu>
+    <UiDropdownMenu @update:open="requested = true">
       <UiDropdownMenuTrigger as-child>
         <UiButton
           variant="secondary"
@@ -20,52 +20,10 @@
           <Icon name="lucide:chevron-down" />
         </UiButton>
       </UiDropdownMenuTrigger>
-      <UiDropdownMenuContent
-        align="end"
-        class="w-56"
-      >
-        <UiDropdownMenuItem @select="copyText(markdownUrl, t('docs.copy.linkCopied'))">
-          <Icon name="lucide:link" />
-          {{ t('docs.copy.link') }}
-        </UiDropdownMenuItem>
-        <UiDropdownMenuItem as-child>
-          <a
-            :href="markdownUrl"
-            target="_blank"
-            rel="noopener"
-          >
-            <Icon name="simple-icons:markdown" />
-            {{ t('docs.copy.view') }}
-          </a>
-        </UiDropdownMenuItem>
-        <UiDropdownMenuItem as-child>
-          <a
-            :href="`https://chatgpt.com/?hints=search&q=${encodeURIComponent(prompt)}`"
-            target="_blank"
-            rel="noopener"
-          >
-            <Icon name="simple-icons:openai" />
-            {{ t('docs.copy.gpt') }}
-          </a>
-        </UiDropdownMenuItem>
-        <UiDropdownMenuItem as-child>
-          <a
-            :href="`https://claude.ai/new?q=${encodeURIComponent(prompt)}`"
-            target="_blank"
-            rel="noopener"
-          >
-            <Icon name="simple-icons:anthropic" />
-            {{ t('docs.copy.claude') }}
-          </a>
-        </UiDropdownMenuItem>
-        <template v-if="mcpUrl">
-          <UiDropdownMenuSeparator />
-          <UiDropdownMenuItem @select="copyText(mcpUrl, t('docs.copy.mcpCopied'))">
-            <Icon name="lucide:plug" />
-            {{ t('docs.copy.mcp') }}
-          </UiDropdownMenuItem>
-        </template>
-      </UiDropdownMenuContent>
+      <LazyDocsPageHeaderMenu
+        v-if="requested"
+        :raw-path="rawPath"
+      />
     </UiDropdownMenu>
   </UiButtonGroup>
 </template>
@@ -78,21 +36,14 @@ const props = defineProps<{
   path: string;
 }>();
 
+const requested = ref(false);
 const runtimeConfig = useRuntimeConfig();
 const { t } = useShadcnDocsI18n();
 
 const baseURL = runtimeConfig.app?.baseURL || '/';
-const mcpRoute = (runtimeConfig.public.mcp as { route?: string } | undefined)?.route;
 const rawPrefix = (runtimeConfig.public.agentDiscovery as { rawPrefix?: string } | undefined)?.rawPrefix || '/raw';
 
 const rawPath = computed(() => joinURL(baseURL, rawPrefix, `${props.path === '/' ? '/index' : props.path}.md`));
-
-// Absolute URLs are only read inside the dropdown and click handlers, which
-// run in the browser, so `window` never reaches the server render.
-const origin = () => window.location.origin;
-const markdownUrl = computed(() => `${origin()}${rawPath.value}`);
-const mcpUrl = computed(() => mcpRoute ? `${origin()}${joinURL(baseURL, mcpRoute)}` : '');
-const prompt = computed(() => t('docs.copy.prompt', { url: markdownUrl.value }));
 
 const copied = ref(false);
 let resetTimer: ReturnType<typeof setTimeout> | undefined;
@@ -118,15 +69,6 @@ async function copyPage() {
     }
     markCopied();
     await showToast('success', t('docs.copy.copied'));
-  } catch {
-    await showToast('error', t('docs.copy.failed'));
-  }
-}
-
-async function copyText(text: string, message: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    await showToast('success', message);
   } catch {
     await showToast('error', t('docs.copy.failed'));
   }

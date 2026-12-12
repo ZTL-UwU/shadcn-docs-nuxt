@@ -9,7 +9,10 @@
       v-for="(item, index) in items"
       :key="index"
     >
-      <UiDropdownMenu v-if="item.links?.length">
+      <UiDropdownMenu
+        v-if="item.links?.length"
+        @update:open="requestedMenus.add(index)"
+      >
         <UiDropdownMenuTrigger as-child>
           <UiButton
             variant="ghost"
@@ -24,32 +27,10 @@
             />
           </UiButton>
         </UiDropdownMenuTrigger>
-        <UiDropdownMenuContent class="w-72 p-1">
-          <UiDropdownMenuItem
-            v-for="(link, linkIndex) in item.links"
-            :key="linkIndex"
-            as-child
-          >
-            <AppLink
-              :to="link.to"
-              :target="link.target"
-              class="items-start gap-3 px-2 py-2"
-            >
-              <Icon
-                v-if="link.icon"
-                :name="link.icon"
-                class="mt-0.5 size-4 shrink-0 text-muted-foreground"
-              />
-              <span class="flex min-w-0 flex-col gap-0.5">
-                <span class="font-medium">{{ link.title }}</span>
-                <span
-                  v-if="link.description"
-                  class="text-xs leading-snug text-muted-foreground"
-                >{{ link.description }}</span>
-              </span>
-            </AppLink>
-          </UiDropdownMenuItem>
-        </UiDropdownMenuContent>
+        <LazyAppHeaderNavMenu
+          v-if="requestedMenus.has(index)"
+          :links="item.links"
+        />
       </UiDropdownMenu>
 
       <UiButton
@@ -84,6 +65,7 @@
 import type { HeaderNavItem } from '../../types';
 import { isPathWithin } from '../../utils/navigation';
 
+const requestedMenus = reactive(new Set<number>());
 const appConfig = useAppConfig();
 const route = useRoute();
 const { t, localePath } = useShadcnDocsI18n();

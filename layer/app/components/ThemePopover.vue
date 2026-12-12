@@ -1,5 +1,8 @@
 <template>
-  <UiPopover v-if="customizable">
+  <UiPopover
+    v-if="customizable"
+    @update:open="requested = true"
+  >
     <UiPopoverTrigger as-child>
       <UiButton
         variant="ghost"
@@ -11,17 +14,12 @@
         <Icon name="lucide:palette" />
       </UiButton>
     </UiPopoverTrigger>
-    <UiPopoverContent
-      align="end"
-      :collision-padding="16"
-      class="w-80 p-4"
-    >
-      <LazyThemeCustomizer />
-    </UiPopoverContent>
+    <LazyThemePopoverContent v-if="requested" />
   </UiPopover>
 </template>
 
 <script setup lang="ts">
+const requested = ref(false);
 const { t } = useShadcnDocsI18n();
 const { customizable } = useThemes();
 </script>

@@ -1,5 +1,8 @@
 <template>
-  <UiDropdownMenu v-if="isEnabled && locales.length > 1">
+  <UiDropdownMenu
+    v-if="isEnabled && locales.length > 1"
+    @update:open="requested = true"
+  >
     <UiDropdownMenuTrigger as-child>
       <UiButton
         variant="ghost"
@@ -13,35 +16,11 @@
         />
       </UiButton>
     </UiDropdownMenuTrigger>
-    <UiDropdownMenuContent
-      align="end"
-      class="w-44"
-    >
-      <UiDropdownMenuLabel class="text-xs text-muted-foreground">
-        {{ t('language.title') }}
-      </UiDropdownMenuLabel>
-      <UiDropdownMenuItem
-        v-for="item in locales"
-        :key="item.code"
-        as-child
-      >
-        <NuxtLink
-          :to="switchLocalePath(item.code) || '/'"
-          :hreflang="item.language || item.code"
-          :lang="item.language || item.code"
-          :aria-current="item.code === locale ? 'true' : undefined"
-        >
-          <span class="flex-1">{{ item.name || item.code }}</span>
-          <Icon
-            v-if="item.code === locale"
-            name="lucide:check"
-          />
-        </NuxtLink>
-      </UiDropdownMenuItem>
-    </UiDropdownMenuContent>
+    <LazyLanguageSelectMenu v-if="requested" />
   </UiDropdownMenu>
 </template>
 
 <script setup lang="ts">
-const { isEnabled, locale, locales, switchLocalePath, t } = useShadcnDocsI18n();
+const requested = ref(false);
+const { isEnabled, locales, t } = useShadcnDocsI18n();
 </script>
