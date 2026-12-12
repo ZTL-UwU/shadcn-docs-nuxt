@@ -15,7 +15,7 @@
         :target="target || undefined"
         class="group inline-flex min-w-0 items-center gap-1.5 font-medium underline-offset-4 hover:underline"
       >
-        <MDC
+        <AppInlineMarkdown
           :value="content"
           tag="span"
           unwrap="p"
@@ -26,7 +26,7 @@
           class="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
         />
       </AppLink>
-      <MDC
+      <AppInlineMarkdown
         v-else
         :value="content"
         tag="span"
