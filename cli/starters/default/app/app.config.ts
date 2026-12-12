@@ -39,7 +39,7 @@ export default defineAppConfig({
   },
 
   footer: {
-    credits: 'Built with [shadcn-docs-nuxt](https://shadcn-docs-nuxt.vercel.app/).',
+    credits: 'Built with shadcn-docs-nuxt.',
     links: [
       {
         icon: 'simple-icons:github',

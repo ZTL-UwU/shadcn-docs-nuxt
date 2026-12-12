@@ -15,24 +15,16 @@
         :target="target || undefined"
         class="group inline-flex min-w-0 items-center gap-1.5 font-medium underline-offset-4 hover:underline"
       >
-        <AppInlineMarkdown
-          :value="content"
-          tag="span"
-          unwrap="p"
-          class="truncate"
-        />
+        <span class="truncate">{{ content }}</span>
         <Icon
           name="lucide:arrow-right"
           class="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
         />
       </AppLink>
-      <AppInlineMarkdown
+      <span
         v-else
-        :value="content"
-        tag="span"
-        unwrap="p"
-        class="min-w-0 truncate font-medium [&_a]:underline [&_a]:underline-offset-4"
-      />
+        class="min-w-0 truncate font-medium"
+      >{{ content }}</span>
 
       <div class="flex flex-1 justify-end">
         <UiButton
@@ -56,7 +48,7 @@
  * with `BANNER_HEIGHT` in `AppBanner`.
  */
 withDefaults(defineProps<{
-  /** Markdown, already resolved for the current locale. */
+  /** Plain text, already resolved for the current locale. */
   content: string;
   to?: string;
   target?: string;

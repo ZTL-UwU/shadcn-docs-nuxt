@@ -46,7 +46,7 @@ export default defineAppConfig({
   banner: {
     enable: false,
     showClose: true,
-    content: 'Welcome to **shadcn-docs-nuxt**',
+    content: 'Welcome to shadcn-docs-nuxt',
     to: 'https://github.com/ZTL-UwU/shadcn-docs-nuxt',
     target: '_blank',
     border: true,
@@ -148,7 +148,7 @@ export default defineAppConfig({
 
   footer: {
     border: true,
-    credits: 'Made with ❤️ by [**Tony Zhang**](https://github.com/ZTL-UwU/)',
+    credits: 'Made with ❤️ by Tony Zhang',
     links: [
       {
         icon: 'lucide:heart',

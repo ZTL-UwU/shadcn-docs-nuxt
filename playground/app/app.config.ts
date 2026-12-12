@@ -108,7 +108,7 @@ export default defineAppConfig({
   banner: {
     enable: true,
     showClose: true,
-    content: '**shadcn-docs-nuxt v2** — Explore the single-locale playground and kitchen-sink showcase.',
+    content: 'shadcn-docs-nuxt v2 — Explore the single-locale playground and kitchen-sink showcase.',
     to: '/kitchen-sink/components',
     target: '_self',
     border: true,

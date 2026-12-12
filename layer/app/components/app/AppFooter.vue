@@ -5,15 +5,9 @@
     :class="appConfig.footer?.border !== false && 'border-t'"
   >
     <div class="mx-auto flex w-full max-w-(--container-max-width) flex-col items-center gap-4 px-4 py-6 sm:px-6 md:flex-row md:justify-between lg:px-8">
-      <div class="text-center text-sm text-balance text-muted-foreground md:text-left [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
-        <AppInlineMarkdown
-          v-if="credits"
-          :value="credits"
-          tag="p"
-          unwrap="p"
-        />
-        <p v-else>
-          © {{ year }} {{ site.name }}
+      <div class="text-center text-sm text-balance text-muted-foreground md:text-left">
+        <p>
+          {{ credits || `© ${year} ${site.name}` }}
         </p>
       </div>
 
