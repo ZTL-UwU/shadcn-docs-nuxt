@@ -60,7 +60,8 @@ const open = ref(false);
 const title = computed(() => appConfig.toc?.title || t('docs.toc'));
 
 // The trigger names the current section, so it tracks headings even while the panel is closed.
-const { activeId } = useScrollspy(() => flattenIds(props.links));
+const flatIds = computed(() => flattenIds(props.links));
+const { activeId } = useScrollspy(flatIds);
 const activeText = computed(() => findText(props.links, activeId.value));
 
 function flattenIds(links: TocLink[] = []): string[] {

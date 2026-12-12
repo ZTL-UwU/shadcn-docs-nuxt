@@ -120,15 +120,18 @@ export function isPathWithin(path: string, base: string): boolean {
   return current === root || (root === '/' ? true : current.startsWith(`${root}/`));
 }
 
+function containsNormalized(item: ContentNavigationItem, normalizedPath: string): boolean {
+  if (normalizePath(item.path) === normalizedPath) {
+    return true;
+  }
+  return !!item.children?.some(child => containsNormalized(child, normalizedPath));
+}
+
 /**
  * Whether the navigation item or any of its descendants is the page at `path`.
  */
 export function navigationContains(item: ContentNavigationItem, path: string): boolean {
-  const current = normalizePath(path);
-  if (normalizePath(item.path) === current) {
-    return true;
-  }
-  return !!item.children?.some(child => navigationContains(child, current));
+  return containsNormalized(item, normalizePath(path));
 }
 
 export interface NavigationGroup {

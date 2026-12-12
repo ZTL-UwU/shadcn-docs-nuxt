@@ -78,14 +78,16 @@ function flatten(links: TocLink[] = []): TocItem[] {
 }
 
 const items = computed(() => flatten(props.links));
+const itemIds = computed(() => items.value.map(item => item.id));
 const minDepth = computed(() => Math.min(...items.value.map(item => item.depth), 2));
 const heading = computed(() => props.title || appConfig.toc?.title || t('docs.toc'));
 const progressBar = computed(() => !props.noProgress && appConfig.toc?.progressBar !== false);
 
-const { activeId, visibleIds } = useScrollspy(() => items.value.map(item => item.id));
+const { activeId, visibleIds } = useScrollspy(itemIds);
+const visibleSet = computed(() => new Set(visibleIds.value));
 
 function isHighlighted(id: string): boolean {
-  return progressBar.value ? visibleIds.value.includes(id) : activeId.value === id;
+  return progressBar.value ? visibleSet.value.has(id) : activeId.value === id;
 }
 
 function depthClass(depth: number): string {
@@ -104,22 +106,43 @@ const thumbStyle = computed(() => ({
 }));
 
 function measureThumb() {
+  if (!progressBar.value) {
+    return;
+  }
   const container = list.value;
   const ids = visibleIds.value;
   if (!container || !ids.length) {
-    thumb.value = { top: thumb.value.top, height: 0 };
+    if (thumb.value.height !== 0) {
+      thumb.value = { top: thumb.value.top, height: 0 };
+    }
     return;
   }
-  const rows = ids
-    .map(id => container.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(id)}"]`))
-    .filter((row): row is HTMLElement => !!row);
-  if (!rows.length) {
-    thumb.value = { top: thumb.value.top, height: 0 };
+  let first: HTMLElement | null = null;
+  for (let i = 0; i < ids.length; i++) {
+    first = container.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(ids[i]!)}"]`);
+    if (first) {
+      break;
+    }
+  }
+  if (!first) {
+    if (thumb.value.height !== 0) {
+      thumb.value = { top: thumb.value.top, height: 0 };
+    }
     return;
   }
-  const first = rows[0]!;
-  const last = rows.at(-1)!;
-  thumb.value = { top: first.offsetTop, height: last.offsetTop + last.offsetHeight - first.offsetTop };
+  let last: HTMLElement = first;
+  for (let i = ids.length - 1; i >= 0; i--) {
+    const row = container.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(ids[i]!)}"]`);
+    if (row) {
+      last = row;
+      break;
+    }
+  }
+  const top = first.offsetTop;
+  const height = last.offsetTop + last.offsetHeight - top;
+  if (top !== thumb.value.top || height !== thumb.value.height) {
+    thumb.value = { top, height };
+  }
 }
 
 watch([visibleIds, items], () => nextTick(measureThumb), { flush: 'post' });

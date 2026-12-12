@@ -83,11 +83,11 @@ const props = defineProps<{
 
 const route = useRoute();
 const appConfig = useAppConfig();
-const collapsedMap = useCollapsedMap();
 
 type FolderStyle = 'default' | 'tree' | 'group';
 
 const isFolder = computed(() => !!props.item.children?.length);
+const collapsedMap = isFolder.value ? useCollapsedMap() : undefined;
 // Previews (such as the landing page showcase) can mark a page other than
 // the current route as active.
 const activePathOverride = inject<MaybeRefOrGetter<string | undefined> | undefined>(DOCS_NAVIGATION_ACTIVE_PATH, undefined);
@@ -119,16 +119,18 @@ const defaultOpen = computed(() => {
 });
 
 const open = computed({
-  get: () => collapsedMap.isOpen(props.item.path) ?? defaultOpen.value,
-  set: value => collapsedMap.setOpen(props.item.path, value),
+  get: () => collapsedMap?.isOpen(props.item.path) ?? defaultOpen.value,
+  set: value => collapsedMap?.setOpen(props.item.path, value),
 });
 
 // Expand the trail to the current page after client-side navigation.
-watch(containsActive, (value) => {
-  if (value && !open.value) {
-    open.value = true;
-  }
-});
+if (isFolder.value) {
+  watch(containsActive, (value) => {
+    if (value && !open.value) {
+      open.value = true;
+    }
+  });
+}
 
 const rowClass = computed(() => cn(
   'flex w-full min-w-0 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium text-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50',

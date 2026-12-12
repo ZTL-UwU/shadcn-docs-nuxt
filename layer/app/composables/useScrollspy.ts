@@ -1,13 +1,25 @@
 import type { MaybeRefOrGetter } from 'vue';
 import { useEventListener, useResizeObserver } from '@vueuse/core';
 
+function arraysEqual(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
  * Tracks which headings of the current page are on screen.
  *
  * Instead of keeping `IntersectionObserver` bindings alive (which go stale
- * when the page body is replaced on client navigation), it measures the
- * headings by id on every animation frame that follows a scroll, a resize or
- * a change of `ids`. Each heading owns the section that runs until the next
+ * when the page body is replaced on client navigation), it resolves headings
+ * on mount/resize/route changes and measures their positions on each animation
+ * frame after a scroll. Each heading owns the section that runs until the next
  * heading, so long sections and fast scrolls never leave the TOC blank.
  *
  * - `activeId`: the section crossing the reading line (just below the sticky
@@ -24,28 +36,52 @@ export function useScrollspy(ids: MaybeRefOrGetter<string[]>) {
 
   const route = useRoute();
   let frame = 0;
+  let dirty = true;
+  let elements: HTMLElement[] = [];
+  let container: Element | null = null;
+  let readingLine = 8;
+
+  function resolveTargets() {
+    dirty = false;
+    elements = [];
+    for (const id of toValue(ids)) {
+      const element = document.getElementById(id);
+      if (element) {
+        elements.push(element);
+      }
+    }
+    const first = elements[0];
+    if (!first) {
+      container = null;
+      readingLine = 8;
+      return;
+    }
+    readingLine = (Number.parseFloat(getComputedStyle(first).scrollMarginTop) || 0) + 8;
+    container = first.closest('.docs-content');
+  }
 
   function measure() {
-    const elements = toValue(ids)
-      .map(id => document.getElementById(id))
-      .filter((element): element is HTMLElement => !!element);
+    if (dirty || (elements.length > 0 && !elements[0]!.isConnected)) {
+      resolveTargets();
+    }
 
     if (!elements.length) {
-      activeId.value = undefined;
-      visibleIds.value = [];
+      if (activeId.value !== undefined) {
+        activeId.value = undefined;
+      }
+      if (visibleIds.value.length) {
+        visibleIds.value = [];
+      }
       return;
     }
 
-    const first = elements[0]!;
-    const readingLine = (Number.parseFloat(getComputedStyle(first).scrollMarginTop) || 0) + 8;
     const viewportBottom = window.innerHeight;
-    const container = first.closest('.docs-content');
     const contentBottom = container
       ? container.getBoundingClientRect().bottom
       : document.documentElement.getBoundingClientRect().bottom;
     const tops = elements.map(element => element.getBoundingClientRect().top);
     const scrolledToBottom = window.scrollY > 0
-      && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+      && Math.ceil(window.scrollY + viewportBottom) >= document.documentElement.scrollHeight - 2;
 
     let active = -1;
     for (let index = 0; index < tops.length; index++) {
@@ -72,8 +108,11 @@ export function useScrollspy(ids: MaybeRefOrGetter<string[]>) {
       }
     }
 
-    activeId.value = active >= 0 ? elements[active]!.id : undefined;
-    if (visible.join('\n') !== visibleIds.value.join('\n')) {
+    const nextActive = active >= 0 ? elements[active]!.id : undefined;
+    if (nextActive !== activeId.value) {
+      activeId.value = nextActive;
+    }
+    if (!arraysEqual(visible, visibleIds.value)) {
       visibleIds.value = visible;
     }
   }
@@ -88,23 +127,31 @@ export function useScrollspy(ids: MaybeRefOrGetter<string[]>) {
     });
   }
 
+  function invalidateAndRefresh() {
+    dirty = true;
+    refresh();
+  }
+
   useEventListener(window, 'scroll', refresh, { passive: true });
-  useEventListener(window, 'resize', refresh, { passive: true });
+  useEventListener(window, 'resize', invalidateAndRefresh, { passive: true });
   // Images and lazy components change the layout after the first measure.
-  useResizeObserver(() => document.body, refresh);
+  useResizeObserver(() => document.body, invalidateAndRefresh);
 
   watch(
     () => [toValue(ids).join('\n'), route.path],
-    () => nextTick(refresh),
+    () => {
+      dirty = true;
+      nextTick(refresh);
+    },
     { flush: 'post' },
   );
 
-  onMounted(refresh);
+  onMounted(invalidateAndRefresh);
   onBeforeUnmount(() => {
     if (frame) {
       cancelAnimationFrame(frame);
     }
   });
 
-  return { activeId, visibleIds, refresh };
+  return { activeId, visibleIds, refresh: invalidateAndRefresh };
 }
