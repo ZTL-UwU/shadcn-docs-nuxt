@@ -18,33 +18,6 @@ function clone<T>(value: T): T {
 }
 
 /**
- * Copy of `config` whose top-level entries are copied on first access: most
- * requests only read `app`, and the whole config is ~1,200 keys.
- */
-function lazyCopy(config: RuntimeConfig): RuntimeConfig {
-  const copy = {} as Record<string, unknown>;
-  const define = (key: string, value: unknown) => Object.defineProperty(copy, key, {
-    value,
-    writable: true,
-    enumerable: true,
-    configurable: true,
-  });
-  for (const key in config) {
-    Object.defineProperty(copy, key, {
-      enumerable: true,
-      configurable: true,
-      get: () => {
-        const value = clone(config[key]);
-        define(key, value);
-        return value;
-      },
-      set: value => define(key, value),
-    });
-  }
-  return copy as RuntimeConfig;
-}
-
-/**
  * Builds the request runtime config once per environment instead of once per request.
  *
  * The first `useRuntimeConfig(event)` of a request deep-clones the whole
@@ -60,17 +33,16 @@ function lazyCopy(config: RuntimeConfig): RuntimeConfig {
  */
 export default defineNitroPlugin((nitroApp) => {
   const { envPrefix, envExpansion } = useRuntimeConfig().nitro ?? {};
-  // Nitro reads `NITRO_` and this prefix (`NUXT_` in Nuxt) variables, resolved as Nitro does;
-  // with env expansion, values can reference any variable.
-  const altPrefix: string = envPrefix ?? process.env.NITRO_ENV_PREFIX ?? '_';
+  // The prefixes Nitro reads; with env expansion, any variable can be referenced.
+  const prefixes = ['NITRO_', envPrefix ?? process.env.NITRO_ENV_PREFIX ?? '_'];
   const readsAnyVariable = !!(envExpansion ?? process.env.NITRO_ENV_EXPANSION);
 
   let cache: { env: string; config: RuntimeConfig } | undefined;
 
   function envSignature() {
     let signature = '';
-    for (const name of Object.keys(process.env)) {
-      if (readsAnyVariable || name.startsWith('NITRO_') || name.startsWith(altPrefix)) {
+    for (const name in process.env) {
+      if (readsAnyVariable || prefixes.some(prefix => name.startsWith(prefix))) {
         signature += `${name}=${process.env[name]}\0`;
       }
     }
@@ -84,7 +56,7 @@ export default defineNitroPlugin((nitroApp) => {
     }
     const env = envSignature();
     if (cache?.env === env) {
-      context.runtimeConfig = lazyCopy(cache.config);
+      context.runtimeConfig = clone(cache.config);
       return;
     }
     // Nitro builds this request's config; keep a copy before the request can change it.
