@@ -9,6 +9,7 @@
     >
       <AppLink
         :to="section.to"
+        prefetch-on="interaction"
         :aria-current="section.active ? 'page' : undefined"
         class="flex h-8 items-center gap-2 rounded-md px-2 text-[0.8rem] font-medium text-foreground transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         :class="section.active

@@ -59,6 +59,7 @@
     <AppLink
       v-else
       :to="item.path"
+      prefetch-on="interaction"
       :data-active="isActive || undefined"
       :aria-current="isCurrentRoute ? 'page' : undefined"
       :class="cn(rowClass, isActive

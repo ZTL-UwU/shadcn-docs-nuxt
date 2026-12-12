@@ -11,6 +11,7 @@
         v-for="section in sections"
         :key="section.to"
         :to="section.to"
+        prefetch-on="interaction"
         :aria-current="section.active ? 'page' : undefined"
         class="-mb-px flex shrink-0 items-center gap-2 border-b-2 text-sm font-medium transition-colors"
         :class="section.active
