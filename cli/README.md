@@ -21,7 +21,7 @@ Also works with `pnpm create shadcn-docs`, `yarn create shadcn-docs`, and `bun c
 | --- | --- | --- |
 | `[dir]` | Target directory | `my-docs` |
 | `-t, --template <name>` | Starter template (`default` \| `i18n`) | `default` |
-| `--pm <name>` | Package manager (`pnpm` \| `npm` \| `yarn` \| `bun`) | Detected or `pnpm` |
+| `--pm <name>` | Package manager (`pnpm` \| `npm` \| `yarn` \| `bun` \| `deno` \| `upm`, etc. via `nypm`) | Detected or `pnpm` |
 | `--no-install` | Skip installing dependencies | `false` |
 | `--git` / `--no-git` | Initialize a git repository | `true` |
 | `-f, --force` | Overwrite files in a non-empty directory | `false` |

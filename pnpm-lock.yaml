@@ -199,6 +199,9 @@ importers:
       consola:
         specifier: ^3.4.2
         version: 3.4.2
+      nypm:
+        specifier: ^0.6.12
+        version: 0.6.12
 
   docs:
     dependencies:
@@ -11418,7 +11421,6 @@ snapshots:
   better-sqlite3@13.2.0:
     dependencies:
       node-addon-api: 8.9.2
-    optional: true
 
   bindings@1.5.0:
     dependencies:
@@ -14192,8 +14194,7 @@ snapshots:
       - vite
       - webpack
 
-  node-addon-api@8.9.2:
-    optional: true
+  node-addon-api@8.9.2: {}
 
   node-emoji@2.2.0:
     dependencies:

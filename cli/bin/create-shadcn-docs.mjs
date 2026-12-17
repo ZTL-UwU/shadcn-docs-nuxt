@@ -5,34 +5,56 @@ import { basename, join, relative, resolve } from 'node:path';
 import process from 'node:process';
 import { defineCommand, runMain } from 'citty';
 import { consola } from 'consola';
+import {
+  detectPackageManager,
+  installDependencies,
+  installDependenciesCommand,
+  packageManagers,
+  runScriptCommand,
+} from 'nypm';
 
 const CLI_ROOT = resolve(import.meta.dirname, '..');
 const STARTERS_DIR = join(CLI_ROOT, 'starters');
 const CLI_PKG = JSON.parse(readFileSync(join(CLI_ROOT, 'package.json'), 'utf8'));
 
 const VALID_TEMPLATES = ['default', 'i18n'];
-const VALID_PMS = ['pnpm', 'npm', 'yarn', 'bun'];
+const PREFERRED_PM_ORDER = ['pnpm', 'npm', 'yarn', 'bun', 'deno', 'upm'];
+const NYPM_NAMES = packageManagers.map(pm => pm.name);
+const VALID_PMS = [
+  ...PREFERRED_PM_ORDER.filter(name => NYPM_NAMES.includes(name)),
+  ...NYPM_NAMES.filter(name => !PREFERRED_PM_ORDER.includes(name)),
+];
 const DEFAULT_LAYER_SPEC = `^${CLI_PKG.version}`;
 
 function isInteractive() {
   return Boolean(process.stdin.isTTY && process.stdout.isTTY && !process.env.CI);
 }
 
-function detectPackageManager() {
+async function detectDefaultPackageManager() {
   const ua = process.env.npm_config_user_agent || '';
-  if (ua.startsWith('pnpm/')) {
-    return 'pnpm';
+  const uaName = ua.split('/')[0];
+  if (uaName && VALID_PMS.includes(uaName)) {
+    return uaName;
   }
-  if (ua.startsWith('yarn/')) {
-    return 'yarn';
+
+  const detected = await detectPackageManager(process.cwd());
+  if (detected && VALID_PMS.includes(detected.name)) {
+    return detected.name;
   }
-  if (ua.startsWith('bun/')) {
-    return 'bun';
-  }
-  if (ua.startsWith('npm/')) {
-    return 'npm';
-  }
+
   return 'pnpm';
+}
+
+async function promptOrCancel(message, options) {
+  const answer = await consola.prompt(message, options);
+  const valid = options.type === 'confirm'
+    ? typeof answer === 'boolean'
+    : typeof answer === 'string';
+  if (!valid) {
+    consola.info('Cancelled.');
+    process.exit(0);
+  }
+  return answer;
 }
 
 function toPackageName(dirName) {
@@ -41,10 +63,6 @@ function toPackageName(dirName) {
     .toLowerCase()
     .replace(/[^a-z0-9._-]+/g, '-')
     .replace(/^[._-]+|[._-]+$/g, '') || 'my-docs';
-}
-
-function hasFlag(names) {
-  return process.argv.some(arg => names.some(name => arg === name || arg.startsWith(`${name}=`)));
 }
 
 function copyStarterDir(srcDir, destDir, projectName, layerSpec) {
@@ -81,13 +99,6 @@ const PNPM_WORKSPACE_YAML = [
   '',
 ].join('\n');
 
-function formatRunCommand(pm, script) {
-  if (pm === 'npm') {
-    return `npm run ${script}`;
-  }
-  return `${pm} ${script}`;
-}
-
 const main = defineCommand({
   meta: {
     name: 'create-shadcn-docs',
@@ -107,17 +118,15 @@ const main = defineCommand({
     },
     pm: {
       type: 'string',
-      description: 'Package manager to use (pnpm | npm | yarn | bun)',
+      description: `Package manager to use (${VALID_PMS.join(' | ')})`,
     },
     install: {
       type: 'boolean',
-      default: true,
-      description: 'Install dependencies after scaffolding (use --no-install to skip)',
+      description: 'Install dependencies after scaffolding (default: true, use --no-install to skip)',
     },
     git: {
       type: 'boolean',
-      default: true,
-      description: 'Initialize a git repository (use --no-git to skip)',
+      description: 'Initialize a git repository (default: true, use --no-git to skip)',
     },
     force: {
       type: 'boolean',
@@ -140,15 +149,11 @@ const main = defineCommand({
     let dir = args.dir;
     if (!dir) {
       if (interactive) {
-        const answer = await consola.prompt('Where should we create your project?', {
+        const answer = await promptOrCancel('Where should we create your project?', {
           type: 'text',
           default: 'my-docs',
           placeholder: 'my-docs',
         });
-        if (typeof answer !== 'string') {
-          consola.info('Cancelled.');
-          process.exit(0);
-        }
         dir = answer.trim() || 'my-docs';
       } else {
         dir = 'my-docs';
@@ -157,23 +162,16 @@ const main = defineCommand({
 
     let template = args.template;
     if (!template) {
-      if (interactive) {
-        const answer = await consola.prompt('Select a starter template:', {
-          type: 'select',
-          initial: 'default',
-          options: [
-            { value: 'default', label: 'default', hint: 'Single-locale documentation site' },
-            { value: 'i18n', label: 'i18n', hint: 'Multi-locale docs (English + 简体中文, prefix_except_default)' },
-          ],
-        });
-        if (typeof answer !== 'string') {
-          consola.info('Cancelled.');
-          process.exit(0);
-        }
-        template = answer;
-      } else {
-        template = 'default';
-      }
+      template = interactive
+        ? await promptOrCancel('Select a starter template:', {
+            type: 'select',
+            initial: 'default',
+            options: [
+              { value: 'default', label: 'default', hint: 'Single-locale documentation site' },
+              { value: 'i18n', label: 'i18n', hint: 'Multi-locale docs (English + 简体中文, prefix_except_default)' },
+            ],
+          })
+        : 'default';
     }
 
     if (!VALID_TEMPLATES.includes(template)) {
@@ -181,23 +179,16 @@ const main = defineCommand({
       process.exit(1);
     }
 
-    const detectedPm = detectPackageManager();
+    const detectedPm = await detectDefaultPackageManager();
     let pm = args.pm;
     if (!pm) {
-      if (interactive) {
-        const answer = await consola.prompt('Which package manager do you want to use?', {
-          type: 'select',
-          initial: detectedPm,
-          options: VALID_PMS.map(name => ({ value: name, label: name })),
-        });
-        if (typeof answer !== 'string') {
-          consola.info('Cancelled.');
-          process.exit(0);
-        }
-        pm = answer;
-      } else {
-        pm = detectedPm;
-      }
+      pm = interactive
+        ? await promptOrCancel('Which package manager do you want to use?', {
+            type: 'select',
+            initial: detectedPm,
+            options: VALID_PMS.map(name => ({ value: name, label: name })),
+          })
+        : detectedPm;
     }
 
     if (!VALID_PMS.includes(pm)) {
@@ -205,31 +196,23 @@ const main = defineCommand({
       process.exit(1);
     }
 
-    let shouldInitGit = args.git;
-    if (interactive && !hasFlag(['--git', '--no-git'])) {
-      const answer = await consola.prompt('Initialize a git repository?', {
-        type: 'confirm',
-        initial: true,
-      });
-      if (typeof answer !== 'boolean') {
-        consola.info('Cancelled.');
-        process.exit(0);
-      }
-      shouldInitGit = answer;
-    }
+    const shouldInitGit = args.git !== undefined
+      ? args.git
+      : interactive
+        ? await promptOrCancel('Initialize a git repository?', {
+            type: 'confirm',
+            initial: true,
+          })
+        : true;
 
-    let shouldInstall = args.install;
-    if (interactive && !hasFlag(['--install', '--no-install'])) {
-      const answer = await consola.prompt(`Install dependencies with ${pm}?`, {
-        type: 'confirm',
-        initial: true,
-      });
-      if (typeof answer !== 'boolean') {
-        consola.info('Cancelled.');
-        process.exit(0);
-      }
-      shouldInstall = answer;
-    }
+    const shouldInstall = args.install !== undefined
+      ? args.install
+      : interactive
+        ? await promptOrCancel(`Install dependencies with ${pm}?`, {
+            type: 'confirm',
+            initial: true,
+          })
+        : true;
 
     const targetDir = resolve(process.cwd(), dir);
     const starterDir = join(STARTERS_DIR, template);
@@ -241,11 +224,11 @@ const main = defineCommand({
 
     if (existsSync(targetDir) && readdirSync(targetDir).length > 0 && !args.force) {
       if (interactive) {
-        const overwrite = await consola.prompt(`Directory "${dir}" is not empty. Continue and overwrite matching files?`, {
+        const overwrite = await promptOrCancel(`Directory "${dir}" is not empty. Continue and overwrite matching files?`, {
           type: 'confirm',
           initial: false,
         });
-        if (overwrite !== true) {
+        if (!overwrite) {
           consola.info('Cancelled.');
           process.exit(0);
         }
@@ -276,14 +259,15 @@ const main = defineCommand({
 
     if (shouldInstall) {
       consola.info(`Installing dependencies with ${pm}...`);
-      const installResult = spawnSync(pm, ['install'], {
-        cwd: targetDir,
-        stdio: 'inherit',
-        shell: process.platform === 'win32',
-      });
-      if (installResult.status !== 0) {
-        consola.error(`Dependency installation failed with exit code ${installResult.status ?? 1}.`);
-        process.exit(installResult.status ?? 1);
+      try {
+        await installDependencies({
+          cwd: targetDir,
+          packageManager: pm,
+          corepack: false,
+        });
+      } catch (error) {
+        consola.error(error instanceof Error ? error.message : 'Dependency installation failed.');
+        process.exit(1);
       }
     }
 
@@ -294,9 +278,9 @@ const main = defineCommand({
       steps.push(`cd ${displayDir}`);
     }
     if (!shouldInstall) {
-      steps.push(`${pm} install`);
+      steps.push(installDependenciesCommand(pm));
     }
-    steps.push(formatRunCommand(pm, 'dev'));
+    steps.push(runScriptCommand(pm, 'dev'));
 
     consola.box({
       title: 'Next steps',
