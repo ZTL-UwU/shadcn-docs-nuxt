@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 const colorMode = useColorMode();
-const { forced } = useShadcnDocsColorMode();
+const forced = getForcedColorMode();
 const { t } = useShadcnDocsI18n();
 
 function toggle() {

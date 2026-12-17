@@ -1,20 +1,25 @@
-import { getLocaleKey, localeUsesPrefix, normalizeLocale } from '../../utils/locale';
+import type { H3Event } from 'h3';
+import type { ShadcnDocsPublicRuntimeConfig } from '../../index';
+import type { I18nLocaleInput } from '../../utils/locale';
+import { DEFAULT_I18N_STRATEGY, getLocaleKey, localeUsesPrefix, normalizeLocale } from '../../utils/locale';
 
 export type ContentCollectionKind = 'docs' | 'landing' | 'blog';
 
 export interface ServerLocaleConfig {
   i18n?: {
-    locales?: Array<string | { code: string }>;
+    locales?: I18nLocaleInput[];
     defaultLocale?: string;
     strategy?: string;
   };
-  shadcnDocs?: {
-    filteredLocales?: Array<{ code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl' }>;
-    defaultLocale?: string;
-    i18nStrategy?: string;
-    hasLanding?: boolean;
-    blogCollections?: string[];
-  };
+  shadcnDocs?: Partial<ShadcnDocsPublicRuntimeConfig>;
+}
+
+export interface ServerLocaleContext {
+  availableLocales: string[];
+  defaultLocale: string | undefined;
+  strategy: string;
+  hasLanding: boolean;
+  blogCollections: string[] | undefined;
 }
 
 export interface ResolvedCollection {
@@ -38,7 +43,7 @@ export function getAvailableLocales(config: ServerLocaleConfig): string[] {
 }
 
 export function getI18nStrategy(config: ServerLocaleConfig): string {
-  return config.shadcnDocs?.i18nStrategy || config.i18n?.strategy || 'prefix_except_default';
+  return config.shadcnDocs?.i18nStrategy || config.i18n?.strategy || DEFAULT_I18N_STRATEGY;
 }
 
 export function getDefaultLocale(
@@ -50,6 +55,22 @@ export function getDefaultLocale(
     return normalizeLocale(configured);
   }
   return availableLocales[0];
+}
+
+/**
+ * Resolves the active i18n and content-collection metadata from Nitro runtime config.
+ */
+export function getServerLocaleContext(event: H3Event): ServerLocaleContext {
+  const publicConfig = useRuntimeConfig(event).public as unknown as ServerLocaleConfig;
+  const availableLocales = getAvailableLocales(publicConfig);
+
+  return {
+    availableLocales,
+    defaultLocale: getDefaultLocale(publicConfig, availableLocales),
+    strategy: getI18nStrategy(publicConfig),
+    hasLanding: publicConfig.shadcnDocs?.hasLanding !== false,
+    blogCollections: publicConfig.shadcnDocs?.blogCollections,
+  };
 }
 
 export function getCollectionsToQuery(

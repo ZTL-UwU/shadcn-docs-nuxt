@@ -3,25 +3,12 @@ import { defineCollection, defineContentConfig, property } from '@nuxt/content';
 import { useNuxt } from '@nuxt/kit';
 import { resolve } from 'pathe';
 import { z } from 'zod';
-import { getLocaleKey, localeUsesPrefix, normalizeLocale } from './utils/locale';
+import { getLocaleKey, localeUsesPrefix, resolveI18nOptions } from './utils/locale';
 import { blogFolderExists, docsFolderExists, findLocaleFolder, landingPageExists } from './utils/pages';
-
-interface I18nOptions {
-  defaultLocale?: string;
-  strategy?: string;
-  locales?: Array<string | { code: string }>;
-}
 
 const { options } = useNuxt();
 const cwd = resolve(options.rootDir, 'content');
-const i18n = (options as { i18n?: false | I18nOptions }).i18n || undefined;
-const locales = i18n?.locales;
-const strategy = i18n?.strategy || 'prefix_except_default';
-const defaultLocale = i18n?.defaultLocale
-  ? normalizeLocale(i18n.defaultLocale)
-  : locales?.[0]
-    ? normalizeLocale(typeof locales[0] === 'string' ? locales[0] : locales[0].code)
-    : undefined;
+const i18n = resolveI18nOptions(options);
 
 const hasLandingPage = landingPageExists(options.rootDir);
 const hasDocsFolder = docsFolderExists(options.rootDir);
@@ -121,15 +108,14 @@ function createBlogSchema() {
 
 const collections: Record<string, DefinedCollection> = {};
 
-if (locales && Array.isArray(locales) && locales.length > 0) {
-  for (const locale of locales) {
-    const code = normalizeLocale(typeof locale === 'string' ? locale : locale.code);
+if (i18n.enabled) {
+  for (const code of i18n.codes) {
     const collectionKey = getLocaleKey(code);
     const dir = findLocaleFolder(options.rootDir, code) || code;
     const hasLocaleDocs = docsFolderExists(options.rootDir, dir);
     const hasLocaleBlog = blogFolderExists(options.rootDir, dir);
 
-    const prefixed = localeUsesPrefix(code, defaultLocale, strategy);
+    const prefixed = localeUsesPrefix(code, i18n.defaultLocale, i18n.strategy);
     const localePrefix = prefixed ? `/${code}` : '';
 
     if (!hasLandingPage) {

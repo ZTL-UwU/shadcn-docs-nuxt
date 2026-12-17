@@ -1,21 +1,16 @@
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery';
+import type { ShadcnDocsPublicRuntimeConfig } from '../index';
+import type { ShadcnDocsI18nOptions } from '../utils/locale';
 import { existsSync, readdirSync } from 'node:fs';
 import { addPlugin, createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git';
-import { findLocaleFile, getLocaleDir, normalizeLocale } from '../utils/locale';
+import { findLocaleFile, normalizeLocale, normalizeLocaleEntry, resolveI18nOptions } from '../utils/locale';
 import { getPackageJsonMetadata, resolveSiteURL } from '../utils/meta';
 import { findLocaleFolder } from '../utils/pages';
 
 const log = logger.withTag('shadcn-docs');
 
-type I18nLocaleInput = string | { code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl' };
-interface ShadcnDocsI18nOptions {
-  locales?: I18nLocaleInput[];
-  defaultLocale?: string;
-  strategy?: 'prefix_except_default' | 'prefix' | 'prefix_and_default' | 'no_prefix';
-  bundle?: Record<string, unknown>;
-}
 interface ShadcnDocsMcpOptions {
   route?: string;
   enabled?: boolean;
@@ -69,12 +64,7 @@ export default defineNuxtModule({
       description: meta.description || '',
     });
 
-    const existingShadcnDocs = nuxt.options.runtimeConfig.public.shadcnDocs as Partial<{
-      version: string;
-      filteredLocales: Array<{ code: string; name?: string; language?: string; dir?: 'ltr' | 'rtl'; contentDir?: string }>;
-      defaultLocale?: string;
-      i18nStrategy?: string;
-    }> | undefined;
+    const existingShadcnDocs = nuxt.options.runtimeConfig.public.shadcnDocs as Partial<ShadcnDocsPublicRuntimeConfig> | undefined;
 
     // `@nuxt/content` registers `components/content/` without `global: true`, which shadows
     // `@nuxtjs/mdc`'s globally registered prose components. Keep `Prose*` components registered
@@ -164,28 +154,12 @@ export default defineNuxtModule({
      * Conditional i18n setup (only installed when consumer configures `i18n.locales`).
      * Preserves the consumer's strategy, defaulting to `prefix_except_default`.
      */
-    const i18nOptions = typedNuxtOptions.i18n as false | ShadcnDocsI18nOptions | undefined;
-    if (i18nOptions && typeof i18nOptions === 'object' && i18nOptions.locales?.length) {
+    const i18n = resolveI18nOptions(nuxt.options);
+    if (i18n.enabled && i18n.raw) {
       const langDir = resolve('../i18n/locales');
       const localeFileNames = existsSync(langDir) ? readdirSync(langDir) : [];
-      const rawLocales: I18nLocaleInput[] = i18nOptions.locales;
-
-      const normalizeLocaleEntry = (locale: I18nLocaleInput) => {
-        const rawCode = typeof locale === 'string' ? locale : locale.code;
-        const base: { name?: string; language?: string; dir?: 'ltr' | 'rtl' } = typeof locale === 'string'
-          ? { name: rawCode, language: rawCode }
-          : locale;
-        const code = normalizeLocale(rawCode);
-
-        return {
-          ...base,
-          code,
-          language: base.language || rawCode,
-          dir: base.dir || getLocaleDir(code),
-        };
-      };
-
-      const normalizedLocales = rawLocales.map(normalizeLocaleEntry);
+      const rawLocales = i18n.raw.locales ?? [];
+      const normalizedLocales = i18n.locales;
       const renamedCodes = rawLocales
         .map(locale => typeof locale === 'string' ? locale : locale.code)
         .filter(code => code !== normalizeLocale(code));
@@ -208,25 +182,20 @@ export default defineNuxtModule({
         return localeFile && contentFolder ? [{ ...locale, contentDir: contentFolder }] : [];
       });
 
-      const resolvedStrategy = i18nOptions.strategy || 'prefix_except_default';
-      const resolvedDefaultLocale = i18nOptions.defaultLocale
-        ? normalizeLocale(i18nOptions.defaultLocale)
-        : normalizedLocales[0]?.code;
-
       typedNuxtOptions.i18n = {
-        ...i18nOptions,
+        ...i18n.raw,
         locales: normalizedLocales,
-        defaultLocale: resolvedDefaultLocale,
-        strategy: resolvedStrategy,
+        defaultLocale: i18n.defaultLocale,
+        strategy: i18n.strategy,
         // Drop unused `<i18n-t>`/`<i18n-n>`/`<i18n-d>` global components while
         // keeping the message compiler so JSON locale messages interpolate on the client.
-        bundle: defu(i18nOptions.bundle, {
+        bundle: defu(i18n.raw.bundle, {
           fullInstall: false,
         }),
         // The URL decides the locale. With an unprefixed default locale, browser/cookie
         // detection would switch prerendered pages like `/` to another locale while
         // hydrating (a mismatch) without changing the URL.
-        ...(resolvedStrategy !== 'prefix' && !('detectBrowserLanguage' in i18nOptions)
+        ...(i18n.strategy !== 'prefix' && !('detectBrowserLanguage' in i18n.raw)
           ? { detectBrowserLanguage: false as const }
           : {}),
       };
@@ -240,7 +209,7 @@ export default defineNuxtModule({
             layerI18n.defaultLocale = normalizeLocale(layerI18n.defaultLocale);
           }
           if (!layerI18n.strategy) {
-            layerI18n.strategy = resolvedStrategy;
+            layerI18n.strategy = i18n.strategy;
           }
         }
       }
@@ -248,8 +217,8 @@ export default defineNuxtModule({
       nuxt.options.runtimeConfig.public.shadcnDocs = {
         ...nuxt.options.runtimeConfig.public.shadcnDocs,
         filteredLocales,
-        defaultLocale: resolvedDefaultLocale,
-        i18nStrategy: resolvedStrategy,
+        defaultLocale: i18n.defaultLocale,
+        i18nStrategy: i18n.strategy,
       };
 
       typedNuxtOptions.agentDiscovery = defu(typedNuxtOptions.agentDiscovery, {

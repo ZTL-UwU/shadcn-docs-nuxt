@@ -1,12 +1,9 @@
-import type { ServerLocaleConfig } from '../../utils/content';
 import { z } from 'zod';
 import { listAgentPages } from '#agent-discovery';
 import { normalizeLocale } from '../../../utils/locale';
 import {
-  getAvailableLocales,
-  getDefaultLocale,
-  getI18nStrategy,
   getLocaleFromPath,
+  getServerLocaleContext,
   isLandingPath,
   isNavigationPath,
 } from '../../utils/content';
@@ -46,10 +43,7 @@ OUTPUT: Returns a structured list containing:
   cache: '1h',
   handler: async ({ locale }) => {
     const event = useEvent();
-    const publicConfig = useRuntimeConfig(event).public as unknown as ServerLocaleConfig;
-    const availableLocales = getAvailableLocales(publicConfig);
-    const defaultLocale = getDefaultLocale(publicConfig, availableLocales);
-    const strategy = getI18nStrategy(publicConfig);
+    const { availableLocales, defaultLocale, strategy } = getServerLocaleContext(event);
 
     // Agents may pass a BCP 47 tag from `<html lang>`, such as `zh-CN`
     const requestedLocale = locale ? normalizeLocale(locale) : undefined;

@@ -45,7 +45,10 @@
       class="hidden xl:block"
     >
       <div class="sticky top-[calc(var(--docs-offset)+2rem)] max-h-[calc(100svh-var(--docs-offset)-4rem)] overflow-y-auto">
-        <BlogToc :links="post.body?.toc?.links" />
+        <DocsToc
+          :links="post.body?.toc?.links ?? []"
+          :title="t('blog.toc')"
+        />
       </div>
     </aside>
   </div>

@@ -237,8 +237,7 @@ const FTS_DEBOUNCE_MS = 60;
 
 const route = useRoute();
 const colorMode = useColorMode();
-const { forced: forcedColorMode } = useShadcnDocsColorMode();
-const { themes, theme, customizable, setTheme } = useThemes();
+const { themes, theme, customizable, forcedColorMode, setTheme } = useThemes();
 const { t } = useShadcnDocsI18n();
 const { open, query, warmed } = useContentSearch();
 const navigation = useNavigationTree();

@@ -1,3 +1,41 @@
+export type I18nStrategy = 'prefix_except_default' | 'prefix' | 'prefix_and_default' | 'no_prefix';
+
+export interface I18nLocaleObject {
+  [key: string]: unknown;
+  code: string;
+  name?: string;
+  language?: string;
+  dir?: 'ltr' | 'rtl';
+}
+
+export type I18nLocaleInput = string | I18nLocaleObject;
+
+export interface ShadcnDocsI18nOptions {
+  locales?: I18nLocaleInput[];
+  defaultLocale?: string;
+  strategy?: I18nStrategy;
+  bundle?: Record<string, unknown>;
+}
+
+export interface NormalizedLocaleEntry {
+  [key: string]: unknown;
+  code: string;
+  name?: string;
+  language: string;
+  dir: 'ltr' | 'rtl';
+}
+
+export interface ResolvedI18nOptions {
+  enabled: boolean;
+  raw: ShadcnDocsI18nOptions | undefined;
+  locales: NormalizedLocaleEntry[];
+  codes: string[];
+  defaultLocale: string | undefined;
+  strategy: I18nStrategy;
+}
+
+export const DEFAULT_I18N_STRATEGY: I18nStrategy = 'prefix_except_default';
+
 /**
  * Nuxt Content lowercases every generated path, so locale codes used in URLs
  * and collection prefixes must be lowercased while preserving the original
@@ -27,7 +65,7 @@ export function findLocaleFile(code: string, fileNames: string[]): string | unde
  * active `@nuxtjs/i18n` strategy. Defaults to `prefix_except_default`.
  */
 export function localeUsesPrefix(code: string, defaultLocale?: string, strategy?: string): boolean {
-  const effectiveStrategy = strategy || 'prefix_except_default';
+  const effectiveStrategy = strategy || DEFAULT_I18N_STRATEGY;
   if (effectiveStrategy === 'no_prefix') {
     return false;
   }
@@ -76,4 +114,48 @@ const RTL_LOCALES = new Set(['ar', 'ckb', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'y
 export function getLocaleDir(code: string): 'ltr' | 'rtl' {
   const primary = normalizeLocale(code).split('-')[0] || 'en';
   return RTL_LOCALES.has(primary) ? 'rtl' : 'ltr';
+}
+
+/**
+ * Normalizes a string or object locale entry, lowercasing its URL `code`
+ * while preserving the original BCP 47 tag as `language`.
+ */
+export function normalizeLocaleEntry(locale: I18nLocaleInput): NormalizedLocaleEntry {
+  const rawCode = typeof locale === 'string' ? locale : locale.code;
+  const base: Partial<I18nLocaleObject> = typeof locale === 'string'
+    ? { name: rawCode, language: rawCode }
+    : locale;
+  const code = normalizeLocale(rawCode);
+
+  return {
+    ...base,
+    code,
+    language: base.language || rawCode,
+    dir: base.dir || getLocaleDir(code),
+  };
+}
+
+/**
+ * Extracts and normalizes `nuxt.options.i18n` for build-time hooks, modules,
+ * and `content.config.ts`.
+ */
+export function resolveI18nOptions(nuxtOptions: object): ResolvedI18nOptions {
+  const rawValue = (nuxtOptions as { i18n?: false | ShadcnDocsI18nOptions }).i18n;
+  const raw = rawValue && typeof rawValue === 'object' ? rawValue : undefined;
+  const rawLocales = Array.isArray(raw?.locales) ? raw.locales : [];
+  const locales = rawLocales.map(normalizeLocaleEntry);
+  const codes = locales.map(locale => locale.code);
+  const strategy = raw?.strategy || DEFAULT_I18N_STRATEGY;
+  const defaultLocale = raw?.defaultLocale
+    ? normalizeLocale(raw.defaultLocale)
+    : codes[0];
+
+  return {
+    enabled: locales.length > 0,
+    raw,
+    locales,
+    codes,
+    defaultLocale,
+    strategy,
+  };
 }

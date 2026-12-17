@@ -1,7 +1,6 @@
-import type { ServerLocaleConfig } from '../../../../utils/content';
 import { queryCollectionSearchSections } from '@nuxt/content/server';
 import { checksums } from '#content/manifest';
-import { getAvailableLocales, getCollectionsToQuery } from '../../../../utils/content';
+import { getCollectionsToQuery, getServerLocaleContext } from '../../../../utils/content';
 
 interface ServerSearchSection {
   id: string;
@@ -29,9 +28,7 @@ const sectionCache = !import.meta.dev
  */
 export default defineEventHandler(async (event) => {
   const collection = getRouterParam(event, 'collection');
-  const config = useRuntimeConfig(event);
-  const serverConfig = config.public as unknown as ServerLocaleConfig;
-  const availableLocales = getAvailableLocales(serverConfig);
+  const { availableLocales } = getServerLocaleContext(event);
   const allowedCollections = getCollectionsToQuery(undefined, availableLocales, 'docs');
 
   if (!collection || !allowedCollections.includes(collection)) {

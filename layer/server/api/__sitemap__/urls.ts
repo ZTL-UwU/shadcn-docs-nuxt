@@ -1,6 +1,5 @@
-import type { ServerLocaleConfig } from '../../utils/content';
 import { queryCollection } from '@nuxt/content/server';
-import { getAvailableLocales, getCollectionsToQuery, isNavigationPath } from '../../utils/content';
+import { getCollectionsToQuery, getServerLocaleContext, isNavigationPath } from '../../utils/content';
 
 interface SitemapContentPage {
   path?: string;
@@ -26,12 +25,7 @@ function formatLastmod(value: unknown): string | undefined {
  * honours `sitemap: false` frontmatter, and skips `.navigation` entries.
  */
 export default defineSitemapEventHandler(async (event) => {
-  const config = useRuntimeConfig(event);
-  const serverConfig = config.public as unknown as ServerLocaleConfig;
-  const availableLocales = getAvailableLocales(serverConfig);
-
-  const hasLanding = serverConfig.shadcnDocs?.hasLanding !== false;
-  const blogCollections = serverConfig.shadcnDocs?.blogCollections;
+  const { availableLocales, hasLanding, blogCollections } = getServerLocaleContext(event);
 
   const collections = [
     ...getCollectionsToQuery(undefined, availableLocales, 'docs'),

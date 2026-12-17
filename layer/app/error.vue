@@ -1,8 +1,5 @@
 <template>
-  <div class="flex min-h-svh flex-col bg-background text-foreground antialiased">
-    <LazyAppBanner v-if="appConfig.banner?.enable" />
-    <AppHeader />
-
+  <AppShell>
     <main class="mx-auto flex w-full max-w-(--container-max-width) flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
       <LazyAppError
         :status-code="statusCode"
@@ -11,14 +8,7 @@
         @home="handleBackHome"
       />
     </main>
-
-    <LazyAppFooter hydrate-on-visible />
-
-    <ClientOnly>
-      <AppSearch v-if="appConfig.search?.enable !== false" />
-      <LazyAppToaster v-if="toasterReady" />
-    </ClientOnly>
-  </div>
+  </AppShell>
 </template>
 
 <script setup lang="ts">
@@ -28,23 +18,7 @@ const props = defineProps<{
   error: NuxtError;
 }>();
 
-const appConfig = useAppConfig();
-const { lang, dir, localePath, t } = useShadcnDocsI18n();
-
-const toasterReady = ref(false);
-onMounted(() => {
-  toasterReady.value = true;
-});
-
-const { htmlAttrs: themeAttrs } = useThemes();
-
-useHead({
-  htmlAttrs: {
-    lang,
-    dir,
-    ...themeAttrs,
-  },
-});
+const { localePath, t } = useShadcnDocsI18n();
 
 const statusCode = computed(() => props.error.statusCode || 500);
 const isNotFound = computed(() => statusCode.value === 404);
@@ -60,9 +34,6 @@ useSeoMeta({
   title: errorTitle,
   description: errorDescription,
 });
-
-// The header's mobile menu and the search dialog read the navigation tree.
-await useDocsNavigation();
 
 function handleBackHome() {
   clearError({ redirect: localePath('/') });

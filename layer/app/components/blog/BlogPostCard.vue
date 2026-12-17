@@ -68,7 +68,7 @@
         class="mt-auto pt-1"
       />
 
-      <BlogAuthors
+      <AppAuthors
         v-if="post.authors?.length"
         :authors="post.authors"
         :linked="false"

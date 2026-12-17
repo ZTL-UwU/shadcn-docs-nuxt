@@ -1,15 +1,9 @@
 import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
-import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, normalizeLocale } from './utils/locale';
+import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, resolveI18nOptions } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
-
-interface ShadcnDocsI18nOptions {
-  locales?: Array<string | { code: string }>;
-  defaultLocale?: string;
-  strategy?: string;
-}
 
 export default defineNuxtConfig({
   modules: [
@@ -193,29 +187,20 @@ export default defineNuxtConfig({
     },
     'nitro:config': (nitroConfig) => {
       const nuxt = useNuxt();
-      const i18nOptions = (nuxt.options as unknown as { i18n?: false | ShadcnDocsI18nOptions }).i18n;
-      const locales: Array<string | { code: string }> | undefined = i18nOptions && typeof i18nOptions === 'object' ? i18nOptions.locales : undefined;
+      const i18n = resolveI18nOptions(nuxt.options);
 
       const routes: string[] = [];
       nitroConfig.prerender = nitroConfig.prerender || {};
 
-      if (!locales?.length) {
+      if (!i18n.enabled) {
         routes.push('/');
       } else {
-        const strategy = i18nOptions && typeof i18nOptions === 'object'
-          ? (i18nOptions.strategy || 'prefix_except_default')
-          : 'prefix_except_default';
-        const localeCodes = locales.map(locale => normalizeLocale(typeof locale === 'string' ? locale : locale.code));
-        const defaultLocale = (i18nOptions && typeof i18nOptions === 'object' && i18nOptions.defaultLocale)
-          ? normalizeLocale(i18nOptions.defaultLocale)
-          : localeCodes[0];
-
-        for (const code of localeCodes) {
-          routes.push(localeUsesPrefix(code, defaultLocale, strategy) ? `/${code}` : '/');
+        for (const code of i18n.codes) {
+          routes.push(localeUsesPrefix(code, i18n.defaultLocale, i18n.strategy) ? `/${code}` : '/');
         }
 
         nitroConfig.prerender.ignore = nitroConfig.prerender.ignore || [];
-        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, localeCodes, defaultLocale, strategy));
+        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, i18n.codes, i18n.defaultLocale, i18n.strategy));
       }
 
       nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
@@ -224,13 +209,11 @@ export default defineNuxtConfig({
 
       const searchConfig = nuxt.options.appConfig.search as { enable?: boolean } | undefined;
       if (searchConfig?.enable !== false) {
-        const filteredLocales = (nuxt.options.runtimeConfig.public.shadcnDocs as {
-          filteredLocales?: Array<{ code: string }>;
-        } | undefined)?.filteredLocales;
+        const filteredLocales = nuxt.options.runtimeConfig.public.shadcnDocs?.filteredLocales;
         const docsCollections = filteredLocales?.length
           ? filteredLocales.map(locale => `docs_${getLocaleKey(locale.code)}`)
-          : locales?.length
-            ? locales.map(locale => `docs_${getLocaleKey(typeof locale === 'string' ? locale : locale.code)}`)
+          : i18n.enabled
+            ? i18n.codes.map(code => `docs_${getLocaleKey(code)}`)
             : ['docs'];
 
         for (const collection of new Set(docsCollections)) {

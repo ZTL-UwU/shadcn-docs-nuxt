@@ -23,7 +23,7 @@ export function useDocsCollection() {
 /**
  * Queries the navigation tree of the active locale's docs collection and
  * provides it as `navigation` to the whole app (header, sidebar, search,
- * breadcrumb). Called once by `app.vue` and once by `error.vue`.
+ * breadcrumb). Called once by `AppShell.vue`.
  */
 export async function useDocsNavigation() {
   const { isEnabled, locale } = useShadcnDocsI18n();

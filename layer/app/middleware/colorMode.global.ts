@@ -1,5 +1,5 @@
 export default defineNuxtRouteMiddleware((to) => {
-  const { forced } = useShadcnDocsColorMode();
+  const forced = getForcedColorMode();
   if (forced) {
     to.meta.colorMode = forced;
   }

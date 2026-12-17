@@ -16,7 +16,14 @@ const COOKIE_OPTIONS = {
   maxAge: 60 * 60 * 24 * 365,
 };
 
-export type ColorModePreference = 'light' | 'dark' | 'system';
+export type ForcedColorMode = 'light' | 'dark';
+export type ColorModePreference = ForcedColorMode | 'system';
+
+/** Returns the forced color mode configured via `appConfig.docs.colorMode`, if any. */
+export function getForcedColorMode(): ForcedColorMode | undefined {
+  const forced = useAppConfig().docs?.colorMode;
+  return forced === 'light' || forced === 'dark' ? forced : undefined;
+}
 
 /**
  * Runtime theme state: color preset, radius and color mode.
@@ -28,7 +35,7 @@ export type ColorModePreference = 'light' | 'dark' | 'system';
 export function useThemes() {
   const appConfig = useAppConfig();
   const colorMode = useColorMode();
-  const { forced: forcedColorMode } = useShadcnDocsColorMode();
+  const forcedColorMode = getForcedColorMode();
 
   const themeCookie = useCookie<string | null | undefined>(THEME_COOKIE, COOKIE_OPTIONS);
   const radiusCookie = useCookie<number | null | undefined>(RADIUS_COOKIE, COOKIE_OPTIONS);

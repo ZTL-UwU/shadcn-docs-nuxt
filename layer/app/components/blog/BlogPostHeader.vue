@@ -19,7 +19,7 @@
       {{ post.description }}
     </p>
 
-    <BlogAuthors
+    <AppAuthors
       :authors="post.authors"
       show-username
       size="default"

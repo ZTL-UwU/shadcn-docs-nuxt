@@ -103,79 +103,57 @@ function tokenize(text: string, isQuery = false): string[] {
   return tokens;
 }
 
-function mergeRanges(ranges: Array<[number, number]>): Array<[number, number]> {
-  if (ranges.length <= 1) {
-    return ranges.filter(([start, end]) => end >= start);
-  }
-  const sorted = ranges.filter(([start, end]) => end >= start).sort((a, b) => a[0] - b[0]);
-  const merged: Array<[number, number]> = [];
-  for (const range of sorted) {
-    const last = merged.at(-1);
-    if (last && range[0] <= last[1] + 1) {
-      last[1] = Math.max(last[1], range[1]);
-    } else {
-      merged.push([range[0], range[1]]);
-    }
-  }
-  return merged;
-}
-
-function toParts(text: string, ranges: Array<[number, number]>): HighlightPart[] {
-  if (!ranges.length) {
-    return text ? [{ text, match: false }] : [];
-  }
-  const parts: HighlightPart[] = [];
-  let cursor = 0;
-  for (const [start, end] of mergeRanges(ranges)) {
-    if (start > cursor) {
-      parts.push({ text: text.slice(cursor, start), match: false });
-    }
-    parts.push({ text: text.slice(start, end + 1), match: true });
-    cursor = end + 1;
-  }
-  if (cursor < text.length) {
-    parts.push({ text: text.slice(cursor), match: false });
-  }
-  return parts;
-}
+const REGEXP_SPECIAL_RE = /[.*+?^${}()|[\]\\]/g;
 
 function splitTerms(query: string): string[] {
   return query.toLowerCase().split(/\s+/).filter(Boolean);
 }
 
-/**
- * Inclusive ranges of every case-insensitive occurrence of `terms` in `text`.
- */
-function findTermRanges(text: string, terms: string[]): Array<[number, number]> {
-  if (!text || !terms.length) {
-    return [];
+function buildTermsRegex(terms: string[]): RegExp | undefined {
+  const unique = [...new Set(terms.filter(Boolean).map(term => term.toLowerCase()))]
+    .sort((a, b) => b.length - a.length);
+  if (!unique.length) {
+    return undefined;
   }
-  const haystack = text.toLowerCase();
-  const ranges: Array<[number, number]> = [];
-  for (let i = 0; i < terms.length; i++) {
-    const term = terms[i]!;
-    if (!term) {
-      continue;
-    }
-    let index = haystack.indexOf(term);
-    while (index !== -1) {
-      ranges.push([index, index + term.length - 1]);
-      index = haystack.indexOf(term, index + term.length);
-    }
-  }
-  return ranges;
+  return new RegExp(`(${unique.map(term => term.replace(REGEXP_SPECIAL_RE, '\\$&')).join('|')})`, 'gi');
 }
 
-function highlightTextWithTerms(
+function splitHighlighted(text: string, pattern: RegExp | undefined): HighlightPart[] | undefined {
+  if (!pattern) {
+    return undefined;
+  }
+  const chunks = text.split(pattern);
+  if (chunks.length === 1) {
+    return undefined;
+  }
+  const parts: HighlightPart[] = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const chunk = chunks[i];
+    if (!chunk) {
+      continue;
+    }
+    const match = i % 2 === 1;
+    const prev = parts.at(-1);
+    if (match && prev?.match) {
+      prev.text += chunk;
+    } else {
+      parts.push({ text: chunk, match });
+    }
+  }
+  return parts;
+}
+
+function highlightTextWithRegex(
   text: string,
-  terms: string[],
+  pattern: RegExp | undefined,
   matchedTerms?: string[],
 ): HighlightPart[] {
-  let ranges = findTermRanges(text, terms);
-  if (!ranges.length && matchedTerms?.length) {
-    ranges = findTermRanges(text, matchedTerms);
+  if (!text) {
+    return [];
   }
-  return toParts(text, ranges);
+  return splitHighlighted(text, pattern)
+    ?? (matchedTerms?.length ? splitHighlighted(text, buildTermsRegex(matchedTerms)) : undefined)
+    ?? [{ text, match: false }];
 }
 
 /**
@@ -183,27 +161,12 @@ function highlightTextWithTerms(
  * matched index terms are the fallback for typo-tolerant hits.
  */
 export function highlightText(text: string, query: string, matchedTerms?: string[]): HighlightPart[] {
-  return highlightTextWithTerms(text, splitTerms(query), matchedTerms);
+  return highlightTextWithRegex(text, buildTermsRegex(splitTerms(query)), matchedTerms);
 }
 
-function findFirstMatchOffset(haystack: string, terms: string[]): number {
-  let firstOffset = -1;
-  for (let i = 0; i < terms.length; i++) {
-    const term = terms[i]!;
-    if (!term) {
-      continue;
-    }
-    const index = haystack.indexOf(term);
-    if (index !== -1 && (firstOffset === -1 || index < firstOffset)) {
-      firstOffset = index;
-    }
-  }
-  return firstOffset;
-}
-
-function highlightSnippetWithTerms(
+function highlightSnippetWithRegex(
   content: string,
-  terms: string[],
+  pattern: RegExp | undefined,
   matchedTerms?: string[],
 ): HighlightPart[] {
   const text = normalizeWhitespace(content);
@@ -211,22 +174,23 @@ function highlightSnippetWithTerms(
     return [];
   }
   if (text.length <= SNIPPET_LENGTH) {
-    return highlightTextWithTerms(text, terms, matchedTerms);
+    return highlightTextWithRegex(text, pattern, matchedTerms);
   }
 
   // Locate the earliest match first so highlighting only runs on the visible
   // 120-character window instead of scanning and allocating parts for the whole section.
-  const haystack = text.toLowerCase();
-  let firstOffset = findFirstMatchOffset(haystack, terms);
+  let activePattern = pattern;
+  let firstOffset = pattern ? text.search(pattern) : -1;
   if (firstOffset === -1 && matchedTerms?.length) {
-    firstOffset = findFirstMatchOffset(haystack, matchedTerms);
+    activePattern = buildTermsRegex(matchedTerms);
+    firstOffset = activePattern ? text.search(activePattern) : -1;
   }
 
   const start = firstOffset > 0 ? Math.max(0, firstOffset - 30) : 0;
   const end = Math.min(text.length, start + SNIPPET_LENGTH);
   const windowText = text.slice(start, end);
 
-  const sliced = highlightTextWithTerms(windowText, terms, matchedTerms);
+  const sliced = highlightTextWithRegex(windowText, activePattern);
   if (start > 0) {
     sliced.unshift({ text: '…', match: false });
   }
@@ -240,7 +204,7 @@ function highlightSnippetWithTerms(
  * Cuts a window of `content` around its first highlighted part.
  */
 export function highlightSnippet(content: string, query: string, matchedTerms?: string[]): HighlightPart[] {
-  return highlightSnippetWithTerms(content, splitTerms(query), matchedTerms);
+  return highlightSnippetWithRegex(content, buildTermsRegex(splitTerms(query)), matchedTerms);
 }
 
 /**
@@ -340,7 +304,7 @@ function queryMiniSearch(ready: ReadyMiniSearch, term: string): SearchHitGroup[]
     return [];
   }
 
-  const terms = splitTerms(term);
+  const pattern = buildTermsRegex(splitTerms(term));
   const limited = hits.slice(0, RESULT_LIMIT);
   const items: Array<{ section: SearchSection; title: HighlightPart[]; snippet: HighlightPart[] }> = [];
   for (const hit of limited) {
@@ -350,8 +314,8 @@ function queryMiniSearch(ready: ReadyMiniSearch, term: string): SearchHitGroup[]
     }
     items.push({
       section,
-      title: highlightTextWithTerms(section.title, terms, hit.terms),
-      snippet: highlightSnippetWithTerms(section.content, terms, hit.terms),
+      title: highlightTextWithRegex(section.title, pattern, hit.terms),
+      snippet: highlightSnippetWithRegex(section.content, pattern, hit.terms),
     });
   }
   return groupHits(items, ready.pageTitles);
@@ -498,14 +462,14 @@ export function useSearchIndex(
         limit: RESULT_LIMIT,
         snippet: { columns: ['content'], around: 12, tag: 'mark' },
       });
-      const terms = splitTerms(term);
+      const pattern = buildTermsRegex(splitTerms(term));
       const titles = options?.pageTitles?.value ?? EMPTY_PAGE_TITLES;
       return groupHits(results.map(result => ({
         section: result,
-        title: highlightTextWithTerms(result.title, terms),
+        title: highlightTextWithRegex(result.title, pattern),
         snippet: result.snippets?.content
           ? parseMarkedSnippet(result.snippets.content)
-          : highlightSnippetWithTerms(result.content, terms),
+          : highlightSnippetWithRegex(result.content, pattern),
       })), titles);
     }
 

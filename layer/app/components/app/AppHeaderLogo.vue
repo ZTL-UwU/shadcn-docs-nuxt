@@ -1,75 +1,59 @@
 <template>
+  <DefineLogo>
+    <AppLink
+      v-bind="$attrs"
+      to="/"
+      data-slot="app-header-logo"
+      class="flex shrink-0 items-center gap-2 rounded-md text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      :aria-label="title || undefined"
+    >
+      <img
+        v-if="hasLogo && headerImages.light"
+        :src="headerImages.light"
+        :alt="alt"
+        :class="cn('h-6 w-auto shrink-0 dark:hidden', appConfig.header?.logo?.class)"
+      >
+      <img
+        v-if="hasLogo && headerImages.dark"
+        :src="headerImages.dark"
+        :alt="alt"
+        :class="cn('hidden h-6 w-auto shrink-0 dark:block', appConfig.header?.logo?.class)"
+      >
+      <span
+        v-if="showTitle"
+        class="truncate text-sm font-semibold tracking-tight"
+        :class="titleClass"
+      >{{ title }}</span>
+    </AppLink>
+  </DefineLogo>
+
   <UiContextMenu
     v-if="hasLogo && actions.length"
     @update:open="requested = true"
   >
     <UiContextMenuTrigger as-child>
-      <AppLink
-        to="/"
-        data-slot="app-header-logo"
-        class="flex shrink-0 items-center gap-2 rounded-md text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        :aria-label="title || undefined"
-      >
-        <img
-          v-if="headerImages.light"
-          :src="headerImages.light"
-          :alt="alt"
-          :class="cn('h-6 w-auto shrink-0 dark:hidden', appConfig.header?.logo?.class)"
-        >
-        <img
-          v-if="headerImages.dark"
-          :src="headerImages.dark"
-          :alt="alt"
-          :class="cn('hidden h-6 w-auto shrink-0 dark:block', appConfig.header?.logo?.class)"
-        >
-        <span
-          v-if="showTitle"
-          class="truncate text-sm font-semibold tracking-tight"
-          :class="titleClass"
-        >{{ title }}</span>
-      </AppLink>
+      <ReuseLogo />
     </UiContextMenuTrigger>
     <LazyAppHeaderLogoMenu
       v-if="requested"
       :actions="actions"
     />
   </UiContextMenu>
-
-  <AppLink
-    v-else
-    to="/"
-    data-slot="app-header-logo"
-    class="flex shrink-0 items-center gap-2 rounded-md text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-    :aria-label="title || undefined"
-  >
-    <img
-      v-if="hasLogo && headerImages.light"
-      :src="headerImages.light"
-      :alt="alt"
-      :class="cn('h-6 w-auto shrink-0 dark:hidden', appConfig.header?.logo?.class)"
-    >
-    <img
-      v-if="hasLogo && headerImages.dark"
-      :src="headerImages.dark"
-      :alt="alt"
-      :class="cn('hidden h-6 w-auto shrink-0 dark:block', appConfig.header?.logo?.class)"
-    >
-    <span
-      v-if="showTitle"
-      class="truncate text-sm font-semibold tracking-tight"
-      :class="titleClass"
-    >{{ title }}</span>
-  </AppLink>
+  <ReuseLogo v-else />
 </template>
 
 <script setup lang="ts">
+import { createReusableTemplate } from '@vueuse/core';
 import { cn } from '../../lib/utils';
+
+defineOptions({ inheritAttrs: false });
 
 const props = defineProps<{
   /** Always show the title, even on mobile (used inside the mobile menu). */
   alwaysShowTitle?: boolean;
 }>();
 
+const [DefineLogo, ReuseLogo] = createReusableTemplate();
 const requested = ref(false);
 const appConfig = useAppConfig();
 const site = useSiteConfig();

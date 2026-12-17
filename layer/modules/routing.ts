@@ -1,14 +1,8 @@
 import { existsSync } from 'node:fs';
 import { createResolver, defineNuxtModule, extendPages } from '@nuxt/kit';
 import { joinURL } from 'ufo';
-import { getLocaleKey, normalizeLocale } from '../utils/locale';
+import { getLocaleKey, resolveI18nOptions } from '../utils/locale';
 import { blogFolderExists, findLocaleFolder, landingPageExists } from '../utils/pages';
-
-interface ShadcnDocsI18nOptions {
-  locales?: Array<string | { code: string }>;
-  defaultLocale?: string;
-  strategy?: string;
-}
 
 function consumerBlogIndexExists(rootDir: string): boolean {
   return existsSync(joinURL(rootDir, 'app', 'pages', 'blog', 'index.vue'))
@@ -28,9 +22,7 @@ export default defineNuxtModule({
     const { resolve } = createResolver(import.meta.url);
     const rootDir = nuxt.options.rootDir;
 
-    const i18nOptions = (nuxt.options as unknown as { i18n?: false | ShadcnDocsI18nOptions }).i18n;
-    const locales: Array<string | { code: string }> | undefined = i18nOptions && typeof i18nOptions === 'object' ? i18nOptions.locales : undefined;
-    const isI18nEnabled = !!locales?.length;
+    const i18n = resolveI18nOptions(nuxt.options);
 
     // Auto-import `useShadcnDocsI18n` so consumers and layer code can use it without explicit imports
     nuxt.hook('imports:extend', (imports) => {
@@ -48,9 +40,8 @@ export default defineNuxtModule({
     const blogEnabled = nuxt.options.shadcnDocs?.blog !== false;
     const blogCollections: string[] = [];
     if (blogEnabled) {
-      if (isI18nEnabled && locales) {
-        for (const locale of locales) {
-          const code = normalizeLocale(typeof locale === 'string' ? locale : locale.code);
+      if (i18n.enabled) {
+        for (const code of i18n.codes) {
           const dir = findLocaleFolder(rootDir, code) || code;
           if (blogFolderExists(rootDir, dir)) {
             blogCollections.push(`blog_${getLocaleKey(code)}`);
@@ -72,7 +63,7 @@ export default defineNuxtModule({
       blogCollections,
     };
 
-    if (injectLanding || injectBlogIndex || injectBlogPost || isI18nEnabled) {
+    if (injectLanding || injectBlogIndex || injectBlogPost || i18n.enabled) {
       extendPages((pages) => {
         // `@nuxtjs/i18n` prefixes routes during `pages:resolved`, so strip the
         // optional `/:lang?` segment from `pages/[[lang]]/[...slug].vue` to prevent

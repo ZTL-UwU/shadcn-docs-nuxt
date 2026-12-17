@@ -82,9 +82,12 @@
       </template>
     </div>
 
-    <LazyDocsPageAuthors
+    <LazyAppAuthors
       v-if="page.authors?.length"
       :authors="page.authors"
+      show-username
+      size="default"
+      class="gap-x-6 gap-y-3 pt-1"
     />
   </header>
 </template>
