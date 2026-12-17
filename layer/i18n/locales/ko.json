@@ -1,0 +1,165 @@
+{
+  "common": {
+    "or": "또는",
+    "backToHome": "홈으로 돌아가기",
+    "error": {
+      "title": "페이지를 찾을 수 없습니다",
+      "description": "죄송합니다. 찾고 계신 페이지를 찾을 수 없습니다."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "페이지 복사",
+      "link": "Markdown 페이지 복사",
+      "view": "Markdown으로 보기",
+      "gpt": "ChatGPT에서 열기",
+      "claude": "Claude에서 열기",
+      "more": "추가 옵션",
+      "copied": "클립보드에 복사됨!",
+      "linkCopied": "Markdown 링크가 복사되었습니다",
+      "mcp": "MCP 서버 URL 복사",
+      "mcpCopied": "MCP 서버 URL이 복사되었습니다",
+      "prompt": "{url} 내용을 읽고 질문에 답해 주세요.",
+      "failed": "클립보드에 복사하지 못했습니다"
+    },
+    "links": "커뮤니티",
+    "toc": "이 페이지에서",
+    "menu": "메뉴",
+    "report": "문제 신고",
+    "edit": "이 페이지 편집",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "readMore": "더 읽기:",
+    "required": "필수",
+    "empty": {
+      "title": "빈 페이지",
+      "description": "{fileLink}에서 글쓰기를 시작하면 이 페이지가 서서히 형태를 갖춰갑니다."
+    },
+    "surround": "이전 및 다음 페이지",
+    "prev": "이전",
+    "next": "다음",
+    "getStarted": "시작하기"
+  },
+  "search": {
+    "placeholder": "검색...",
+    "inputPlaceholder": "문서 검색...",
+    "noResults": "결과를 찾을 수 없습니다.",
+    "title": "검색",
+    "description": "문서를 검색하거나 명령을 실행하세요.",
+    "button": "문서 검색",
+    "pages": "페이지",
+    "theme": "테마",
+    "error": "검색 인덱스를 불러올 수 없습니다.",
+    "navigate": "이동",
+    "select": "열기",
+    "close": "닫기"
+  },
+  "header": {
+    "nav": "기본 탐색",
+    "menu": "메뉴 전환",
+    "menuDescription": "사이트 탐색",
+    "toggleColorMode": "색상 모드 전환"
+  },
+  "nav": {
+    "label": "문서",
+    "sections": "섹션"
+  },
+  "footer": {
+    "links": "푸터"
+  },
+  "theme": {
+    "title": "테마",
+    "customize": "사용자 설정",
+    "description": "문서의 스타일과 색상을 선택하세요.",
+    "color": "색상",
+    "radius": "반경",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템",
+    "mode": "모드",
+    "reset": "기본값으로 재설정",
+    "open": "테마 사용자 설정",
+    "copyCss": "CSS 복사",
+    "copied": "테마 CSS가 클립보드에 복사되었습니다",
+    "copyFailed": "테마 CSS를 복사하지 못했습니다"
+  },
+  "language": {
+    "title": "언어",
+    "choose": "언어를 선택하세요"
+  },
+  "logo": {
+    "copyLogo": "로고 복사",
+    "copyWordmark": "워드마크 복사",
+    "downloadLogo": "로고 다운로드",
+    "downloadWordmark": "워드마크 다운로드",
+    "brandAssets": "브랜드 에셋",
+    "logoCopied": "로고가 복사되었습니다",
+    "wordmarkCopied": "워드마크가 복사되었습니다",
+    "logoDownloaded": "로고가 다운로드되었습니다",
+    "wordmarkDownloaded": "워드마크가 다운로드되었습니다",
+    "copyLogoFailed": "로고 복사 실패",
+    "copyWordmarkFailed": "워드마크 복사 실패"
+  },
+  "banner": {
+    "label": "공지사항",
+    "close": "공지 닫기"
+  },
+  "ads": {
+    "fallback": "광고 차단기를 비활성화하여 저희를 지원해 주세요.",
+    "label": "스폰서"
+  },
+  "blog": {
+    "title": "블로그",
+    "description": "뉴스, 업데이트 및 아티클.",
+    "empty": "아직 게시물이 없습니다.",
+    "readMore": "더 읽기",
+    "back": "블로그로 돌아가기",
+    "previous": "최신 글",
+    "next": "이전 글",
+    "toc": "이 페이지에서",
+    "by": "작성자: {names}"
+  },
+  "mermaid": {
+    "rendering": "다이어그램 렌더링 중…",
+    "error": "이 다이어그램을 렌더링할 수 없습니다:",
+    "label": "Mermaid 다이어그램"
+  },
+  "code": {
+    "copy": "코드 복사",
+    "copied": "복사됨!",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "files": "파일"
+  },
+  "prose": {
+    "image": {
+      "zoom": "이미지 확대",
+      "description": "이미지의 확대 보기입니다."
+    },
+    "readMore": "자세히 보기:",
+    "required": "필수",
+    "defaultValue": "기본값",
+    "collapsible": {
+      "name": "속성",
+      "open": "보기",
+      "close": "숨기기"
+    },
+    "codeCollapse": {
+      "name": "코드",
+      "open": "펼치기",
+      "close": "접기"
+    },
+    "tabs": {
+      "searchPlaceholder": "탭 검색...",
+      "empty": "탭을 찾을 수 없습니다."
+    },
+    "playground": {
+      "title": "플레이그라운드",
+      "open": "{provider}에서 열기",
+      "load": "인터랙티브 미리보기 불러오기",
+      "loading": "{provider} 불러오는 중…",
+      "description": "{provider}에서 호스팅되는 인터랙티브 샌드박스입니다.",
+      "fallbackHint": "임베드를 불러오는 데 문제가 있나요? {provider}에서 직접 열어보세요."
+    }
+  }
+}

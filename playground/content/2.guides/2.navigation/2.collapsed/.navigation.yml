@@ -1,0 +1,4 @@
+title: Collapsed Folder
+navigation:
+  icon: lucide:folder-closed
+  collapse: true

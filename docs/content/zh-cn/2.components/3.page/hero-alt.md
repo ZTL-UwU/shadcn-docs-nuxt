@@ -1,0 +1,118 @@
+---
+title: 备用主视觉组件
+icon: lucide:align-left
+badges:
+  - value: 源代码
+    icon: lucide:code
+    to: https://github.com/ZTL-UwU/shadcn-docs-nuxt/blob/v2/layer/app/components/content/HeroAlt.vue
+    target: _blank
+  - value: 0.4.0
+toc: false
+---
+
+## 使用
+
+::code-preview
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
+      to: /getting-started
+    - name: GitHub
+      variant: ghost
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+  ---
+
+  #title
+  Build your component library
+
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
+  ::
+
+#code
+  ```mdc
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
+      to: /getting-started
+    - name: GitHub
+      variant: outline
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+      leftIcon: 'lucide:github'
+  ---
+
+  #title
+  Build your component library
+
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
+  ::
+  ```
+::
+
+### 右侧
+
+::code-preview
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
+      to: /getting-started
+    - name: GitHub
+      variant: ghost
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+  mobileRight: 'top' # 'top' | 'bottom'
+  ---
+
+  #title
+  Build your component library
+
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
+
+  #right
+  ![logo](/logo.svg)
+  ::
+
+#code
+  ```mdc
+  ::hero-alt
+  ---
+  announcement:
+    title: 'Introducing Charts'
+    icon: 'lucide:pie-chart'
+    to: /getting-started
+  actions:
+    - name: Get Started
+      to: /getting-started
+    - name: GitHub
+      variant: ghost
+      to: https://github.com/ZTL-UwU/shadcn-docs-nuxt
+  mobileRight: 'top' # 'top' | 'bottom'
+  ---
+
+  #title
+  Build your component library
+
+  #description
+  Beautifully designed components that you can copy and paste into your apps.
+
+  #right
+  ![logo](/logo.svg)
+  ::
+  ```
+::

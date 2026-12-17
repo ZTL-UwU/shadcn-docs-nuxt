@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#171717"/>
+  <g fill="none" stroke="#404040" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200M240 0v675M480 0v675M720 0v675M960 0v675"/>
+  </g>
+  <text x="600" y="360" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="96" font-weight="600" text-anchor="middle">v2</text>
+</svg>

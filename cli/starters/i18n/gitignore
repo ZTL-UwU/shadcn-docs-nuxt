@@ -1,0 +1,25 @@
+# Nuxt build and runtime output (.data holds the Content v3 SQLite db)
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea
+.fleet

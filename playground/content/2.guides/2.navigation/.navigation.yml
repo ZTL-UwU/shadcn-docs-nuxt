@@ -1,0 +1,5 @@
+title: Navigation
+navigation:
+  icon: lucide:list-tree
+  sidebar:
+    style: tree

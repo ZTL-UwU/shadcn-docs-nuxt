@@ -1,0 +1,165 @@
+{
+  "common": {
+    "or": "or",
+    "backToHome": "Back to home",
+    "error": {
+      "title": "Page not found",
+      "description": "We are sorry but this page could not be found."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "Copy page",
+      "link": "Copy Markdown page",
+      "view": "View as Markdown",
+      "gpt": "Open in ChatGPT",
+      "claude": "Open in Claude",
+      "more": "More options",
+      "copied": "Copied to clipboard!",
+      "linkCopied": "Markdown link copied",
+      "mcp": "Copy MCP server URL",
+      "mcpCopied": "MCP server URL copied",
+      "prompt": "Read {url} so I can ask questions about it.",
+      "failed": "Could not copy to the clipboard"
+    },
+    "links": "Community",
+    "toc": "On this page",
+    "menu": "Menu",
+    "report": "Report an issue",
+    "edit": "Edit this page",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "readMore": "Read more at",
+    "required": "required",
+    "empty": {
+      "title": "Empty page",
+      "description": "Start writing in {fileLink} to see this page taking shape."
+    },
+    "surround": "Previous and next pages",
+    "prev": "Previous",
+    "next": "Next",
+    "getStarted": "Get started"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "inputPlaceholder": "Search documentation...",
+    "noResults": "No results found.",
+    "title": "Search",
+    "description": "Search the documentation or run a command.",
+    "button": "Search documentation",
+    "pages": "Pages",
+    "theme": "Theme",
+    "error": "The search index could not be loaded.",
+    "navigate": "Navigate",
+    "select": "Open",
+    "close": "Close"
+  },
+  "header": {
+    "nav": "Main",
+    "menu": "Toggle menu",
+    "menuDescription": "Site navigation",
+    "toggleColorMode": "Toggle color mode"
+  },
+  "nav": {
+    "label": "Documentation",
+    "sections": "Sections"
+  },
+  "footer": {
+    "links": "Footer"
+  },
+  "theme": {
+    "title": "Theme",
+    "customize": "Customize",
+    "description": "Pick a style and color for the docs.",
+    "color": "Color",
+    "radius": "Radius",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "mode": "Mode",
+    "reset": "Reset to defaults",
+    "open": "Customize theme",
+    "copyCss": "Copy CSS",
+    "copied": "Theme CSS copied to clipboard",
+    "copyFailed": "Could not copy the theme CSS"
+  },
+  "language": {
+    "title": "Language",
+    "choose": "Choose your language"
+  },
+  "logo": {
+    "copyLogo": "Copy logo",
+    "copyWordmark": "Copy wordmark",
+    "downloadLogo": "Download logo",
+    "downloadWordmark": "Download wordmark",
+    "brandAssets": "Brand assets",
+    "logoCopied": "Logo copied",
+    "wordmarkCopied": "Wordmark copied",
+    "logoDownloaded": "Logo downloaded",
+    "wordmarkDownloaded": "Wordmark downloaded",
+    "copyLogoFailed": "Failed to copy logo",
+    "copyWordmarkFailed": "Failed to copy wordmark"
+  },
+  "banner": {
+    "label": "Announcement",
+    "close": "Dismiss announcement"
+  },
+  "ads": {
+    "fallback": "Please support us by disabling your ad blocker.",
+    "label": "Sponsored"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "News, updates and articles.",
+    "empty": "No posts yet.",
+    "readMore": "Read more",
+    "back": "Back to blog",
+    "previous": "Newer post",
+    "next": "Older post",
+    "toc": "On this page",
+    "by": "By {names}"
+  },
+  "mermaid": {
+    "rendering": "Rendering diagram…",
+    "error": "Could not render this diagram:",
+    "label": "Mermaid diagram"
+  },
+  "code": {
+    "copy": "Copy code",
+    "copied": "Copied!",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "files": "Files"
+  },
+  "prose": {
+    "image": {
+      "zoom": "Zoom image",
+      "description": "Enlarged view of the image."
+    },
+    "readMore": "Read more in",
+    "required": "required",
+    "defaultValue": "Default",
+    "collapsible": {
+      "name": "properties",
+      "open": "Show",
+      "close": "Hide"
+    },
+    "codeCollapse": {
+      "name": "code",
+      "open": "Expand",
+      "close": "Collapse"
+    },
+    "tabs": {
+      "searchPlaceholder": "Search tab...",
+      "empty": "No tab found."
+    },
+    "playground": {
+      "title": "Playground",
+      "open": "Open in {provider}",
+      "load": "Load interactive preview",
+      "loading": "Loading {provider}…",
+      "description": "Interactive sandbox hosted on {provider}.",
+      "fallbackHint": "Having trouble loading the embed? Open it directly in {provider}."
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "common": {
+    "or": "o",
+    "backToHome": "Torna alla home",
+    "error": {
+      "title": "Pagina non trovata",
+      "description": "Ci scusiamo, ma sembra che questa pagina non sia disponibile."
+    }
+  },
+  "docs": {
+    "copy": {
+      "page": "Copia pagina",
+      "link": "Copia pagina Markdown",
+      "view": "Visualizza come Markdown",
+      "gpt": "Apri in ChatGPT",
+      "claude": "Apri in Claude",
+      "more": "Altre opzioni",
+      "copied": "Copiato negli appunti!",
+      "linkCopied": "Link Markdown copiato",
+      "mcp": "Copia URL del server MCP",
+      "mcpCopied": "URL del server MCP copiato",
+      "prompt": "Leggi {url} così posso farti domande al riguardo.",
+      "failed": "Impossibile copiare negli appunti"
+    },
+    "links": "Comunità",
+    "toc": "In questa pagina",
+    "menu": "Menu",
+    "report": "Segnala un problema",
+    "edit": "Modifica questa pagina",
+    "expand": "Espandi",
+    "collapse": "Comprimi",
+    "readMore": "Leggi di più su",
+    "required": "obbligatorio",
+    "empty": {
+      "title": "Pagina vuota",
+      "description": "Inizia a scrivere in {fileLink} per vedere questa pagina prendere forma."
+    },
+    "surround": "Pagina precedente e successiva",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "getStarted": "Inizia"
+  },
+  "search": {
+    "placeholder": "Cerca...",
+    "inputPlaceholder": "Cerca nella documentazione...",
+    "noResults": "Nessun risultato trovato.",
+    "title": "Cerca",
+    "description": "Cerca nella documentazione o esegui un comando.",
+    "button": "Cerca nella documentazione",
+    "pages": "Pagine",
+    "theme": "Tema",
+    "error": "Impossibile caricare l'indice di ricerca.",
+    "navigate": "Naviga",
+    "select": "Apri",
+    "close": "Chiudi"
+  },
+  "header": {
+    "nav": "Navigazione principale",
+    "menu": "Apri menu",
+    "menuDescription": "Navigazione del sito",
+    "toggleColorMode": "Cambia tema colore"
+  },
+  "nav": {
+    "label": "Documentazione",
+    "sections": "Sezioni"
+  },
+  "footer": {
+    "links": "Piè di pagina"
+  },
+  "theme": {
+    "title": "Tema",
+    "customize": "Personalizza",
+    "description": "Scegli uno stile e un colore per la documentazione.",
+    "color": "Colore",
+    "radius": "Raggio",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema",
+    "mode": "Modalità",
+    "reset": "Ripristina predefiniti",
+    "open": "Personalizza tema",
+    "copyCss": "Copia CSS",
+    "copied": "CSS del tema copiato negli appunti",
+    "copyFailed": "Impossibile copiare il CSS del tema"
+  },
+  "language": {
+    "title": "Lingua",
+    "choose": "Scegli la tua lingua"
+  },
+  "logo": {
+    "copyLogo": "Copia logo",
+    "copyWordmark": "Copia wordmark",
+    "downloadLogo": "Scarica logo",
+    "downloadWordmark": "Scarica wordmark",
+    "brandAssets": "Risorse del brand",
+    "logoCopied": "Logo copiato",
+    "wordmarkCopied": "Wordmark copiato",
+    "logoDownloaded": "Logo scaricato",
+    "wordmarkDownloaded": "Wordmark scaricato",
+    "copyLogoFailed": "Impossibile copiare il logo",
+    "copyWordmarkFailed": "Impossibile copiare il wordmark"
+  },
+  "banner": {
+    "label": "Annuncio",
+    "close": "Chiudi annuncio"
+  },
+  "ads": {
+    "fallback": "Supportaci disattivando il tuo blocco pubblicità.",
+    "label": "Sponsorizzato"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Notizie, aggiornamenti e articoli.",
+    "empty": "Nessun articolo ancora.",
+    "readMore": "Leggi tutto",
+    "back": "Torna al blog",
+    "previous": "Articolo più recente",
+    "next": "Articolo precedente",
+    "toc": "In questa pagina",
+    "by": "Di {names}"
+  },
+  "mermaid": {
+    "rendering": "Rendering del diagramma…",
+    "error": "Impossibile renderizzare questo diagramma:",
+    "label": "Diagramma Mermaid"
+  },
+  "code": {
+    "copy": "Copia codice",
+    "copied": "Copiato!",
+    "expand": "Espandi",
+    "collapse": "Comprimi",
+    "files": "File"
+  },
+  "prose": {
+    "image": {
+      "zoom": "Ingrandisci immagine",
+      "description": "Vista ingrandita dell'immagine."
+    },
+    "readMore": "Approfondisci in",
+    "required": "obbligatorio",
+    "defaultValue": "Predefinito",
+    "collapsible": {
+      "name": "proprietà",
+      "open": "Mostra",
+      "close": "Nascondi"
+    },
+    "codeCollapse": {
+      "name": "codice",
+      "open": "Espandi",
+      "close": "Comprimi"
+    },
+    "tabs": {
+      "searchPlaceholder": "Cerca scheda...",
+      "empty": "Nessuna scheda trovata."
+    },
+    "playground": {
+      "title": "Playground",
+      "open": "Apri in {provider}",
+      "load": "Carica anteprima interattiva",
+      "loading": "Caricamento di {provider}…",
+      "description": "Sandbox interattiva ospitata su {provider}.",
+      "fallbackHint": "Problemi a caricare l'anteprima? Aprila direttamente su {provider}."
+    }
+  }
+}

@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
+      - v2
 
   pull_request:
     branches:
       - main
+      - v2
 
 jobs:
   lint:
@@ -15,91 +17,86 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm run lint
+      - run: pnpm lint
+
+      - run: pnpm lint:content-order
+
+      - run: pnpm lint:locales
 
   typecheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm run typecheck
+      - run: pnpm dev:prepare
+
+      - run: pnpm typecheck
 
   build:
     strategy:
       fail-fast: false
       matrix:
-        # os: [ubuntu-latest, windows-latest, macos-latest]
-        os: [ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+        node: [22.22.3, 24]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: ${{ matrix.node }}
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm run build
+      - run: pnpm dev:prepare
 
-  generate:
-    strategy:
-      fail-fast: false
-      matrix:
-        # os: [ubuntu-latest, windows-latest, macos-latest]
-        os: [ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+      - name: Build docs
+        run: pnpm docs:build
+
+      - name: Build playground
+        run: pnpm playground:build
+
+  cli-smoke:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      - name: Generate
-        run: pnpm run generate
+      - name: Pack layer tarball
+        run: |
+          mkdir -p /tmp/shadcn-docs-pack
+          pnpm -F shadcn-docs-nuxt pack --pack-destination /tmp/shadcn-docs-pack
+
+      - name: Scaffold and build default starter
+        run: |
+          TARBALL=$(ls /tmp/shadcn-docs-pack/shadcn-docs-nuxt-*.tgz)
+          SHADCN_DOCS_LAYER_SPEC="file:${TARBALL}" node cli/bin/create-shadcn-docs.mjs /tmp/shadcn-docs-smoke --template default --pm pnpm --no-git --yes
+          pnpm --dir /tmp/shadcn-docs-smoke build
