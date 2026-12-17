@@ -59,6 +59,6 @@ actions:
   icon: lucide:search
   to: /getting-started/installation
   ---
-  按下 ⌘K / Ctrl+K 即可进行支持中文的 Fuse.js 全文检索、键盘导航与主题切换。
+  按下 ⌘K / Ctrl+K 即可进行支持中文的 MiniSearch 全文检索、键盘导航与主题切换。
   ::
 ::

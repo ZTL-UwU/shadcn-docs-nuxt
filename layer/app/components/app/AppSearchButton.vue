@@ -9,6 +9,8 @@
       collapsible && 'max-md:size-8 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:dark:bg-transparent',
       props.class,
     )"
+    @pointerenter="onPointerEnter"
+    @focus="warmUp"
     @click="setOpen(true)"
   >
     <span
@@ -45,6 +47,8 @@
     :aria-label="t('search.button')"
     :title="t('search.button')"
     :class="props.class"
+    @pointerenter="onPointerEnter"
+    @focus="warmUp"
     @click="setOpen(true)"
   >
     <Icon
@@ -69,8 +73,14 @@ const props = withDefaults(defineProps<{
   collapsible: true,
 });
 
-const { setOpen } = useContentSearch();
+const { setOpen, warmUp } = useContentSearch();
 const { t } = useShadcnDocsI18n();
+
+function onPointerEnter(event: PointerEvent) {
+  if (event.pointerType !== 'touch') {
+    warmUp();
+  }
+}
 
 // Rendered as ⌘ on the server; switched after hydration so markup never diverges.
 const isApple = ref(true);

@@ -3,12 +3,12 @@
 </template>
 
 <script setup lang="ts">
-const { open, toggle } = useContentSearch();
+const { open, warmed, toggle } = useContentSearch();
 
-// The dialog, the command list and Fuse.js load on first use, not with the page.
-const requested = ref(open.value);
-watch(open, (value) => {
-  if (value) {
+// The dialog and search index load on first intent (hover/focus or open), not with the page.
+const requested = ref(open.value || warmed.value);
+watch([open, warmed], ([isOpen, isWarmed]) => {
+  if (isOpen || isWarmed) {
     requested.value = true;
   }
 });

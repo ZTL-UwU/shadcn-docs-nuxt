@@ -59,6 +59,6 @@ Write Markdown with MDC components, automatic navigation, instant search, and OK
   icon: lucide:search
   to: /getting-started/installation
   ---
-  Press ⌘K / Ctrl+K for fast client-side Fuse.js search with keyboard navigation and built-in theme commands.
+  Press ⌘K / Ctrl+K for fast client-side MiniSearch search with keyboard navigation and built-in theme commands.
   ::
 ::

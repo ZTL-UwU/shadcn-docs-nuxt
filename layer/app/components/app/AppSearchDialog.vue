@@ -10,7 +10,12 @@
         <UiDialogDescription>{{ t('search.description') }}</UiDialogDescription>
       </UiDialogHeader>
 
-      <UiCommand class="min-h-0 flex-1 rounded-none! bg-transparent">
+      <ListboxRoot
+        data-slot="command"
+        model-value=""
+        :highlight-on-hover="true"
+        class="flex size-full min-h-0 flex-1 flex-col overflow-hidden rounded-none! bg-transparent p-1 text-popover-foreground"
+      >
         <AppSearchInput
           v-model="query"
           :placeholder="t('search.inputPlaceholder')"
@@ -18,124 +23,175 @@
           :results-key="resultsKey"
         />
 
-        <UiCommandList class="max-h-none min-h-0 flex-1 px-1 pt-1 pb-2">
-          <template v-if="!query.trim()">
-            <UiCommandGroup
-              v-for="group in navigationGroups"
-              :key="group.title || 'pages'"
-              :heading="group.title || t('search.pages')"
-            >
-              <UiCommandItem
-                v-for="item in group.items"
-                :key="item.path"
-                :value="item.path"
-                @select="go(item.path)"
+        <ListboxContent
+          data-slot="command-list"
+          class="no-scrollbar max-h-none min-h-0 flex-1 scroll-py-1 overflow-x-hidden overflow-y-auto px-1 pt-1 pb-2 outline-none"
+        >
+          <div role="presentation">
+            <template v-if="!query.trim()">
+              <ListboxGroup
+                v-for="group in navigationGroups"
+                :key="group.title || 'pages'"
+                data-slot="command-group"
+                class="overflow-hidden p-1 text-foreground"
               >
-                <Icon
-                  :name="typeof item.icon === 'string' ? item.icon : 'lucide:file-text'"
-                  class="text-muted-foreground"
-                />
-                <span class="truncate">{{ item.title }}</span>
-              </UiCommandItem>
-            </UiCommandGroup>
+                <ListboxGroupLabel
+                  data-slot="command-group-heading"
+                  class="px-2 py-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {{ group.title || t('search.pages') }}
+                </ListboxGroupLabel>
+                <ListboxItem
+                  v-for="item in group.items"
+                  :key="item.path"
+                  data-slot="command-item"
+                  :value="item.path"
+                  :class="ITEM_CLASS"
+                  @select="go(item.path)"
+                >
+                  <Icon
+                    :name="typeof item.icon === 'string' ? item.icon : 'lucide:file-text'"
+                    class="text-muted-foreground"
+                  />
+                  <span class="truncate">{{ item.title }}</span>
+                </ListboxItem>
+              </ListboxGroup>
 
-            <UiCommandGroup
-              v-if="!forcedColorMode"
-              :heading="t('search.theme')"
-            >
-              <UiCommandItem
-                v-for="mode in colorModes"
-                :key="mode.value"
-                :value="`color-mode:${mode.value}`"
-                :data-checked="colorMode.preference === mode.value"
-                @select="setColorMode(mode.value)"
+              <ListboxGroup
+                v-if="!forcedColorMode"
+                data-slot="command-group"
+                class="overflow-hidden p-1 text-foreground"
               >
-                <Icon
-                  :name="mode.icon"
-                  class="text-muted-foreground"
-                />
-                <span>{{ mode.label }}</span>
-              </UiCommandItem>
-            </UiCommandGroup>
-          </template>
+                <ListboxGroupLabel
+                  data-slot="command-group-heading"
+                  class="px-2 py-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {{ t('search.theme') }}
+                </ListboxGroupLabel>
+                <ListboxItem
+                  v-for="mode in colorModes"
+                  :key="mode.value"
+                  data-slot="command-item"
+                  :value="`color-mode:${mode.value}`"
+                  :data-checked="colorMode.preference === mode.value"
+                  :class="ITEM_CLASS"
+                  @select="setColorMode(mode.value)"
+                >
+                  <Icon
+                    :name="mode.icon"
+                    class="text-muted-foreground"
+                  />
+                  <span>{{ mode.label }}</span>
+                  <Icon
+                    v-if="colorMode.preference === mode.value"
+                    name="lucide:check"
+                    class="ml-auto"
+                  />
+                </ListboxItem>
+              </ListboxGroup>
+            </template>
 
-          <template v-else>
-            <UiCommandGroup
-              v-if="matchedThemeCommands.length"
-              :heading="t('search.theme')"
-            >
-              <UiCommandItem
-                v-for="command in matchedThemeCommands"
-                :key="command.id"
-                :value="command.id"
-                :data-checked="command.active"
-                @select="command.onSelect()"
+            <template v-else>
+              <ListboxGroup
+                v-if="matchedThemeCommands.length"
+                data-slot="command-group"
+                class="overflow-hidden p-1 text-foreground"
               >
-                <Icon
-                  v-if="command.icon"
-                  :name="command.icon"
-                  class="text-muted-foreground"
-                />
-                <span
-                  v-else-if="command.swatch"
-                  class="size-3.5 shrink-0 rounded-full bg-(--swatch-light) dark:bg-(--swatch-dark)"
-                  :style="{ '--swatch-light': command.swatch.light, '--swatch-dark': command.swatch.dark }"
-                />
-                <span class="truncate">{{ command.label }}</span>
-              </UiCommandItem>
-            </UiCommandGroup>
+                <ListboxGroupLabel
+                  data-slot="command-group-heading"
+                  class="px-2 py-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {{ t('search.theme') }}
+                </ListboxGroupLabel>
+                <ListboxItem
+                  v-for="command in matchedThemeCommands"
+                  :key="command.id"
+                  data-slot="command-item"
+                  :value="command.id"
+                  :data-checked="command.active"
+                  :class="ITEM_CLASS"
+                  @select="command.onSelect()"
+                >
+                  <Icon
+                    v-if="command.icon"
+                    :name="command.icon"
+                    class="text-muted-foreground"
+                  />
+                  <span
+                    v-else-if="command.swatch"
+                    class="size-3.5 shrink-0 rounded-full bg-(--swatch-light) dark:bg-(--swatch-dark)"
+                    :style="{ '--swatch-light': command.swatch.light, '--swatch-dark': command.swatch.dark }"
+                  />
+                  <span class="truncate">{{ command.label }}</span>
+                  <Icon
+                    v-if="command.active"
+                    name="lucide:check"
+                    class="ml-auto"
+                  />
+                </ListboxItem>
+              </ListboxGroup>
 
-            <UiCommandGroup
-              v-for="group in results"
-              :key="group.id"
-              :heading="group.title"
-            >
-              <UiCommandItem
-                v-for="hit in group.hits"
-                :key="hit.id"
-                :value="hit.id"
-                class="items-start py-2"
-                @select="go(hit.id)"
+              <ListboxGroup
+                v-for="group in results"
+                :key="group.id"
+                data-slot="command-group"
+                class="overflow-hidden p-1 text-foreground"
               >
-                <Icon
-                  :name="hit.isPage ? 'lucide:file-text' : 'lucide:hash'"
-                  class="mt-0.5 text-muted-foreground"
-                />
-                <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span class="flex min-w-0 items-center gap-1">
-                    <template
-                      v-for="crumb in hit.trail"
-                      :key="crumb"
-                    >
-                      <span class="shrink-0 text-muted-foreground">{{ crumb }}</span>
-                      <Icon
-                        name="lucide:chevron-right"
-                        class="size-3 shrink-0 text-muted-foreground"
+                <ListboxGroupLabel
+                  data-slot="command-group-heading"
+                  class="px-2 py-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {{ group.title }}
+                </ListboxGroupLabel>
+                <ListboxItem
+                  v-for="hit in group.hits"
+                  :key="hit.id"
+                  data-slot="command-item"
+                  :value="hit.id"
+                  :class="ITEM_CLASS"
+                  class="items-start py-2"
+                  @select="go(hit.id)"
+                >
+                  <Icon
+                    :name="hit.isPage ? 'lucide:file-text' : 'lucide:hash'"
+                    class="mt-0.5 text-muted-foreground"
+                  />
+                  <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span class="flex min-w-0 items-center gap-1">
+                      <template
+                        v-for="crumb in hit.trail"
+                        :key="crumb"
+                      >
+                        <span class="shrink-0 text-muted-foreground">{{ crumb }}</span>
+                        <Icon
+                          name="lucide:chevron-right"
+                          class="size-3 shrink-0 text-muted-foreground"
+                        />
+                      </template>
+                      <AppSearchHighlight
+                        :parts="hit.title"
+                        class="truncate"
                       />
-                    </template>
+                    </span>
                     <AppSearchHighlight
-                      :parts="hit.title"
-                      class="truncate"
+                      v-if="hit.snippet.length"
+                      :parts="hit.snippet"
+                      class="line-clamp-2 text-xs text-muted-foreground"
                     />
                   </span>
-                  <AppSearchHighlight
-                    v-if="hit.snippet.length"
-                    :parts="hit.snippet"
-                    class="line-clamp-2 text-xs text-muted-foreground"
-                  />
-                </span>
-              </UiCommandItem>
-            </UiCommandGroup>
+                </ListboxItem>
+              </ListboxGroup>
 
-            <p
-              v-if="!pending && !results.length && !matchedThemeCommands.length"
-              class="py-10 text-center text-sm text-muted-foreground"
-            >
-              {{ status === 'error' ? t('search.error') : t('search.noResults') }}
-            </p>
-          </template>
-        </UiCommandList>
-      </UiCommand>
+              <p
+                v-if="!pending && !results.length && !matchedThemeCommands.length"
+                class="py-10 text-center text-sm text-muted-foreground"
+              >
+                {{ status === 'error' ? t('search.error') : t('search.noResults') }}
+              </p>
+            </template>
+          </div>
+        </ListboxContent>
+      </ListboxRoot>
 
       <div class="hidden items-center gap-4 border-t bg-muted/50 px-3 py-2 text-xs text-muted-foreground sm:flex">
         <span class="flex items-center gap-1.5">
@@ -161,8 +217,9 @@
 <script setup lang="ts">
 import type { SearchHitGroup } from '../../composables/useSearchIndex';
 import type { ThemeColor } from '../../types';
-import { refDebounced } from '@vueuse/core';
+import { ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxItem, ListboxRoot } from 'reka-ui';
 import { upperFirst } from 'scule';
+import { invalidateDevSearchCache } from '../../composables/useSearchIndex';
 import { groupNavigation } from '../../utils/navigation';
 
 interface ThemeCommand {
@@ -175,17 +232,30 @@ interface ThemeCommand {
   onSelect: () => void;
 }
 
+const ITEM_CLASS = 'group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4';
+const FTS_DEBOUNCE_MS = 60;
+
 const route = useRoute();
 const colorMode = useColorMode();
 const { forced: forcedColorMode } = useShadcnDocsColorMode();
 const { themes, theme, customizable, setTheme } = useThemes();
 const { t } = useShadcnDocsI18n();
-const { open, query } = useContentSearch();
+const { open, query, warmed } = useContentSearch();
 const navigation = useNavigationTree();
 const collection = useDocsCollection();
-const { status, load, search } = useSearchIndex(collection);
 
 const navigationGroups = computed(() => groupNavigation(navigation.value));
+const pageTitles = computed(() => {
+  const map = new Map<string, string>();
+  for (const group of navigationGroups.value) {
+    for (const item of group.items) {
+      map.set(item.path, item.title);
+    }
+  }
+  return map;
+});
+
+const { status, useFts, load, searchSync, search } = useSearchIndex(collection, { pageTitles });
 
 const colorModes = computed(() => [
   { value: 'light', label: t('theme.light'), icon: 'lucide:sun' },
@@ -215,7 +285,7 @@ const themeCommands = computed<ThemeCommand[]>(() => {
           searchThemeLabel,
           modeLabel,
           ...(mode.value === 'system' ? ['auto'] : []),
-        ],
+        ].map(keyword => keyword.toLowerCase()),
         active: colorMode.preference === mode.value,
         onSelect: () => setColorMode(mode.value),
       });
@@ -235,7 +305,7 @@ const themeCommands = computed<ThemeCommand[]>(() => {
           themeLabel,
           searchThemeLabel,
           colorLabel,
-        ],
+        ].map(keyword => keyword.toLowerCase()),
         active: theme.value === preset.name,
         onSelect: () => selectThemeColor(preset.name),
       });
@@ -246,59 +316,106 @@ const themeCommands = computed<ThemeCommand[]>(() => {
 });
 
 const matchedThemeCommands = computed(() => {
-  const tokens = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const tokens = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!tokens.length) {
     return [];
   }
-  return themeCommands.value.filter((command) => {
-    const haystack = command.keywords.map(keyword => keyword.toLocaleLowerCase());
-    return tokens.every(token => haystack.some(keyword => keyword.includes(token)));
-  });
+  return themeCommands.value.filter(command =>
+    tokens.every(token => command.keywords.some(keyword => keyword.includes(token))),
+  );
 });
 
 const results = shallowRef<SearchHitGroup[]>([]);
 const searching = ref(false);
-const debouncedQuery = refDebounced(query, 80);
+const resultsVersion = ref(0);
 const pending = computed(() => searching.value || status.value === 'loading');
-const resultsKey = computed(() => {
-  if (!query.value.trim()) {
-    return 'navigation';
-  }
-  const commandPart = matchedThemeCommands.value.map(command => command.id).join(',');
-  const resultPart = results.value.map(group => group.hits.map(hit => hit.id).join(',')).join('|');
-  return `${commandPart}::${resultPart}`;
-});
+const resultsKey = computed(() => `${resultsVersion.value}:${matchedThemeCommands.value.length}`);
 
 let searchRun = 0;
-watch(debouncedQuery, async (value) => {
+let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+function cancelPendingSearch() {
+  if (debounceTimer !== undefined) {
+    clearTimeout(debounceTimer);
+    debounceTimer = undefined;
+  }
+}
+
+function runSearch(value: string) {
+  cancelPendingSearch();
   const run = ++searchRun;
-  if (!value.trim()) {
-    results.value = [];
+  const term = value.trim();
+
+  if (!term) {
+    searching.value = false;
+    if (results.value.length) {
+      results.value = [];
+    }
+    resultsVersion.value++;
     return;
   }
-  searching.value = true;
-  try {
-    const found = await search(value);
-    if (run === searchRun) {
-      results.value = found;
-    }
-  } finally {
-    if (run === searchRun) {
-      searching.value = false;
-    }
-  }
-});
 
-// The index is fetched on first open, and again after a locale switch.
-watch(open, (value) => {
-  if (value) {
+  // MiniSearch resolves synchronously in sub-millisecond time once loaded,
+  // avoiding debounce lag or empty-state flashes.
+  const immediate = searchSync(term);
+  if (immediate !== null) {
+    searching.value = false;
+    results.value = immediate;
+    resultsVersion.value++;
+    return;
+  }
+
+  // Initial index load and SQLite FTS5 queries run asynchronously.
+  searching.value = true;
+  const execute = async () => {
+    debounceTimer = undefined;
+    try {
+      const found = await search(term);
+      if (run === searchRun) {
+        results.value = found;
+        resultsVersion.value++;
+      }
+    } finally {
+      if (run === searchRun) {
+        searching.value = false;
+      }
+    }
+  };
+
+  if (useFts && status.value === 'ready') {
+    debounceTimer = setTimeout(execute, FTS_DEBOUNCE_MS);
+  } else {
+    execute();
+  }
+}
+
+watch(query, runSearch);
+onScopeDispose(cancelPendingSearch);
+
+// Warm up the lightweight static JSON index on hover/focus; defer FTS5 SQLite WASM until open.
+watch([open, warmed], ([isOpen, isWarmed], prev) => {
+  const wasOpen = prev?.[0] ?? false;
+  if (isOpen) {
+    load();
+    if (query.value.trim()) {
+      runSearch(query.value);
+    }
+  } else if (wasOpen) {
+    cancelPendingSearch();
+    invalidateDevSearchCache();
+  } else if (isWarmed && !useFts) {
     load();
   }
 }, { immediate: true });
+
 watch(collection, () => {
+  cancelPendingSearch();
   results.value = [];
   if (open.value) {
     load();
+    if (query.value.trim()) {
+      runSearch(query.value);
+    }
   }
 });
 

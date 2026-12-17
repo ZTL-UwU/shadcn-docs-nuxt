@@ -1,7 +1,7 @@
 import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
-import { getLocaleRedirect, localeUsesPrefix, normalizeLocale } from './utils/locale';
+import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, normalizeLocale } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
 
@@ -186,7 +186,7 @@ export default defineNuxtConfig({
         }
       };
       for (const key of Object.keys(manifest)) {
-        if (/\/mermaid\/dist\//.test(key)) {
+        if (/\/mermaid\/dist\/|\/@sqlite\.org\/sqlite-wasm\//.test(key)) {
           skipPrefetch(key);
         }
       }
@@ -221,6 +221,22 @@ export default defineNuxtConfig({
       nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
       nitroConfig.prerender.routes.push(...new Set(routes));
       nitroConfig.prerender.routes.push('/openapi.json');
+
+      const searchConfig = nuxt.options.appConfig.search as { enable?: boolean } | undefined;
+      if (searchConfig?.enable !== false) {
+        const filteredLocales = (nuxt.options.runtimeConfig.public.shadcnDocs as {
+          filteredLocales?: Array<{ code: string }>;
+        } | undefined)?.filteredLocales;
+        const docsCollections = filteredLocales?.length
+          ? filteredLocales.map(locale => `docs_${getLocaleKey(locale.code)}`)
+          : locales?.length
+            ? locales.map(locale => `docs_${getLocaleKey(typeof locale === 'string' ? locale : locale.code)}`)
+            : ['docs'];
+
+        for (const collection of new Set(docsCollections)) {
+          nitroConfig.prerender.routes.push(`/api/_shadcn-docs/search/${collection}/sections.json`);
+        }
+      }
     },
   },
 

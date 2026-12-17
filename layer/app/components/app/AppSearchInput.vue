@@ -41,7 +41,7 @@ const props = defineProps<{
   placeholder?: string;
   loading?: boolean;
   /** Changes whenever the rendered result list changes, so the first item gets highlighted again. */
-  resultsKey?: string;
+  resultsKey?: string | number;
 }>();
 
 const model = defineModel<string>({ default: '' });
