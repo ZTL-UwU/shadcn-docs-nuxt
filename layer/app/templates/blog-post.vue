@@ -55,10 +55,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Collections, PageCollections } from '@nuxt/content';
 import type { BlogPost } from '../types';
 import { withoutTrailingSlash } from 'ufo';
-import { getLocaleKey } from '../../utils/locale';
 
 definePageMeta({
   layout: 'blog',
@@ -66,13 +64,11 @@ definePageMeta({
 
 const route = useRoute();
 const appConfig = useAppConfig();
-const { locale, isEnabled, localePath, t } = useShadcnDocsI18n();
+const { localePath, t } = useShadcnDocsI18n();
 
 const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/blog');
 const basePath = computed(() => withoutTrailingSlash(localePath('/blog')) || '/blog');
-const collectionName = computed(() =>
-  (isEnabled.value ? `blog_${getLocaleKey(locale.value)}` : 'blog') as keyof Collections & keyof PageCollections,
-);
+const collectionName = useCollectionName('blog');
 
 const [{ data: post }, { data: surround }] = await Promise.all([
   useAsyncData(

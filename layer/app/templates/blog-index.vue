@@ -43,21 +43,17 @@
 </template>
 
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content';
 import type { BlogPost } from '../types';
 import { withoutTrailingSlash } from 'ufo';
-import { getLocaleKey } from '../../utils/locale';
 
 definePageMeta({
   layout: 'blog',
 });
 
 const appConfig = useAppConfig();
-const { locale, isEnabled, localePath, t } = useShadcnDocsI18n();
+const { localePath, t } = useShadcnDocsI18n();
 
-const collectionName = computed(() =>
-  (isEnabled.value ? `blog_${getLocaleKey(locale.value)}` : 'blog') as keyof Collections,
-);
+const collectionName = useCollectionName('blog');
 const basePath = computed(() => withoutTrailingSlash(localePath('/blog')) || '/blog');
 
 const { data } = await useAsyncData(

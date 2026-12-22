@@ -46,27 +46,23 @@
 </template>
 
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content';
 import type { DocsPageBase } from '../types';
 import { withoutTrailingSlash } from 'ufo';
-import { getLocaleKey } from '../../utils/locale';
 import { getFirstPagePath } from '../composables/useSubNavigation';
 
 const route = useRoute();
 const appConfig = useAppConfig();
 const site = useSiteConfig();
-const { locale, isEnabled, t } = useShadcnDocsI18n();
+const { t } = useShadcnDocsI18n();
 const { setOpen } = useContentSearch();
 const navigation = useNavigationTree();
 
 const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/');
-const collectionName = computed(() =>
-  isEnabled.value ? `landing_${getLocaleKey(locale.value)}` : 'landing',
-);
+const collectionName = useCollectionName('landing');
 
 const { data: page } = await useAsyncData(
   () => `landing:${collectionName.value}:${normalizedPath.value}`,
-  () => queryCollection(collectionName.value as keyof Collections)
+  () => queryCollection(collectionName.value)
     .path(normalizedPath.value)
     .first() as Promise<DocsPageBase | null>,
   { watch: [normalizedPath, collectionName] },

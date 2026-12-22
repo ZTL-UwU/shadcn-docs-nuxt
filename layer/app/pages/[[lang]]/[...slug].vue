@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Collections, ContentNavigationItem } from '@nuxt/content';
+import type { ContentNavigationItem } from '@nuxt/content';
 import type { DocsPageBase } from '../../types';
 import { withoutTrailingSlash } from 'ufo';
 import { findPageBreadcrumbs } from '../../utils/navigation';
@@ -110,7 +110,7 @@ const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
     () => `docs:${collectionName.value}:${normalizedPath.value}`,
     () => {
-      const targetCollection = collectionName.value as keyof Collections;
+      const targetCollection = collectionName.value;
       const targetPath = normalizedPath.value;
       return cachedServerQuery(
         'docs-page',

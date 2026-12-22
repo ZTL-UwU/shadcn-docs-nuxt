@@ -1,6 +1,5 @@
-import type { ContentNavigationItem, PageCollections } from '@nuxt/content';
+import type { ContentNavigationItem } from '@nuxt/content';
 import type { Ref } from 'vue';
-import { getLocaleKey } from '../../utils/locale';
 import { transformNavigation } from '../utils/navigation';
 import { cachedServerQuery } from '../utils/serverCache';
 
@@ -11,14 +10,6 @@ import { cachedServerQuery } from '../utils/serverCache';
  * under `navigation:` instead, which Content merges into the item as is.
  */
 const NAVIGATION_FIELDS = ['icon', 'navBadges', 'navTruncate', 'sidebar', 'redirect'];
-
-/**
- * Name of the docs collection for the active locale (`docs` or `docs_<locale>`).
- */
-export function useDocsCollection() {
-  const { isEnabled, locale } = useShadcnDocsI18n();
-  return computed(() => (isEnabled.value ? `docs_${getLocaleKey(locale.value)}` : 'docs') as keyof PageCollections);
-}
 
 /**
  * Queries the navigation tree of the active locale's docs collection and
