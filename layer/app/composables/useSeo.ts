@@ -1,9 +1,12 @@
+import type { Collections } from '@nuxt/content';
 import type { SoftwareApp } from 'nuxt-schema-org/schema';
 import type { MaybeRefOrGetter } from 'vue';
 import type { SeoOrganization, SeoSchemaConfig } from '../types';
 import type { BreadcrumbItem } from '../utils/navigation';
-import { joinURL, withoutTrailingSlash } from 'ufo';
+import { joinURL, parsePath, withoutTrailingSlash } from 'ufo';
+import { getLocaleKey } from '../../utils/locale';
 import { formatOgDescription, formatOgHeadline, formatOgTitle } from '../utils/ogImage';
+import { cachedServerQuery } from '../utils/serverCache';
 
 export interface UseSeoOptions {
   /**
@@ -43,7 +46,15 @@ export interface UseSeoOptions {
    * Breadcrumb trail for `BreadcrumbList` structured data.
    */
   breadcrumbs?: MaybeRefOrGetter<BreadcrumbItem[] | undefined>;
+  /**
+   * Content collection the page comes from. When set, `hreflang` alternates are
+   * limited to the locales that have the page. Leave it out for pages that exist
+   * in every locale.
+   */
+  collection?: ContentKind;
 }
+
+type ContentKind = 'docs' | 'landing' | 'blog' | 'blog-index';
 
 type PublisherOrganization = SeoOrganization & {
   parentOrganization?: SeoOrganization;
@@ -97,6 +108,58 @@ function buildIdentityNode(
     default:
       return undefined;
   }
+}
+
+/**
+ * Codes of the locales the current page is available in.
+ *
+ * Only crawlers read `hreflang`, so the lookup runs on the server alone: on
+ * client navigation it would download every other locale's content database.
+ * The result is `undefined` there unless the payload has it.
+ */
+function useAvailableLocales(kind: ContentKind | undefined) {
+  const { locale, locales, isEnabled, switchLocalePath } = useShadcnDocsI18n();
+  if (!isEnabled.value || !kind) {
+    return computed(() => locales.map(item => item.code));
+  }
+
+  const blogCollections = useRuntimeConfig().public.shadcnDocs?.blogCollections || [];
+  const currentLocale = locale.value;
+  const targets = locales.map(({ code }) => ({
+    code,
+    path: withoutTrailingSlash(parsePath(switchLocalePath(code)).pathname) || '/',
+  }));
+
+  async function hasPage(code: string, path: string): Promise<boolean> {
+    if (code === currentLocale) {
+      return true;
+    }
+    const collection = `${kind === 'blog-index' ? 'blog' : kind}_${getLocaleKey(code)}`;
+    if (kind === 'blog' || kind === 'blog-index') {
+      if (!blogCollections.includes(collection)) {
+        return false;
+      }
+      // The index renders without a content file.
+      if (kind === 'blog-index') {
+        return true;
+      }
+    }
+    return cachedServerQuery(
+      'seo-alternates',
+      `${collection}:${path}`,
+      async () => !!await queryCollection(collection as keyof Collections).path(path).select('path').first(),
+    );
+  }
+
+  const { data } = useAsyncData(
+    `seo-alternates:${currentLocale}:${withoutTrailingSlash(useRoute().path) || '/'}`,
+    async () => {
+      const found = await Promise.all(targets.map(({ code, path }) => hasPage(code, path)));
+      return targets.filter((_, index) => found[index]).map(({ code }) => code);
+    },
+    { immediate: import.meta.server },
+  );
+  return data;
 }
 
 /**
@@ -158,13 +221,15 @@ export function useSeo(options: UseSeoOptions) {
   );
 
   // Hreflang alternate links for multi-locale sites (`prefix_except_default` aware).
+  const availableLocales = useAvailableLocales(options.collection);
   useHead({
     link: computed(() => {
       const links: Array<{ rel: 'alternate'; hreflang: string; href: string }> = [];
 
       if (isI18nEnabled.value && baseUrl.value) {
+        const available = availableLocales.value ?? [];
         for (const loc of locales) {
-          const localizedPath = switchLocalePath(loc.code);
+          const localizedPath = available.includes(loc.code) && switchLocalePath(loc.code);
           if (localizedPath) {
             links.push({
               rel: 'alternate',
@@ -174,7 +239,7 @@ export function useSeo(options: UseSeoOptions) {
           }
         }
 
-        const defaultPath = switchLocalePath(defaultLocale);
+        const defaultPath = available.includes(defaultLocale) && switchLocalePath(defaultLocale);
         if (defaultPath) {
           links.push({
             rel: 'alternate',
@@ -245,7 +310,8 @@ export function useSeo(options: UseSeoOptions) {
         'dateModified': modifiedAt,
       }),
       defineBreadcrumb(computed(() => ({
-        itemListElement: (breadcrumbs.value || []).map(item => ({
+        // Every crumb but the last needs a URL, so folders without a page are left out.
+        itemListElement: (breadcrumbs.value || []).filter(item => item.page !== false).map(item => ({
           name: item.title,
           item: item.path,
         })),

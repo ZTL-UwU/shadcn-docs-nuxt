@@ -172,5 +172,6 @@ useSeo({
   ogImage: computed(() => page.value?.seo?.ogImage),
   modifiedAt: computed(() => page.value?.modifiedAt),
   breadcrumbs,
+  collection: 'docs',
 });
 </script>

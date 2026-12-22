@@ -95,7 +95,8 @@ export default defineNuxtModule({
     }
 
     /*
-     * MCP route exposure for client components (header copy/MCP dropdown)
+     * MCP route exposure for client components (header copy/MCP dropdown).
+     * Empty when the server is off, which hides the menu item.
      */
     const rawMcpOptions = (nuxt.options as typeof nuxt.options & { mcp?: false | ShadcnDocsMcpOptions }).mcp;
     const mcpOptions = rawMcpOptions || undefined;
@@ -103,6 +104,7 @@ export default defineNuxtModule({
     const mcpRoute = mcpOptions?.route || '/mcp';
 
     nuxt.options.runtimeConfig.public.mcp = defu(
+      mcpEnabled ? undefined : { route: '' },
       nuxt.options.runtimeConfig.public.mcp as ShadcnDocsMcpOptions | undefined,
       { route: mcpRoute },
     );

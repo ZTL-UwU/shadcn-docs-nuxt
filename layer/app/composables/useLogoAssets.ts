@@ -66,17 +66,18 @@ export function useLogoAssets() {
   async function readSvg(kind: AssetKind): Promise<string | undefined> {
     try {
       const response = await fetch(new URL(urlFor(kind), window.location.href));
-      if (!response.ok) {
-        return undefined;
-      }
-      const title = `${brandName.value} ${kind === 'logo' ? 'Logo' : 'Wordmark'}`.trim();
-      // Recolor hard-coded fills so the pasted SVG follows the surrounding text color.
-      return (await response.text())
-        .replace(SVG_FILL, 'fill="currentColor"')
-        .replace(/<svg\b([^>]*)>/i, `<svg$1><title>${title}</title>`);
+      return response.ok ? await response.text() : undefined;
     } catch {
       return undefined;
     }
+  }
+
+  /** Recolors hard-coded fills so the pasted SVG follows the surrounding text color. */
+  function toPasteableSvg(svg: string, kind: AssetKind): string {
+    const title = `${brandName.value} ${kind === 'logo' ? 'Logo' : 'Wordmark'}`.trim();
+    return svg
+      .replace(SVG_FILL, 'fill="currentColor"')
+      .replace(/<svg\b([^>]*)>/i, `<svg$1><title>${title}</title>`);
   }
 
   async function copy(kind: AssetKind) {
@@ -87,7 +88,7 @@ export function useLogoAssets() {
       return;
     }
     try {
-      await navigator.clipboard.writeText(svg);
+      await navigator.clipboard.writeText(toPasteableSvg(svg, kind));
       await showToast('success', t(kind === 'logo' ? 'logo.logoCopied' : 'logo.wordmarkCopied'));
     } catch {
       await showToast('error', failed);

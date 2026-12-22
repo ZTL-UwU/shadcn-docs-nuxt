@@ -46,7 +46,8 @@ async function detectDefaultPackageManager() {
 }
 
 async function promptOrCancel(message, options) {
-  const answer = await consola.prompt(message, options);
+  // Without `cancel`, consola resolves Ctrl+C to the prompt's default answer.
+  const answer = await consola.prompt(message, { ...options, cancel: 'null' });
   const valid = options.type === 'confirm'
     ? typeof answer === 'boolean'
     : typeof answer === 'string';

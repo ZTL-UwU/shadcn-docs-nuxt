@@ -93,5 +93,6 @@ useSeo({
   description,
   type: 'website',
   ogImage: computed(() => page.value?.seo?.ogImage),
+  collection: 'landing',
 });
 </script>

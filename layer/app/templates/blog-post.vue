@@ -114,6 +114,7 @@ useSeo({
   title: computed(() => post.value?.seo?.title || post.value?.title),
   description: computed(() => post.value?.seo?.description || post.value?.description),
   type: 'article',
+  collection: 'blog',
   ogImage: computed(() => post.value?.seo?.ogImage || post.value?.image),
   publishedAt: computed(() => {
     const date = post.value?.date;

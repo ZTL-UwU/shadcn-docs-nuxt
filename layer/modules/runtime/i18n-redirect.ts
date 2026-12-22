@@ -1,5 +1,5 @@
 import type { RouteLocationNormalized } from 'vue-router';
-import { getLocaleRedirect } from '../../utils/locale';
+import { getLocaleRedirect, normalizeLocale } from '../../utils/locale';
 
 export default defineNuxtPlugin(() => {
   const nuxtApp = useNuxtApp();
@@ -14,8 +14,9 @@ export default defineNuxtPlugin(() => {
     // Only redirect `/` to `/<locale>` when the consumer explicitly chose `prefix` strategy.
     // Under `prefix_except_default` (our default), `/` is the default locale's root page.
     if (strategy === 'prefix' && to.path === '/') {
-      const cookieLocale = useCookie('i18n_redirected').value || defaultLocale;
-      return navigateTo(`/${cookieLocale}`);
+      // The stored locale may have been removed or renamed since the last visit.
+      const cookieLocale = normalizeLocale(String(useCookie('i18n_redirected').value || ''));
+      return navigateTo(`/${localeCodes.includes(cookieLocale) ? cookieLocale : defaultLocale}`);
     }
 
     // Content paths are lowercase, so uppercase locale prefixes (e.g. `/zh-CN/...`) redirect.

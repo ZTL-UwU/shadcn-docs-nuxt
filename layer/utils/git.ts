@@ -39,14 +39,20 @@ export async function getLocalGitInfo(rootDir: string): Promise<GitInfo | undefi
     return;
   }
 
-  const { name, owner, source } = gitUrlParse(remote);
-  const url = `https://${source}/${owner}/${name}`;
-
-  return {
-    name,
-    owner,
-    url,
-  };
+  try {
+    const { name, owner, source } = gitUrlParse(remote);
+    // `file://` remotes parse without a host, so they have no web URL.
+    if (!source || !owner || !name) {
+      return;
+    }
+    return {
+      name,
+      owner,
+      url: `https://${source}/${owner}/${name}`,
+    };
+  } catch {
+    // Local path remotes (e.g. `/srv/git/docs.git`) are not URLs
+  }
 }
 
 async function getLocalGitRemote(dir: string): Promise<string | undefined> {

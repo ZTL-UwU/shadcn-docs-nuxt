@@ -13,12 +13,15 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   to?: RouteLocationRaw;
   target?: string | null;
   prefetch?: boolean;
   rel?: string;
-}>();
+}>(), {
+  // Vue casts an absent boolean prop to `false`, which would turn prefetching off.
+  prefetch: undefined,
+});
 
 const isExternal = computed(() => isExternalLink(props.to));
 const isHash = computed(() => typeof props.to === 'string' && props.to.startsWith('#'));

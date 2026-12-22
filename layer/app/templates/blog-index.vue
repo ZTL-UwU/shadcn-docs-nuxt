@@ -92,5 +92,6 @@ useSeo({
   title: computed(() => intro.value?.seo?.title || title.value),
   description: computed(() => intro.value?.seo?.description || description.value),
   type: 'website',
+  collection: 'blog-index',
 });
 </script>

@@ -11,10 +11,12 @@ export default defineAppConfig({
     data: {} as Record<string, unknown>,
   },
 
+  // `undefined` values are filled in by `modules/config.ts` (site name, package.json, git).
+  // An empty string here would take precedence over them.
   seo: {
-    titleTemplate: '',
-    title: '',
-    description: '',
+    titleTemplate: undefined as string | undefined,
+    title: undefined as string | undefined,
+    description: undefined as string | undefined,
     ogImage: {
       component: 'ShadcnDocs',
       colorMode: 'light',
@@ -23,7 +25,7 @@ export default defineAppConfig({
   },
 
   header: {
-    title: '',
+    title: undefined as string | undefined,
     showTitle: true,
     showTitleInMobile: false,
     border: true,
@@ -76,10 +78,10 @@ export default defineAppConfig({
   },
 
   github: {
-    owner: '',
-    name: '',
-    url: '',
-    branch: 'main',
+    owner: undefined as string | undefined,
+    name: undefined as string | undefined,
+    url: undefined as string | undefined,
+    branch: undefined as string | undefined,
     rootDir: '',
   },
 

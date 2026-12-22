@@ -3,6 +3,8 @@ import type { ContentNavigationItem } from '@nuxt/content';
 export interface BreadcrumbItem {
   title: string;
   path: string;
+  /** `false` for folders without an index page, whose `path` is not a real URL. */
+  page?: boolean;
 }
 
 /**
@@ -61,7 +63,7 @@ export function findPageBreadcrumbs(
   }
 
   for (const item of navigation) {
-    const nextPath = [...currentPath, { title: item.title, path: item.path }];
+    const nextPath = [...currentPath, { title: item.title, path: item.path, page: item.page !== false }];
 
     if (item.path === path) {
       return nextPath;
