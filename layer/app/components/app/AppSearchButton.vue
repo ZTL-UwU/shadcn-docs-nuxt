@@ -75,16 +75,11 @@ const props = withDefaults(defineProps<{
 
 const { setOpen, warmUp } = useContentSearch();
 const { t } = useShadcnDocsI18n();
+const isApple = useIsApple();
 
 function onPointerEnter(event: PointerEvent) {
   if (event.pointerType !== 'touch') {
     warmUp();
   }
 }
-
-// Rendered as ⌘ on the server; switched after hydration so markup never diverges.
-const isApple = ref(true);
-onMounted(() => {
-  isApple.value = /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
-});
 </script>

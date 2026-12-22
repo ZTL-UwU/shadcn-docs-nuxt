@@ -72,16 +72,11 @@ const sharedKeys: Record<string, string> = {
   right: '→',
 };
 
-// The server cannot know the platform: render the non-Mac labels first and
-// switch after mount so hydration always matches.
-const isMac = ref(false);
-onMounted(() => {
-  isMac.value = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
-});
+const isApple = useIsApple();
 
 const display = computed(() => {
   const value = props.value ?? '';
   const key = value.toLowerCase();
-  return (isMac.value ? macKeys[key] : otherKeys[key]) ?? sharedKeys[key] ?? value;
+  return (isApple.value ? macKeys[key] : otherKeys[key]) ?? sharedKeys[key] ?? value;
 });
 </script>
