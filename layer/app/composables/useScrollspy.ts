@@ -31,7 +31,7 @@ export function useScrollspy(ids: MaybeRefOrGetter<string[]>) {
   const visibleIds = ref<string[]>([]);
 
   if (import.meta.server) {
-    return { activeId, visibleIds, refresh: () => {} };
+    return { activeId, visibleIds };
   }
 
   const route = useRoute();
@@ -153,5 +153,5 @@ export function useScrollspy(ids: MaybeRefOrGetter<string[]>) {
     }
   });
 
-  return { activeId, visibleIds, refresh: invalidateAndRefresh };
+  return { activeId, visibleIds };
 }

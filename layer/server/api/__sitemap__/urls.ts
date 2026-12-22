@@ -28,9 +28,9 @@ export default defineSitemapEventHandler(async (event) => {
   const { availableLocales, hasLanding, blogCollections } = getServerLocaleContext(event);
 
   const collections = [
-    ...getCollectionsToQuery(undefined, availableLocales, 'docs'),
-    ...(hasLanding ? getCollectionsToQuery(undefined, availableLocales, 'landing') : []),
-    ...(blogCollections !== undefined ? blogCollections : getCollectionsToQuery(undefined, availableLocales, 'blog')),
+    ...getCollectionsToQuery(availableLocales, 'docs'),
+    ...(hasLanding ? getCollectionsToQuery(availableLocales, 'landing') : []),
+    ...(blogCollections !== undefined ? blogCollections : getCollectionsToQuery(availableLocales, 'blog')),
   ];
 
   const urls: Array<{ loc: string; lastmod?: string }> = [];

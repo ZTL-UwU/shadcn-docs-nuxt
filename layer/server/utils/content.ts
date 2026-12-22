@@ -22,13 +22,7 @@ export interface ServerLocaleContext {
   blogCollections: string[] | undefined;
 }
 
-export interface ResolvedCollection {
-  locale?: string;
-  kind: ContentCollectionKind;
-  collection: string;
-}
-
-export function getAvailableLocales(config: ServerLocaleConfig): string[] {
+function getAvailableLocales(config: ServerLocaleConfig): string[] {
   if (config.shadcnDocs?.filteredLocales?.length) {
     return config.shadcnDocs.filteredLocales.map(locale => normalizeLocale(locale.code));
   }
@@ -42,11 +36,11 @@ export function getAvailableLocales(config: ServerLocaleConfig): string[] {
   return [];
 }
 
-export function getI18nStrategy(config: ServerLocaleConfig): string {
+function getI18nStrategy(config: ServerLocaleConfig): string {
   return config.shadcnDocs?.i18nStrategy || config.i18n?.strategy || DEFAULT_I18N_STRATEGY;
 }
 
-export function getDefaultLocale(
+function getDefaultLocale(
   config: ServerLocaleConfig,
   availableLocales: string[],
 ): string | undefined {
@@ -74,15 +68,9 @@ export function getServerLocaleContext(event: H3Event): ServerLocaleContext {
 }
 
 export function getCollectionsToQuery(
-  locale: string | undefined,
   availableLocales: string[],
-  kind: ContentCollectionKind = 'docs',
+  kind: ContentCollectionKind,
 ): string[] {
-  const normalized = locale ? normalizeLocale(locale) : undefined;
-  if (normalized && availableLocales.includes(normalized)) {
-    return [`${kind}_${getLocaleKey(normalized)}`];
-  }
-
   return availableLocales.length > 0
     ? availableLocales.map(code => `${kind}_${getLocaleKey(code)}`)
     : [kind];
@@ -142,44 +130,6 @@ export function isLandingPath(
   return availableLocales.some(
     code => localeUsesPrefix(code, defaultLocale, strategy) && normalizedPath === `/${code}`,
   );
-}
-
-/**
- * Maps a route path to its content collection (`landing`, `blog`, or `docs`,
- * suffixed with `_<localeKey>` when i18n is active).
- */
-export function resolveCollectionForPath(
-  path: string,
-  config: ServerLocaleConfig,
-): ResolvedCollection {
-  const availableLocales = getAvailableLocales(config);
-  const defaultLocale = getDefaultLocale(config, availableLocales);
-  const strategy = getI18nStrategy(config);
-  const normalizedPath = normalizeRoutePath(path);
-  const locale = getLocaleFromPath(normalizedPath, availableLocales, defaultLocale, strategy);
-
-  let relativePath = normalizedPath;
-  if (locale && localeUsesPrefix(locale, defaultLocale, strategy)) {
-    const prefix = `/${locale}`;
-    if (normalizedPath === prefix) {
-      relativePath = '/';
-    } else if (normalizedPath.startsWith(`${prefix}/`)) {
-      relativePath = normalizedPath.slice(prefix.length) || '/';
-    }
-  }
-
-  let kind: ContentCollectionKind = 'docs';
-  if (relativePath === '/') {
-    kind = 'landing';
-  } else if (relativePath === '/blog' || relativePath.startsWith('/blog/')) {
-    kind = 'blog';
-  }
-
-  return {
-    locale,
-    kind,
-    collection: locale ? `${kind}_${getLocaleKey(locale)}` : kind,
-  };
 }
 
 export function isNavigationPath(path: string): boolean {

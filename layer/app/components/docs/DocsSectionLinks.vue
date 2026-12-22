@@ -15,7 +15,6 @@
         :class="section.active
           ? 'bg-accent text-accent-foreground'
           : 'hover:bg-accent hover:text-accent-foreground'"
-        @click="emit('navigate')"
       >
         <Icon
           v-if="section.icon"
@@ -39,9 +38,5 @@
 </template>
 
 <script setup lang="ts">
-const emit = defineEmits<{
-  navigate: [];
-}>();
-
 const { sections } = useSubNavigation();
 </script>

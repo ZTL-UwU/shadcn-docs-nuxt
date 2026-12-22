@@ -49,22 +49,8 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          langs: [
-            'bash',
-            'diff',
-            'json',
-            'js',
-            'ts',
-            'tsx',
-            'html',
-            'css',
-            'vue',
-            'shell',
-            'mdc',
-            'md',
-            'yaml',
-            'mermaid',
-          ],
+          // Added to the languages the layer already loads.
+          langs: ['tsx', 'mermaid'],
         },
       },
     },

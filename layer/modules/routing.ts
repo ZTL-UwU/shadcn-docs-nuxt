@@ -24,18 +24,6 @@ export default defineNuxtModule({
 
     const i18n = resolveI18nOptions(nuxt.options);
 
-    // Auto-import `useShadcnDocsI18n` so consumers and layer code can use it without explicit imports
-    nuxt.hook('imports:extend', (imports) => {
-      if (imports.some(item => item.name === 'useShadcnDocsI18n')) {
-        return;
-      }
-
-      imports.push({
-        name: 'useShadcnDocsI18n',
-        from: resolve('../app/composables/useShadcnDocsI18n'),
-      });
-    });
-
     // Determine whether optional blog routes should be injected
     const blogEnabled = nuxt.options.shadcnDocs?.blog !== false;
     const blogCollections: string[] = [];

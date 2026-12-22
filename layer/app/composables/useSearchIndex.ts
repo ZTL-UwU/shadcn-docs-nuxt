@@ -143,7 +143,11 @@ function splitHighlighted(text: string, pattern: RegExp | undefined): HighlightP
   return parts;
 }
 
-function highlightTextWithRegex(
+/**
+ * Splits `text` into highlighted parts. Exact query terms win; MiniSearch's
+ * matched index terms are the fallback for typo-tolerant hits.
+ */
+function highlightText(
   text: string,
   pattern: RegExp | undefined,
   matchedTerms?: string[],
@@ -157,14 +161,9 @@ function highlightTextWithRegex(
 }
 
 /**
- * Splits `text` into highlighted parts. Exact query terms win; MiniSearch's
- * matched index terms are the fallback for typo-tolerant hits.
+ * Cuts a window of `content` around its first highlighted part.
  */
-export function highlightText(text: string, query: string, matchedTerms?: string[]): HighlightPart[] {
-  return highlightTextWithRegex(text, buildTermsRegex(splitTerms(query)), matchedTerms);
-}
-
-function highlightSnippetWithRegex(
+function highlightSnippet(
   content: string,
   pattern: RegExp | undefined,
   matchedTerms?: string[],
@@ -174,7 +173,7 @@ function highlightSnippetWithRegex(
     return [];
   }
   if (text.length <= SNIPPET_LENGTH) {
-    return highlightTextWithRegex(text, pattern, matchedTerms);
+    return highlightText(text, pattern, matchedTerms);
   }
 
   // Locate the earliest match first so highlighting only runs on the visible
@@ -190,7 +189,7 @@ function highlightSnippetWithRegex(
   const end = Math.min(text.length, start + SNIPPET_LENGTH);
   const windowText = text.slice(start, end);
 
-  const sliced = highlightTextWithRegex(windowText, activePattern);
+  const sliced = highlightText(windowText, activePattern);
   if (start > 0) {
     sliced.unshift({ text: '…', match: false });
   }
@@ -198,13 +197,6 @@ function highlightSnippetWithRegex(
     sliced.push({ text: '…', match: false });
   }
   return sliced;
-}
-
-/**
- * Cuts a window of `content` around its first highlighted part.
- */
-export function highlightSnippet(content: string, query: string, matchedTerms?: string[]): HighlightPart[] {
-  return highlightSnippetWithRegex(content, buildTermsRegex(splitTerms(query)), matchedTerms);
 }
 
 /**
@@ -314,8 +306,8 @@ function queryMiniSearch(ready: ReadyMiniSearch, term: string): SearchHitGroup[]
     }
     items.push({
       section,
-      title: highlightTextWithRegex(section.title, pattern, hit.terms),
-      snippet: highlightSnippetWithRegex(section.content, pattern, hit.terms),
+      title: highlightText(section.title, pattern, hit.terms),
+      snippet: highlightSnippet(section.content, pattern, hit.terms),
     });
   }
   return groupHits(items, ready.pageTitles);
@@ -466,10 +458,10 @@ export function useSearchIndex(
       const titles = options?.pageTitles?.value ?? EMPTY_PAGE_TITLES;
       return groupHits(results.map(result => ({
         section: result,
-        title: highlightTextWithRegex(result.title, pattern),
+        title: highlightText(result.title, pattern),
         snippet: result.snippets?.content
           ? parseMarkedSnippet(result.snippets.content)
-          : highlightSnippetWithRegex(result.content, pattern),
+          : highlightSnippet(result.content, pattern),
       })), titles);
     }
 

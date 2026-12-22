@@ -38,9 +38,5 @@ export function useCollapsedMap() {
     }
   }
 
-  return {
-    state,
-    isOpen,
-    setOpen,
-  };
+  return { isOpen, setOpen };
 }

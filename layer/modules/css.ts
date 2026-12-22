@@ -22,7 +22,6 @@ export default defineNuxtModule({
   },
   async setup(_options, nuxt) {
     const { resolve: resolveLayer } = createResolver(import.meta.url);
-    const toPosix = (filePath: string) => filePath.replace(/\\/g, '/');
 
     const themeCss = resolveLayer('../app/assets/css/theme.css');
     const docsCss = resolveLayer('../app/assets/css/docs.css');
@@ -65,14 +64,14 @@ export default defineNuxtModule({
       filename: 'shadcn-docs.css',
       write: true,
       getContents: () => [
-        `@import ${JSON.stringify(toPosix(themeCss))};`,
-        `@import ${JSON.stringify(toPosix(docsCss))};`,
-        `@import ${JSON.stringify(toPosix(resolveLayer('../app/assets/css/themes.css')))};`,
+        `@import ${JSON.stringify(themeCss)};`,
+        `@import ${JSON.stringify(docsCss)};`,
+        `@import ${JSON.stringify(resolveLayer('../app/assets/css/themes.css'))};`,
         '',
-        ...sources.map(source => `@source ${JSON.stringify(toPosix(source))};`),
+        ...sources.map(source => `@source ${JSON.stringify(source)};`),
         // Server-only Takumi OG templates carry large fixed pixel utilities never rendered in the browser.
-        `@source not ${JSON.stringify(toPosix(resolveLayer('../app/components/OgImage')))};`,
-        ...(userCssPath ? ['', `@import ${JSON.stringify(toPosix(userCssPath))};`] : []),
+        `@source not ${JSON.stringify(resolveLayer('../app/components/OgImage'))};`,
+        ...(userCssPath ? ['', `@import ${JSON.stringify(userCssPath)};`] : []),
         '',
       ].join('\n'),
     });

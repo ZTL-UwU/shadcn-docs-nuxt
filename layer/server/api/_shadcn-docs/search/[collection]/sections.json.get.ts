@@ -29,7 +29,7 @@ const sectionCache = !import.meta.dev
 export default defineEventHandler(async (event) => {
   const collection = getRouterParam(event, 'collection');
   const { availableLocales } = getServerLocaleContext(event);
-  const allowedCollections = getCollectionsToQuery(undefined, availableLocales, 'docs');
+  const allowedCollections = getCollectionsToQuery(availableLocales, 'docs');
 
   if (!collection || !allowedCollections.includes(collection)) {
     throw createError({
