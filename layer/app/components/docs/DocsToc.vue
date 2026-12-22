@@ -49,6 +49,7 @@
 
 <script setup lang="ts">
 import type { TocLink } from '@nuxt/content';
+import { flattenToc } from '../../utils/toc';
 
 const props = defineProps<{
   links: TocLink[];
@@ -65,19 +66,7 @@ const emit = defineEmits<{
 const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
 
-interface TocItem {
-  id: string;
-  text: string;
-  depth: number;
-}
-
-function flatten(links: TocLink[] = []): TocItem[] {
-  return links
-    .filter(link => link.id !== 'hide-toc')
-    .flatMap(link => [{ id: link.id, text: link.text, depth: link.depth }, ...flatten(link.children)]);
-}
-
-const items = computed(() => flatten(props.links));
+const items = computed(() => flattenToc(props.links));
 const itemIds = computed(() => items.value.map(item => item.id));
 const minDepth = computed(() => Math.min(...items.value.map(item => item.depth), 2));
 const heading = computed(() => props.title || appConfig.toc?.title || t('docs.toc'));

@@ -7,7 +7,7 @@
     background.
   -->
   <UiCollapsible
-    v-if="links.length"
+    v-if="items.length"
     v-model:open="open"
     data-slot="docs-aside-mobile-bar"
     class="sticky top-(--docs-offset) z-30 -mx-4 border-b sm:-mx-6 lg:hidden before:pointer-events-none before:absolute before:inset-x-0 before:-top-(--docs-offset) before:bottom-0 before:-z-20 before:backdrop-blur after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-background/95 supports-backdrop-filter:after:bg-background/80"
@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import type { TocLink } from '@nuxt/content';
+import { flattenToc } from '../../utils/toc';
 
 const props = defineProps<{
   links: TocLink[];
@@ -60,29 +61,9 @@ const open = ref(false);
 const title = computed(() => appConfig.toc?.title || t('docs.toc'));
 
 // The trigger names the current section, so it tracks headings even while the panel is closed.
-const flatIds = computed(() => flattenIds(props.links));
-const { activeId } = useScrollspy(flatIds);
-const activeText = computed(() => findText(props.links, activeId.value));
-
-function flattenIds(links: TocLink[] = []): string[] {
-  return links.flatMap(link => [link.id, ...flattenIds(link.children)]);
-}
-
-function findText(links: TocLink[] = [], id?: string): string | undefined {
-  if (!id) {
-    return undefined;
-  }
-  for (const link of links) {
-    if (link.id === id) {
-      return link.text;
-    }
-    const nested = findText(link.children, id);
-    if (nested) {
-      return nested;
-    }
-  }
-  return undefined;
-}
+const items = computed(() => flattenToc(props.links));
+const { activeId } = useScrollspy(() => items.value.map(item => item.id));
+const activeText = computed(() => items.value.find(item => item.id === activeId.value)?.text);
 
 watch(() => route.path, () => {
   open.value = false;
