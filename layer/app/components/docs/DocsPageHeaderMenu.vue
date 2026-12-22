@@ -49,7 +49,6 @@
 
 <script setup lang="ts">
 import { joinURL } from 'ufo';
-import { showToast } from '../../utils/toast';
 
 const props = defineProps<{
   rawPath: string;
@@ -57,18 +56,14 @@ const props = defineProps<{
 
 const runtimeConfig = useRuntimeConfig();
 const { t } = useShadcnDocsI18n();
+const { copy } = useCopy();
 const baseURL = runtimeConfig.app?.baseURL || '/';
 const mcpRoute = (runtimeConfig.public.mcp as { route?: string } | undefined)?.route;
 const markdownUrl = computed(() => `${window.location.origin}${props.rawPath}`);
 const mcpUrl = computed(() => mcpRoute ? `${window.location.origin}${joinURL(baseURL, mcpRoute)}` : '');
 const prompt = computed(() => t('docs.copy.prompt', { url: markdownUrl.value }));
 
-async function copyText(text: string, message: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    await showToast('success', message);
-  } catch {
-    await showToast('error', t('docs.copy.failed'));
-  }
+function copyText(text: string, success: string) {
+  return copy(text, { success, error: t('docs.copy.failed') });
 }
 </script>

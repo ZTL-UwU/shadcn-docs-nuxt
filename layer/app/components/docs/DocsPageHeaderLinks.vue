@@ -30,7 +30,6 @@
 
 <script setup lang="ts">
 import { joinURL } from 'ufo';
-import { showToast } from '../../utils/toast';
 
 const props = defineProps<{
   path: string;
@@ -39,40 +38,17 @@ const props = defineProps<{
 const requested = ref(false);
 const runtimeConfig = useRuntimeConfig();
 const { t } = useShadcnDocsI18n();
+const { copy, copied } = useCopy();
 
 const baseURL = runtimeConfig.app?.baseURL || '/';
 const rawPrefix = (runtimeConfig.public.agentDiscovery as { rawPrefix?: string } | undefined)?.rawPrefix || '/raw';
 
 const rawPath = computed(() => joinURL(baseURL, rawPrefix, `${props.path === '/' ? '/index' : props.path}.md`));
 
-const copied = ref(false);
-let resetTimer: ReturnType<typeof setTimeout> | undefined;
-
-function markCopied() {
-  copied.value = true;
-  clearTimeout(resetTimer);
-  resetTimer = setTimeout(() => {
-    copied.value = false;
-  }, 2000);
+function copyPage() {
+  return copy($fetch<string>(rawPath.value, { responseType: 'text' }), {
+    success: t('docs.copy.copied'),
+    error: t('docs.copy.failed'),
+  });
 }
-
-async function copyPage() {
-  const markdown = $fetch<string>(rawPath.value, { responseType: 'text' });
-  try {
-    // Passing a promise keeps the click's user activation alive while the file downloads (Safari).
-    if (typeof ClipboardItem !== 'undefined' && 'write' in navigator.clipboard) {
-      await navigator.clipboard.write([
-        new ClipboardItem({ 'text/plain': markdown.then(text => new Blob([text], { type: 'text/plain' })) }),
-      ]);
-    } else {
-      await navigator.clipboard.writeText(await markdown);
-    }
-    markCopied();
-    await showToast('success', t('docs.copy.copied'));
-  } catch {
-    await showToast('error', t('docs.copy.failed'));
-  }
-}
-
-onBeforeUnmount(() => clearTimeout(resetTimer));
 </script>

@@ -20,7 +20,6 @@
 import type { HTMLAttributes } from 'vue';
 import { cn } from '../../lib/utils';
 import { stripCodeNotations } from '../../utils/mdcSlots';
-import { showToast } from '../../utils/toast';
 
 const props = defineProps<{
   code?: string;
@@ -29,12 +28,11 @@ const props = defineProps<{
 
 const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
-const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 2000 });
+const { copy, copied } = useCopy();
 
-async function copyCode() {
-  await copy(stripCodeNotations(props.code ?? '').trimEnd());
-  if (appConfig.prose?.codeCopyToast) {
-    await showToast('success', t('code.copied'));
-  }
+function copyCode() {
+  return copy(stripCodeNotations(props.code ?? '').trimEnd(), {
+    success: appConfig.prose?.codeCopyToast ? t('code.copied') : undefined,
+  });
 }
 </script>

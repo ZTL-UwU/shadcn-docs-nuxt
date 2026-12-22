@@ -39,6 +39,7 @@ export function useLogoAssets() {
   const appConfig = useAppConfig();
   const colorMode = useColorMode();
   const { t } = useShadcnDocsI18n();
+  const { copy } = useCopy();
 
   const logo = computed(() => appConfig.header?.logo);
   const brandName = computed(() => appConfig.header?.title || logo.value?.alt || '');
@@ -80,19 +81,19 @@ export function useLogoAssets() {
       .replace(/<svg\b([^>]*)>/i, `<svg$1><title>${title}</title>`);
   }
 
-  async function copy(kind: AssetKind) {
-    const failed = t(kind === 'logo' ? 'logo.copyLogoFailed' : 'logo.copyWordmarkFailed');
+  async function loadPasteableSvg(kind: AssetKind): Promise<string> {
     const svg = await readSvg(kind);
     if (!svg) {
-      await showToast('error', failed);
-      return;
+      throw new Error(`Could not load the ${kind}`);
     }
-    try {
-      await navigator.clipboard.writeText(toPasteableSvg(svg, kind));
-      await showToast('success', t(kind === 'logo' ? 'logo.logoCopied' : 'logo.wordmarkCopied'));
-    } catch {
-      await showToast('error', failed);
-    }
+    return toPasteableSvg(svg, kind);
+  }
+
+  function copyAsset(kind: AssetKind) {
+    return copy(loadPasteableSvg(kind), {
+      success: t(kind === 'logo' ? 'logo.logoCopied' : 'logo.wordmarkCopied'),
+      error: t(kind === 'logo' ? 'logo.copyLogoFailed' : 'logo.copyWordmarkFailed'),
+    });
   }
 
   async function download(kind: AssetKind) {
@@ -122,10 +123,10 @@ export function useLogoAssets() {
     const groups: LogoAssetAction[][] = [];
     const copyGroup: LogoAssetAction[] = [];
     if (isSvg(logo.value?.light || logo.value?.dark || '')) {
-      copyGroup.push({ label: t('logo.copyLogo'), icon: 'lucide:copy', onSelect: () => copy('logo') });
+      copyGroup.push({ label: t('logo.copyLogo'), icon: 'lucide:copy', onSelect: () => copyAsset('logo') });
     }
     if (hasWordmark.value && isSvg(logo.value?.wordmark?.light || logo.value?.wordmark?.dark || '')) {
-      copyGroup.push({ label: t('logo.copyWordmark'), icon: 'lucide:copy', onSelect: () => copy('wordmark') });
+      copyGroup.push({ label: t('logo.copyWordmark'), icon: 'lucide:copy', onSelect: () => copyAsset('wordmark') });
     }
     if (copyGroup.length) {
       groups.push(copyGroup);

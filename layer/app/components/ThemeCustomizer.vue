@@ -128,7 +128,6 @@
 
 <script setup lang="ts">
 import type { ColorModePreference } from '../composables/useThemes';
-import { showToast } from '../utils/toast';
 
 const { t } = useShadcnDocsI18n();
 const {
@@ -145,7 +144,7 @@ const {
 } = useThemes();
 
 const id = useId();
-const copied = ref(false);
+const { copy, copied } = useCopy();
 
 const modes: Array<{ value: ColorModePreference; icon: string }> = [
   { value: 'light', icon: 'lucide:sun' },
@@ -161,21 +160,13 @@ function activeClass(active: boolean) {
   return active ? 'border-primary! ring-1 ring-primary' : '';
 }
 
-let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-
-async function copyCss() {
-  try {
-    // Palette data is only needed here, so it is fetched on demand.
-    const { buildThemeCss } = await import('../lib/theme-palettes');
-    await navigator.clipboard.writeText(buildThemeCss(theme.value, radius.value));
-    copied.value = true;
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => (copied.value = false), 2000);
-    await showToast('success', t('theme.copied'));
-  } catch {
-    await showToast('error', t('theme.copyFailed'));
-  }
+// Palette data is only needed here, so it is fetched on demand.
+async function loadThemeCss() {
+  const { buildThemeCss } = await import('../lib/theme-palettes');
+  return buildThemeCss(theme.value, radius.value);
 }
 
-onBeforeUnmount(() => clearTimeout(copiedTimer));
+function copyCss() {
+  return copy(loadThemeCss(), { success: t('theme.copied'), error: t('theme.copyFailed') });
+}
 </script>

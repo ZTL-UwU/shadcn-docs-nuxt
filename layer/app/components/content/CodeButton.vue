@@ -24,8 +24,6 @@
 </template>
 
 <script setup lang="ts">
-import { showToast } from '../../utils/toast';
-
 /** A one-line command that copies itself on click. */
 const props = withDefaults(defineProps<{
   code: string;
@@ -40,12 +38,9 @@ const props = withDefaults(defineProps<{
 
 const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
-const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 2000 });
+const { copy, copied } = useCopy();
 
-async function copyCode() {
-  await copy(props.code);
-  if (appConfig.prose?.codeCopyToast) {
-    await showToast('success', t('code.copied'));
-  }
+function copyCode() {
+  return copy(props.code, { success: appConfig.prose?.codeCopyToast ? t('code.copied') : undefined });
 }
 </script>
