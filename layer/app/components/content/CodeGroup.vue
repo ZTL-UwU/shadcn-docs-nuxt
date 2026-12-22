@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import type { MdcSlotItem } from '../../utils/mdcSlots';
-import { extractSlotItems, getVNodeTag, renderSlotItem, useSyncedTab } from '../../utils/mdcSlots';
+import { getVNodeTag, renderSlotItem } from '../../utils/mdcSlots';
 
 const props = defineProps<{
   /** Index or label of the tab opened first. */
@@ -48,42 +48,13 @@ const props = defineProps<{
   sync?: string;
 }>();
 
-const slots = useSlots();
 const { getFileIcon } = useFileIcon();
 
-// Slots are not reactive: re-read them on every parent update.
-const renderCount = ref(0);
-onBeforeUpdate(() => renderCount.value++);
-const items = computed(() => {
-  void renderCount.value;
-  return extractSlotItems(slots.default);
+const items = useSlotItems();
+const { active, activeItem } = useTabSelection(items, {
+  defaultValue: () => props.defaultValue,
+  sync: () => props.sync,
 });
-
-const synced = useSyncedTab(() => props.sync);
-const selected = ref<string>();
-
-const active = computed<string | undefined>({
-  get: () => {
-    const list = items.value;
-    const syncedItem = props.sync && synced.value ? list.find(item => item.label === synced.value) : undefined;
-    if (syncedItem) {
-      return syncedItem.value;
-    }
-    if (selected.value && list.some(item => item.value === selected.value)) {
-      return selected.value;
-    }
-    const fallback = list.find(item => item.value === props.defaultValue || item.label === props.defaultValue);
-    return fallback?.value ?? list[0]?.value;
-  },
-  set: (value) => {
-    selected.value = value;
-    if (props.sync) {
-      synced.value = items.value.find(item => item.value === value)?.label;
-    }
-  },
-});
-
-const activeItem = computed(() => items.value.find(item => item.value === active.value));
 
 function itemIcon(item: MdcSlotItem) {
   return item.icon || (item.isCode ? getFileIcon(item.filename ?? item.label, item.language) : undefined);

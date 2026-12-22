@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import type { MdcSlotItem } from '../../utils/mdcSlots';
-import { extractSlotItems, renderSlotItem } from '../../utils/mdcSlots';
+import { renderSlotItem } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   type?: 'single' | 'multiple';
@@ -27,13 +27,7 @@ const props = withDefaults(defineProps<{
   collapsible: true,
 });
 
-const slots = useSlots();
-const renderCount = ref(0);
-onBeforeUpdate(() => renderCount.value++);
-const items = computed(() => {
-  void renderCount.value;
-  return extractSlotItems(slots.default);
-});
+const items = useSlotItems();
 
 function itemValue(item: MdcSlotItem) {
   return typeof item.props.value === 'string' ? item.props.value : item.value;

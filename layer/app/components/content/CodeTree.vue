@@ -73,7 +73,7 @@
 <script setup lang="ts">
 import type { CodeTreeEntry } from '../../composables/useCodeTreeState';
 import { TreeItem, TreeRoot } from 'reka-ui';
-import { extractSlotItems, renderSlotItem } from '../../utils/mdcSlots';
+import { renderSlotItem } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   /** Path of the file shown first. */
@@ -87,16 +87,11 @@ const props = withDefaults(defineProps<{
   height: 400,
 });
 
-const slots = useSlots();
 const { t } = useShadcnDocsI18n();
 const { getFileIcon } = useFileIcon();
 
-const renderCount = ref(0);
-onBeforeUpdate(() => renderCount.value++);
-const items = computed(() => {
-  void renderCount.value;
-  return extractSlotItems(slots.default).filter(item => item.isCode && item.filename);
-});
+const slotItems = useSlotItems();
+const items = computed(() => slotItems.value.filter(item => item.isCode && item.filename));
 
 const state = useCodeTreeState(
   () => items.value.map(item => item.filename!),

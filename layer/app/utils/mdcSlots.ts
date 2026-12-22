@@ -1,5 +1,5 @@
-import type { MaybeRefOrGetter, Slot, VNode, VNodeArrayChildren } from 'vue';
-import { camelize, cloneVNode, Comment, computed, Fragment, isVNode, onMounted, ref, Text, toValue } from 'vue';
+import type { Slot, VNode, VNodeArrayChildren } from 'vue';
+import { camelize, cloneVNode, Comment, Fragment, isVNode, Text } from 'vue';
 
 /**
  * Slot introspection for MDC container components (Tabs, CodeGroup, CodeTree).
@@ -175,47 +175,6 @@ export function warnDeprecated(id: string, message: string) {
   }
   warned.add(id);
   console.warn(`[shadcn-docs] ${message}`);
-}
-
-const SYNC_COOKIE = 'shadcn-docs-tabs';
-
-/**
- * A tab selection shared by every container with the same `sync` scope.
- * State lives in `useState` (SSR-consistent) and persists in a cookie, so
- * a server render already shows the stored tab. Static builds have no
- * request cookie; the stored value is then applied after mount.
- */
-export function useSyncedTab(scope: MaybeRefOrGetter<string | undefined>) {
-  const local = ref<string>();
-  const cookie = useCookie<Record<string, string> | null>(SYNC_COOKIE, {
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: 'lax',
-  });
-  const state = useState<Record<string, string>>(SYNC_COOKIE, () => ({ ...cookie.value }));
-
-  onMounted(() => {
-    const key = toValue(scope);
-    const stored = key ? cookie.value?.[key] : undefined;
-    if (key && stored && state.value[key] !== stored) {
-      state.value = { ...state.value, [key]: stored };
-    }
-  });
-
-  return computed<string | undefined>({
-    get: () => {
-      const key = toValue(scope);
-      return key ? state.value[key] : local.value;
-    },
-    set: (value) => {
-      const key = toValue(scope);
-      if (!key || value === undefined) {
-        local.value = value;
-        return;
-      }
-      state.value = { ...state.value, [key]: value };
-      cookie.value = { ...cookie.value, [key]: value };
-    },
-  });
 }
 
 export type ProseColor = 'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error';

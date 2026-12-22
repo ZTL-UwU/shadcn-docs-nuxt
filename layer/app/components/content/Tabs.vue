@@ -1,6 +1,6 @@
 <template>
   <UiTabs
-    v-model="active"
+    :model-value="active"
     data-slot="prose-tabs"
     :data-variant="variant"
     :class="cn(
@@ -8,6 +8,7 @@
       variant === 'card' ? 'gap-0 overflow-hidden rounded-xl border border-border' : 'gap-3',
       props.class,
     )"
+    @update:model-value="select(String($event))"
   >
     <LazyDocsTabsCombobox
       v-if="variant === 'combobox'"
@@ -17,7 +18,7 @@
       :disable-search="disableSearch"
       :search-placeholder="searchPlaceholder"
       :search-empty="searchEmpty"
-      @select="active = $event"
+      @select="select"
     />
 
     <div
@@ -63,7 +64,7 @@
 import type { HTMLAttributes } from 'vue';
 import type { MdcSlotItem } from '../../utils/mdcSlots';
 import { cn } from '../../lib/utils';
-import { extractSlotItems, getVNodeTag, renderSlotItem, useSyncedTab, warnDeprecated } from '../../utils/mdcSlots';
+import { getVNodeTag, renderSlotItem, warnDeprecated } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   /** Index or label of the tab opened first. */
@@ -84,13 +85,9 @@ const props = withDefaults(defineProps<{
   padded: true,
 });
 
-const slots = useSlots();
-
-const renderCount = ref(0);
-onBeforeUpdate(() => renderCount.value++);
+const slotItems = useSlotItems();
 const items = computed(() => {
-  void renderCount.value;
-  const list = extractSlotItems(slots.default);
+  const list = slotItems.value;
   if (list.some(item => !item.isCode && 'label' in item.props && !isTabsItem(item))) {
     warnDeprecated('tabs-div-label', '`::div{label}` inside `::tabs` is deprecated. Use `::tabs-item{label icon}` instead.');
   }
@@ -103,34 +100,17 @@ function isTabsItem(item: MdcSlotItem) {
 }
 
 const variant = computed(() => props.variant);
-const synced = useSyncedTab(() => props.sync);
-const selected = ref<string>();
-
-const active = computed<string | undefined>({
-  get: () => {
-    const list = items.value;
-    const syncedItem = props.sync && synced.value ? list.find(item => item.label === synced.value) : undefined;
-    if (syncedItem) {
-      return syncedItem.value;
-    }
-    if (selected.value && list.some(item => item.value === selected.value)) {
-      return selected.value;
-    }
-    const fallback = list.find(item => item.value === props.defaultValue || item.label === props.defaultValue);
-    return fallback?.value ?? list[0]?.value;
-  },
-  set: (value) => {
-    selected.value = value;
-    if (props.sync) {
-      synced.value = items.value.find(item => item.value === value)?.label;
-    }
-    if (props.hash && import.meta.client) {
-      nextTick(() => document.getElementById(props.hash!)?.scrollIntoView({ block: 'start' }));
-    }
-  },
+const { active, activeItem } = useTabSelection(items, {
+  defaultValue: () => props.defaultValue,
+  sync: () => props.sync,
 });
 
-const activeItem = computed(() => items.value.find(item => item.value === active.value));
+function select(value: string) {
+  active.value = value;
+  if (props.hash) {
+    nextTick(() => document.getElementById(props.hash!)?.scrollIntoView({ block: 'start' }));
+  }
+}
 
 function panelClass(item: MdcSlotItem) {
   const flow = '[&>*:first-child]:mt-0! [&>*:last-child]:mb-0!';
