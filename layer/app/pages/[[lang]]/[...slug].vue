@@ -75,7 +75,6 @@
 <script setup lang="ts">
 import type { Collections, ContentNavigationItem } from '@nuxt/content';
 import type { DocsPageBase } from '../../types';
-import { kebabCase } from 'scule';
 import { withoutTrailingSlash } from 'ufo';
 import { findPageBreadcrumbs } from '../../utils/navigation';
 import { cachedServerQuery } from '../../utils/serverCache';
@@ -109,7 +108,7 @@ watch(() => route.path, (path) => {
 
 const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
-    () => `docs:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
+    () => `docs:${collectionName.value}:${normalizedPath.value}`,
     () => {
       const targetCollection = collectionName.value as keyof Collections;
       const targetPath = normalizedPath.value;
@@ -122,7 +121,7 @@ const [{ data: page }, { data: surround }] = await Promise.all([
     { watch: [normalizedPath, collectionName] },
   ),
   useAsyncData(
-    () => `docs-surround:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
+    () => `docs-surround:${collectionName.value}:${normalizedPath.value}`,
     () => {
       const targetCollection = collectionName.value;
       const targetPath = normalizedPath.value;

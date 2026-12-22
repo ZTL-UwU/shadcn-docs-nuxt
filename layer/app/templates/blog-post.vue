@@ -57,7 +57,6 @@
 <script setup lang="ts">
 import type { Collections, PageCollections } from '@nuxt/content';
 import type { BlogPost } from '../types';
-import { kebabCase } from 'scule';
 import { withoutTrailingSlash } from 'ufo';
 import { getLocaleKey } from '../../utils/locale';
 
@@ -77,14 +76,14 @@ const collectionName = computed(() =>
 
 const [{ data: post }, { data: surround }] = await Promise.all([
   useAsyncData(
-    () => `blog-post:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
+    () => `blog-post:${collectionName.value}:${normalizedPath.value}`,
     () => queryCollection(collectionName.value)
       .path(normalizedPath.value)
       .first() as Promise<BlogPost | null>,
     { watch: [normalizedPath, collectionName] },
   ),
   useAsyncData(
-    () => `blog-surround:${collectionName.value}:${kebabCase(normalizedPath.value)}`,
+    () => `blog-surround:${collectionName.value}:${normalizedPath.value}`,
     () => queryCollectionItemSurroundings(collectionName.value, normalizedPath.value, {
       fields: ['date' as never],
     })
