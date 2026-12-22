@@ -11,8 +11,6 @@ const cwd = resolve(options.rootDir, 'content');
 const i18n = resolveI18nOptions(options);
 
 const hasLandingPage = landingPageExists(options.rootDir);
-const hasDocsFolder = docsFolderExists(options.rootDir);
-const hasBlogFolder = blogFolderExists(options.rootDir);
 
 const seoSchema = z.object({
   title: z.string().optional(),
@@ -106,91 +104,56 @@ function createBlogSchema() {
   });
 }
 
+/** One set of collections per locale, or a single unsuffixed set without i18n. */
+const contentRoots = i18n.enabled
+  ? i18n.codes.map(code => ({
+      suffix: `_${getLocaleKey(code)}`,
+      dir: findLocaleFolder(options.rootDir, code) || code,
+      prefix: localeUsesPrefix(code, i18n.defaultLocale, i18n.strategy) ? `/${code}` : '',
+    }))
+  : [{ suffix: '', dir: '', prefix: '' }];
+
 const collections: Record<string, DefinedCollection> = {};
 
-if (i18n.enabled) {
-  for (const code of i18n.codes) {
-    const collectionKey = getLocaleKey(code);
-    const dir = findLocaleFolder(options.rootDir, code) || code;
-    const hasLocaleDocs = docsFolderExists(options.rootDir, dir);
-    const hasLocaleBlog = blogFolderExists(options.rootDir, dir);
+for (const { suffix, dir, prefix } of contentRoots) {
+  const hasDocsFolder = docsFolderExists(options.rootDir, dir);
+  const hasBlogFolder = blogFolderExists(options.rootDir, dir);
+  const base = dir ? `${dir}/` : '';
 
-    const prefixed = localeUsesPrefix(code, i18n.defaultLocale, i18n.strategy);
-    const localePrefix = prefixed ? `/${code}` : '';
-
-    if (!hasLandingPage) {
-      collections[`landing_${collectionKey}`] = defineCollection({
-        type: 'page',
-        source: {
-          cwd: resolve(cwd, dir),
-          include: 'index.md',
-          prefix: localePrefix || '/',
-        },
-        schema: createLandingSchema(),
-      });
-    }
-
-    collections[`docs_${collectionKey}`] = defineCollection({
-      type: 'page',
-      source: {
-        cwd,
-        // Use `**` (not `**/*`) so `.navigation.yml` files are always included
-        include: hasLocaleDocs ? `${dir}/docs/**` : `${dir}/**`,
-        prefix: hasLocaleDocs ? `${localePrefix}/docs` : (localePrefix || '/'),
-        exclude: [
-          `${dir}/index.md`,
-          ...(hasLocaleBlog ? [`${dir}/blog/**`] : []),
-        ],
-      },
-      schema: createDocsSchema(),
-    });
-
-    if (hasLocaleBlog) {
-      collections[`blog_${collectionKey}`] = defineCollection({
-        type: 'page',
-        source: {
-          cwd,
-          include: `${dir}/blog/**`,
-          prefix: `${localePrefix}/blog`,
-        },
-        schema: createBlogSchema(),
-      });
-    }
-  }
-} else {
   if (!hasLandingPage) {
-    collections.landing = defineCollection({
+    collections[`landing${suffix}`] = defineCollection({
       type: 'page',
       source: {
-        cwd,
+        cwd: resolve(cwd, dir),
         include: 'index.md',
-        prefix: '/',
+        prefix: prefix || '/',
       },
       schema: createLandingSchema(),
     });
   }
 
-  collections.docs = defineCollection({
+  collections[`docs${suffix}`] = defineCollection({
     type: 'page',
     source: {
       cwd,
-      include: hasDocsFolder ? 'docs/**' : '**',
-      prefix: hasDocsFolder ? '/docs' : '/',
+      // Use `**` (not `**/*`) so `.navigation.yml` files are always included
+      include: hasDocsFolder ? `${base}docs/**` : `${base}**`,
+      prefix: hasDocsFolder ? `${prefix}/docs` : (prefix || '/'),
       exclude: [
-        'index.md',
-        ...(hasBlogFolder ? ['blog/**'] : []),
+        `${base}index.md`,
+        ...(hasBlogFolder ? [`${base}blog/**`] : []),
       ],
     },
     schema: createDocsSchema(),
   });
 
   if (hasBlogFolder) {
-    collections.blog = defineCollection({
+    collections[`blog${suffix}`] = defineCollection({
       type: 'page',
       source: {
         cwd,
-        include: 'blog/**',
-        prefix: '/blog',
+        include: `${base}blog/**`,
+        prefix: `${prefix}/blog`,
       },
       schema: createBlogSchema(),
     });
