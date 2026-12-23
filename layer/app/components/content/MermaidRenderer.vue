@@ -10,7 +10,7 @@
       ref="output"
       role="img"
       :aria-label="t('mermaid.label')"
-      class="flex justify-center overflow-x-auto p-4 [&_svg]:h-auto [&_svg]:max-w-full"
+      class="overflow-x-auto p-4 [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto"
     />
 
     <template v-if="state !== 'rendered'">
@@ -48,6 +48,8 @@ type MermaidApi = typeof import('mermaid').default;
 
 // Shared across instances: the library is fetched once, and only when a diagram scrolls into view.
 let mermaidPromise: Promise<MermaidApi> | undefined;
+// Mermaid holds global theme config across `initialize`/`render`, so serialize renders.
+let renderQueue: Promise<void> = Promise.resolve();
 function loadMermaid(): Promise<MermaidApi> {
   if (!import.meta.client) {
     return Promise.reject(new Error('Mermaid only runs on the client.'));
@@ -161,6 +163,58 @@ function readThemeVariables(): MermaidConfig['themeVariables'] {
   };
 }
 
+/** Relative luminance (0..1) of an `rgb(r, g, b)` or `#rrggbb` string. */
+function colorLuminance(color: string): number | undefined {
+  let r: number;
+  let g: number;
+  let b: number;
+  const rgb = color.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+  if (rgb) {
+    r = Number(rgb[1]) / 255;
+    g = Number(rgb[2]) / 255;
+    b = Number(rgb[3]) / 255;
+  } else {
+    const hex = color.match(/^#([0-9a-f]{6})$/i);
+    if (!hex) {
+      return undefined;
+    }
+    const n = Number.parseInt(hex[1]!, 16);
+    r = ((n >> 16) & 255) / 255;
+    g = ((n >> 8) & 255) / 255;
+    b = (n & 255) / 255;
+  }
+  const linear = (c: number) => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+/**
+ * Keeps wide diagrams readable on narrow screens (scrolls instead of shrinking
+ * past 55% scale) and ensures pie slice percentage labels contrast with each slice.
+ */
+function enhanceSvg(container: HTMLElement) {
+  const svg = container.querySelector('svg');
+  if (!svg) {
+    return;
+  }
+  const viewBox = svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number);
+  const vbWidth = viewBox && viewBox.length === 4 ? viewBox[2] : undefined;
+  if (vbWidth && Number.isFinite(vbWidth) && vbWidth > 0) {
+    svg.style.minWidth = `${Math.round(vbWidth * 0.55)}px`;
+  }
+
+  const slices = svg.querySelectorAll<SVGElement>('.pieCircle');
+  const labels = svg.querySelectorAll<SVGElement>('text.slice');
+  if (slices.length && slices.length === labels.length) {
+    slices.forEach((slice, index) => {
+      const fill = getComputedStyle(slice).fill || slice.getAttribute('fill') || '';
+      const lum = colorLuminance(fill);
+      if (lum !== undefined) {
+        labels[index]!.style.fill = lum > 0.35 ? '#09090b' : '#fafafa';
+      }
+    });
+  }
+}
+
 async function render() {
   if (!source.value) {
     return;
@@ -172,39 +226,55 @@ async function render() {
     state.value = 'loading';
   }
 
-  try {
-    const mermaid = await loadMermaid();
-    mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: 'strict',
-      theme: 'base',
-      themeVariables: readThemeVariables(),
-      // Flat shapes, like the rest of the shadcn surfaces.
-      themeCSS: '.node rect, .node polygon, .node circle, .node path, rect.actor { filter: none !important; }',
-    });
-    const { svg } = await mermaid.render(id, source.value);
-    // A newer render (theme change, new code) superseded this one.
-    if (current !== renderCount || !output.value) {
-      return;
-    }
-    output.value.innerHTML = svg;
-    state.value = 'rendered';
-  } catch (cause) {
+  const task = renderQueue.then(async () => {
     if (current !== renderCount) {
       return;
     }
-    error.value = cause instanceof Error ? cause.message : String(cause);
-    state.value = 'error';
-  } finally {
-    // Mermaid leaves its scratch nodes in `<body>` when parsing fails. The rendered SVG
-    // carries the same id, so only nodes outside this diagram are removed.
-    for (const scratchId of [id, `d${id}`]) {
-      const node = document.getElementById(scratchId);
-      if (node && !root.value?.contains(node)) {
-        node.remove();
+    try {
+      const mermaid = await loadMermaid();
+      if (current !== renderCount) {
+        return;
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        suppressErrorRendering: true,
+        theme: 'base',
+        themeVariables: readThemeVariables(),
+        // Flat shapes, like the rest of the shadcn surfaces.
+        themeCSS: '.node rect, .node polygon, .node circle, .node path, rect.actor { filter: none !important; }',
+      });
+      const { svg } = await mermaid.render(id, source.value);
+      // A newer render (theme change, new code) superseded this one.
+      if (current !== renderCount || !output.value) {
+        return;
+      }
+      output.value.innerHTML = svg;
+      state.value = 'rendered';
+      await nextTick();
+      if (current === renderCount && output.value) {
+        enhanceSvg(output.value);
+      }
+    } catch (cause) {
+      if (current !== renderCount) {
+        return;
+      }
+      error.value = cause instanceof Error ? cause.message : String(cause);
+      state.value = 'error';
+    } finally {
+      // Mermaid leaves its scratch nodes in `<body>` when parsing fails. The rendered SVG
+      // carries the same id, so only nodes outside this diagram are removed.
+      for (const scratchId of [id, `d${id}`]) {
+        const node = document.getElementById(scratchId);
+        if (node && !root.value?.contains(node)) {
+          node.remove();
+        }
       }
     }
-  }
+  });
+
+  renderQueue = task.catch(() => {});
+  await task;
 }
 
 let visibilityObserver: IntersectionObserver | undefined;
