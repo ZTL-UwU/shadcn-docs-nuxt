@@ -124,7 +124,8 @@ export default defineAppConfig({
     breadcrumb: true,
     imageZoom: true,
     codeCopyToast: false,
-    pm: ['npm', 'pnpm', 'bun', 'yarn'] as PackageManager[],
+    // Unset shows all of them. Nuxt concatenates arrays, so a default list could not be shortened.
+    pm: undefined as PackageManager[] | undefined,
     codeIcon: {
       'package.json': 'vscode-icons:file-type-node',
       'tsconfig.json': 'vscode-icons:file-type-tsconfig',
