@@ -3,7 +3,8 @@ export default defineNuxtConfig({
 
   site: {
     name: 'My Docs',
-    url: 'https://example.com',
+    // Your domain. Vercel, Netlify and Cloudflare Pages fill it in for you.
+    // url: 'https://docs.example.com',
   },
 
   i18n: {

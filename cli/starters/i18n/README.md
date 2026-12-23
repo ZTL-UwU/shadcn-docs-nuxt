@@ -32,7 +32,7 @@ npm run typecheck
 
 The starter ships with placeholders. Replace them with your own values:
 
-- `site.url` in `nuxt.config.ts` (`https://example.com`): used for canonical links, the sitemap and OG image URLs.
+- `site.url` in `nuxt.config.ts`: your domain, used for canonical links, the sitemap and OG image URLs.
 - `your-org/your-docs` in `app/app.config.ts` (`socials`, `github`, `footer.links`): used for social links and "Edit this page".
 
 ## Editing content
