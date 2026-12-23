@@ -2,6 +2,7 @@ import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
 import { isStaticBuild } from './utils/build';
+import { join } from 'pathe';
 import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, resolveI18nOptions } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
@@ -36,11 +37,11 @@ export default defineNuxtConfig({
       }
       nuxt.hook('modules:done', () => {
         extendViteConfig((config) => {
-          const include = config.optimizeDeps?.include;
-          if (!include) {
-            return;
-          }
-          config.optimizeDeps!.include = include.map(id => /^@nuxt(?:js)?\/(?:content|mdc) > /.test(id) ? `shadcn-docs-nuxt > ${id}` : id);
+          config.optimizeDeps ||= {};
+          // Vite's scan misses this generated file, so it found the Shiki languages and themes
+          // on the first page load and told every new user to pre-bundle them.
+          config.optimizeDeps.entries = [config.optimizeDeps.entries ?? [], join(nuxt.options.buildDir, 'mdc-highlighter.mjs')].flat();
+          config.optimizeDeps.include = config.optimizeDeps.include?.map(id => /^@nuxt(?:js)?\/(?:content|mdc) > /.test(id) ? `shadcn-docs-nuxt > ${id}` : id);
         });
       });
     },
