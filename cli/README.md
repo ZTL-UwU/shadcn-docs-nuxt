@@ -1,4 +1,4 @@
-# create-shadcn-docs
+# create-shadcn-docs-nuxt
 
 Scaffold a new [shadcn-docs-nuxt](https://shadcn-docs-nuxt.vercel.app/) documentation site in seconds.
 
@@ -6,22 +6,22 @@ Scaffold a new [shadcn-docs-nuxt](https://shadcn-docs-nuxt.vercel.app/) document
 
 ```bash
 # Interactive setup
-npx create-shadcn-docs
+npx create-shadcn-docs-nuxt
 
 # Specify directory and template
-npx create-shadcn-docs my-docs --template default
-npx create-shadcn-docs my-docs --template i18n
+npx create-shadcn-docs-nuxt my-docs --template default
+npx create-shadcn-docs-nuxt my-docs --template i18n
 ```
 
 Also works with `npm create`, `pnpm create`, `yarn create` and `bun create`:
 
 ```bash
 # npm needs `--` before the options
-npm create shadcn-docs@latest my-docs -- --template i18n
+npm create shadcn-docs-nuxt@latest my-docs -- --template i18n
 
-pnpm create shadcn-docs my-docs --template i18n
-yarn create shadcn-docs my-docs --template i18n
-bun create shadcn-docs my-docs --template i18n
+pnpm create shadcn-docs-nuxt my-docs --template i18n
+yarn create shadcn-docs-nuxt my-docs --template i18n
+bun create shadcn-docs-nuxt my-docs --template i18n
 ```
 
 ## Options

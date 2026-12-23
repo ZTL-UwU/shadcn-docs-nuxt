@@ -190,7 +190,7 @@ const YARNRC_YML = 'nodeLinker: node-modules\n';
 
 const main = defineCommand({
   meta: {
-    name: 'create-shadcn-docs',
+    name: 'create-shadcn-docs-nuxt',
     version: CLI_PKG.version,
     description: 'Scaffold a new shadcn-docs-nuxt documentation site.',
   },
@@ -235,7 +235,7 @@ const main = defineCommand({
 
     const interactive = !args.yes && isInteractive();
 
-    consola.start(`create-shadcn-docs v${CLI_PKG.version}`);
+    consola.start(`create-shadcn-docs-nuxt v${CLI_PKG.version}`);
 
     let dir = args.dir;
     if (!dir) {

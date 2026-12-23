@@ -19,7 +19,7 @@
 Scaffold a new project with the official starter CLI:
 
 ```bash
-npx create-shadcn-docs my-docs
+npx create-shadcn-docs-nuxt my-docs
 cd my-docs
 npm run dev
 ```
@@ -27,7 +27,7 @@ npm run dev
 Use `--template i18n` for a multilingual starter (`en` + `zh-cn`):
 
 ```bash
-npx create-shadcn-docs my-docs --template i18n
+npx create-shadcn-docs-nuxt my-docs --template i18n
 ```
 
 See the full [documentation](https://shadcn-docs-nuxt.vercel.app/) and the [v1 â†’ v2 upgrade guide](https://shadcn-docs-nuxt.vercel.app/getting-started/upgrade/v2).
@@ -37,7 +37,7 @@ See the full [documentation](https://shadcn-docs-nuxt.vercel.app/) and the [v1 â
 | Directory | Package | Description |
 | --- | --- | --- |
 | [`layer/`](./layer) | [`shadcn-docs-nuxt`](./layer/README.md) | The Nuxt layer published to npm |
-| [`cli/`](./cli) | [`create-shadcn-docs`](./cli/README.md) | Interactive project scaffolder with `default` and `i18n` starters |
+| [`cli/`](./cli) | [`create-shadcn-docs-nuxt`](./cli/README.md) | Interactive project scaffolder with `default` and `i18n` starters |
 | [`docs/`](./docs) | private | Official documentation site (`en` + `zh-cn`) |
 | [`playground/`](./playground) | private | Single-locale consumer and component kitchen sink |
 

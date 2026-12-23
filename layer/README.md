@@ -10,7 +10,7 @@ Documentation Nuxt 4 layer built on **Nuxt Content v3**, **shadcn-vue**, **Reka 
 Create a new project with the starter CLI:
 
 ```bash
-npx create-shadcn-docs my-docs
+npx create-shadcn-docs-nuxt my-docs
 ```
 
 Or extend the layer in an existing Nuxt 4 app:

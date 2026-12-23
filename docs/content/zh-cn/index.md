@@ -28,7 +28,7 @@ actions:
 精美设计的 Nuxt Content 模板, 基于 shadcn-vue 构建. :br 可定制, 兼容, 开源.
 
 #default
-:code-button{code="npx create-shadcn-docs my-docs" icon="lucide:terminal"}
+:code-button{code="npx create-shadcn-docs-nuxt my-docs" icon="lucide:terminal"}
 ::
 
 ::showcase-docs-page
@@ -43,7 +43,7 @@ toc:
 ---
   ::steps
   ### 创建项目
-  :pm-x{command="create-shadcn-docs my-docs"}
+  :pm-x{command="create-shadcn-docs-nuxt my-docs"}
 
   ### 编写页面
   在 `content/` 中添加 Markdown 文件, 并直接在其中使用组件.

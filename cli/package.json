@@ -1,5 +1,5 @@
 {
-  "name": "create-shadcn-docs",
+  "name": "create-shadcn-docs-nuxt",
   "type": "module",
   "version": "2.0.0-beta.0",
   "description": "Create a new shadcn-docs-nuxt documentation site.",
@@ -14,7 +14,7 @@
   "bugs": "https://github.com/ZTL-UwU/shadcn-docs-nuxt/issues",
   "keywords": [
     "shadcn-docs-nuxt",
-    "create-shadcn-docs",
+    "create-shadcn-docs-nuxt",
     "nuxt",
     "nuxt-content",
     "shadcn-vue",
@@ -23,7 +23,7 @@
     "cli"
   ],
   "bin": {
-    "create-shadcn-docs": "./bin/create-shadcn-docs.mjs"
+    "create-shadcn-docs-nuxt": "./bin/create-shadcn-docs-nuxt.mjs"
   },
   "files": [
     "LICENSE",

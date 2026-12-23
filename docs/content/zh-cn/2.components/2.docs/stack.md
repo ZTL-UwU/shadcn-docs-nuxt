@@ -25,7 +25,7 @@ badges:
 
   ## Using the starter template
   ```
-  :pm-x{command="create-shadcn-docs my-docs"}
+  :pm-x{command="create-shadcn-docs-nuxt my-docs"}
   :read-more{title="Installation" to="/getting-started/installation"}
   ::card
   ---
@@ -51,7 +51,7 @@ badges:
 
     ## Using the starter template
     ```
-    :pm-x{command="create-shadcn-docs my-docs"}
+    :pm-x{command="create-shadcn-docs-nuxt my-docs"}
     :read-more{title="Installation" to="/getting-started/installation"}
     ::card
     ---

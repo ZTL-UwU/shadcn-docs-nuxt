@@ -98,5 +98,5 @@ jobs:
       - name: Scaffold and build default starter
         run: |
           TARBALL=$(ls /tmp/shadcn-docs-pack/shadcn-docs-nuxt-*.tgz)
-          SHADCN_DOCS_LAYER_SPEC="file:${TARBALL}" node cli/bin/create-shadcn-docs.mjs /tmp/shadcn-docs-smoke --template default --pm pnpm --no-git --yes
+          SHADCN_DOCS_LAYER_SPEC="file:${TARBALL}" node cli/bin/create-shadcn-docs-nuxt.mjs /tmp/shadcn-docs-smoke --template default --pm pnpm --no-git --yes
           pnpm --dir /tmp/shadcn-docs-smoke build

@@ -28,7 +28,7 @@ Effortless and Beautiful :br Docs Template.
 Beautifully designed Nuxt Content template built with shadcn-vue. :br Customizable. Compatible. Open Source.
 
 #default
-:code-button{code="npx create-shadcn-docs my-docs" icon="lucide:terminal"}
+:code-button{code="npx create-shadcn-docs-nuxt my-docs" icon="lucide:terminal"}
 ::
 
 ::showcase-docs-page
@@ -43,7 +43,7 @@ toc:
 ---
   ::steps
   ### Create a project
-  :pm-x{command="create-shadcn-docs my-docs"}
+  :pm-x{command="create-shadcn-docs-nuxt my-docs"}
 
   ### Write a page
   Add Markdown files to `content/` and use components right inside them.

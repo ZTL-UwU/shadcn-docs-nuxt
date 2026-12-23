@@ -15,13 +15,13 @@ badges:
     ### Get Starter Template
     ::code-group
       ```bash [npm]
-      npx create-shadcn-docs my-docs
+      npx create-shadcn-docs-nuxt my-docs
       ```
       ```bash [pnpm]
-      pnpm create shadcn-docs my-docs
+      pnpm create shadcn-docs-nuxt my-docs
       ```
       ```bash [bun]
-      bun create shadcn-docs my-docs
+      bun create shadcn-docs-nuxt my-docs
       ```
     ::
     ::note
@@ -59,13 +59,13 @@ badges:
     ### Get Starter Template
     ::code-group
       ```bash [npm]
-      npx create-shadcn-docs my-docs
+      npx create-shadcn-docs-nuxt my-docs
       ```
       ```bash [pnpm]
-      pnpm create shadcn-docs my-docs
+      pnpm create shadcn-docs-nuxt my-docs
       ```
       ```bash [bun]
-      bun create shadcn-docs my-docs
+      bun create shadcn-docs-nuxt my-docs
       ```
     ::
     ::note
