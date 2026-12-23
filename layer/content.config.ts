@@ -124,8 +124,10 @@ for (const { suffix, dir, prefix } of contentRoots) {
     collections[`landing${suffix}`] = defineCollection({
       type: 'page',
       source: {
-        cwd: resolve(cwd, dir),
-        include: 'index.md',
+        cwd,
+        // Nuxt Studio maps files through `include` alone, so the locale folder has to be
+        // part of it. The `*` makes Content strip that folder from the page path.
+        include: base ? `${base}*(index).md` : 'index.md',
         prefix: prefix || '/',
       },
       schema: createLandingSchema(),
