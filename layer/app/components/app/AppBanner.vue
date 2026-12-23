@@ -34,6 +34,8 @@ const content = computed(() => {
   return value[locale.value] ?? Object.values(value)[0] ?? '';
 });
 
+const COOKIE_NAME = 'shadcn-docs:banner';
+
 /** FNV-1a, so a new announcement gets a new key and shows again after a dismissal. */
 function hashContent(value: string): string {
   let hash = 0x811C9DC5;
@@ -44,12 +46,21 @@ function hashContent(value: string): string {
   return (hash >>> 0).toString(36);
 }
 
-const contentKey = computed(() => hashContent(`${content.value}|${banner.value?.to ?? ''}`));
+// Every translation shares one key, so closing the banner in one language closes it in all of them.
+const contentKey = computed(() => hashContent(JSON.stringify([banner.value?.content, banner.value?.to ?? ''])));
 
-const dismissed = useCookie<string | null | undefined>('shadcn-docs:banner', {
+const cookie = useCookie<string | null | undefined>(COOKIE_NAME, {
   path: '/',
   sameSite: 'lax',
   maxAge: 60 * 60 * 24 * 365,
+});
+
+// Prerendered pages are built without the visitor's cookie. Hydrate with what the server
+// knew (from the payload), and read the cookie once mounted. Until then `[data-banner]`,
+// set by the inline script below, hides a dismissed banner.
+const dismissed = useState('shadcn-docs:banner-dismissed', () => cookie.value ?? null);
+onMounted(() => {
+  dismissed.value = cookie.value ?? null;
 });
 
 const visible = computed(() =>
@@ -59,14 +70,25 @@ const visible = computed(() =>
 );
 
 function dismiss() {
+  cookie.value = contentKey.value;
   dismissed.value = contentKey.value;
+}
+
+if (import.meta.server) {
+  useHead({
+    script: [{
+      key: 'shadcn-docs-banner',
+      tagPosition: 'head',
+      innerHTML: `(function(){try{var m=document.cookie.match(/(?:^|; )(?:${COOKIE_NAME}|${encodeURIComponent(COOKIE_NAME)})=([^;]*)/);if(m)document.documentElement.setAttribute('data-banner',decodeURIComponent(m[1]))}catch(e){}})()`,
+    }],
+  });
 }
 
 // Sticky chrome below the banner offsets itself by `--banner-height`. `html:root` outranks
 // the `:root` default in the layer stylesheet, whichever order the two end up in.
 useHead({
   style: computed(() => visible.value
-    ? [{ key: 'shadcn-docs-banner', textContent: `html:root{--banner-height:${BANNER_HEIGHT}}` }]
+    ? [{ key: 'shadcn-docs-banner', textContent: `html:root:not([data-banner="${contentKey.value}"]){--banner-height:${BANNER_HEIGHT}}[data-banner="${contentKey.value}"] [data-slot=app-banner]{display:none}` }]
     : []),
 });
 </script>
