@@ -8,7 +8,8 @@
       :to="to ?? href"
       :target="resolvedTarget"
       data-slot="button-link"
-      class="my-1 align-middle no-underline has-[+[data-slot=button-link]]:me-2 in-data-[slot=hero-actions]:m-0!"
+      class="align-middle no-underline"
+      :class="spacing"
     >
       <Icon
         v-if="leftIcon ?? icon"
@@ -48,6 +49,9 @@ const props = withDefaults(defineProps<{
   variant: 'default',
   size: 'default',
 });
+
+// `&&&` outranks containers that trim the margin of their first and last child. With unequal margins, `align-middle` would put neighbouring buttons at different heights.
+const spacing = 'not-in-data-[slot=hero-actions]:[&&&]:my-1! not-in-data-[slot=hero-actions]:has-[+[data-slot=button-link]]:me-2';
 
 const resolvedTarget = computed(() => props.target ?? (props.blank ? '_blank' : undefined));
 </script>
