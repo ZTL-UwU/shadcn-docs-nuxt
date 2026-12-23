@@ -4,6 +4,7 @@
       side="left"
       class="w-[85%] gap-0 p-0 sm:max-w-xs"
       @close-auto-focus="onCloseAutoFocus"
+      @click="onContentClick"
     >
       <UiSheetHeader class="h-(--header-height) flex-row items-center border-b px-4 py-0">
         <UiSheetTitle as-child>
@@ -36,6 +37,11 @@
 
         <DocsNavigation :items="subNavigationMode ? sidebarNavigation : (navigation ?? [])" />
       </div>
+
+      <!-- The header has no room for these below `sm`. -->
+      <div class="flex shrink-0 flex-wrap items-center gap-0.5 border-t px-3 py-2 empty:hidden sm:hidden">
+        <AppHeaderLinks />
+      </div>
     </UiSheetContent>
   </UiSheet>
 </template>
@@ -54,6 +60,13 @@ const { subNavigationMode, sections, sidebarNavigation } = useSubNavigation();
 
 const navItems = computed(() => appConfig.header?.nav ?? []);
 const searchInAside = computed(() => appConfig.search?.enable !== false && !!appConfig.search?.inAside);
+
+// A link to the current page does not change the route, so the click itself closes the menu.
+function onContentClick(event: MouseEvent) {
+  if ((event.target as HTMLElement).closest('a[href]')) {
+    open.value = false;
+  }
+}
 
 // The sheet has no trigger of its own, so focus goes back to the header toggle.
 function onCloseAutoFocus(event: Event) {
