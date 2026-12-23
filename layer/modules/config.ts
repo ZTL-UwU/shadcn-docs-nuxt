@@ -18,6 +18,7 @@ interface ShadcnDocsMcpOptions {
   route?: string;
   enabled?: boolean;
   name?: string;
+  version?: string;
   browserRedirect?: string;
 }
 interface RegisterI18nModuleOptions {
@@ -27,9 +28,10 @@ interface RegisterI18nModuleOptions {
 
 function isStaticBuild(nuxt: Nuxt): boolean {
   const preset = process.env.NITRO_PRESET || process.env.SERVER_PRESET || nuxt.options.nitro.preset;
+  const isGenerate = (nuxt.options as { _generate?: boolean })._generate === true;
   return !nuxt.options.dev
     && !nuxt.options._prepare
-    && (!!nuxt.options.nitro.static || /^(?:static|(?:github|gitlab)[-_]pages)$/.test(String(preset)));
+    && (!!nuxt.options.nitro.static || isGenerate || /^(?:static|(?:github|gitlab)[-_]pages)$/.test(String(preset)));
 }
 
 export default defineNuxtModule({
@@ -42,8 +44,10 @@ export default defineNuxtModule({
     const dir = nuxt.options.rootDir;
     const isLayerStandalone = dir === layerRoot;
 
+    const staticBuild = isStaticBuild(nuxt);
+
     let url = resolveSiteURL(nuxt.options.site);
-    if (!url && !isLayerStandalone && isStaticBuild(nuxt)) {
+    if (!url && !isLayerStandalone && staticBuild) {
       // The sitemap cannot be prerendered without a URL and would fail the whole build.
       url = 'http://localhost:3000';
       log.warn(`No site URL found, so links in the sitemap, OG images and \`llms.txt\` point to ${url}. Set \`site.url\` in nuxt.config.ts or NUXT_SITE_URL before you deploy.`);
@@ -52,10 +56,22 @@ export default defineNuxtModule({
     const gitInfo = await getLocalGitInfo(dir) || getGitEnv();
     const siteName = (typeof nuxt.options.site === 'object' && nuxt.options.site?.name) || meta.name || gitInfo?.name || '';
     const resolvedDomain = url || (isLayerStandalone ? 'https://shadcn-docs-nuxt.vercel.app' : undefined);
+    const rawBaseURL = nuxt.options.app?.baseURL || '/';
+    const normalizedBaseURL = rawBaseURL === '/' ? '' : withoutTrailingSlash(rawBaseURL);
+
+    // Nuxt SEO modules (`@nuxtjs/sitemap`, `nuxt-og-image`, `nuxt-agent-discovery`)
+    // append `app.baseURL` to `site.url` automatically. Strip a matching trailing
+    // subpath from `site.url` so configuring both `site.url: 'https://host/docs'`
+    // and `app.baseURL: '/docs/'` never produces `/docs/docs/...`, while giving
+    // `nuxt-llms` the full domain + subpath for its `llms-full.txt` link.
+    const siteUrl = resolvedDomain && normalizedBaseURL && withoutTrailingSlash(resolvedDomain).endsWith(normalizedBaseURL)
+      ? withoutTrailingSlash(resolvedDomain).slice(0, -normalizedBaseURL.length)
+      : resolvedDomain;
+    const llmsDomain = siteUrl && withoutTrailingSlash(joinURL(siteUrl, rawBaseURL));
 
     nuxt.options.llms = defu(nuxt.options.llms, {
       // `nuxt-llms` links `llms-full.txt` from the domain and knows nothing of a subpath.
-      domain: resolvedDomain && withoutTrailingSlash(joinURL(resolvedDomain, nuxt.options.app.baseURL)),
+      domain: llmsDomain,
       title: siteName,
       description: meta.description || '',
       full: {
@@ -65,12 +81,19 @@ export default defineNuxtModule({
     });
 
     nuxt.options.site = defu(nuxt.options.site, {
-      url: resolvedDomain,
+      url: siteUrl,
       name: siteName,
       debug: false,
     }) as typeof nuxt.options.site;
-    if (url) {
-      (nuxt.options.site as { url?: string }).url = url;
+    if (siteUrl && url) {
+      (nuxt.options.site as { url?: string }).url = siteUrl;
+    }
+
+    // `@nuxtjs/robots` logs an error when generating `robots.txt` under a non-root baseURL.
+    if (normalizedBaseURL) {
+      nuxt.options.robots = defu(nuxt.options.robots, {
+        robotsTxt: false,
+      }) as typeof nuxt.options.robots;
     }
 
     nuxt.options.appConfig.header = defu(nuxt.options.appConfig.header, {
@@ -109,18 +132,26 @@ export default defineNuxtModule({
         owner: gitInfo?.owner || '',
         name: gitInfo?.name || '',
         url: gitInfo?.url || '',
-        branch: getGitBranch(),
+        branch: getGitBranch(dir),
       });
     }
 
     /*
      * MCP route exposure for client components (header copy/MCP dropdown).
-     * Empty when the server is off, which hides the menu item.
+     * Empty when the server is off or on static `nuxt generate` builds where
+     * `/mcp` cannot run, which hides the menu item and omits dead discovery metadata.
      */
     const rawMcpOptions = (nuxt.options as typeof nuxt.options & { mcp?: false | ShadcnDocsMcpOptions }).mcp;
     const mcpOptions = rawMcpOptions || undefined;
-    const mcpEnabled = rawMcpOptions !== false && mcpOptions?.enabled !== false;
+    const mcpEnabled = !staticBuild && rawMcpOptions !== false && mcpOptions?.enabled !== false;
     const mcpRoute = mcpOptions?.route || '/mcp';
+
+    if (mcpEnabled) {
+      (nuxt.options as typeof nuxt.options & { mcp?: ShadcnDocsMcpOptions }).mcp = defu(mcpOptions, {
+        name: siteName || 'docs',
+        version: meta.version || '1.0.0',
+      });
+    }
 
     nuxt.options.runtimeConfig.public.mcp = defu(
       mcpEnabled ? undefined : { route: '' },
@@ -138,6 +169,11 @@ export default defineNuxtModule({
 
     typedNuxtOptions.agentDiscovery = defu(typedNuxtOptions.agentDiscovery, {
       markdownFormat: 'markdown/html',
+      // Keep internal Nitro/layer APIs (`/api/_*`, `/api/__sitemap__/*`) excluded
+      // without hiding documentation sections authored under `/api/**`.
+      ...(typedNuxtOptions.agentDiscovery?.excludePrefixes
+        ? {}
+        : { excludePrefixes: { replace: ['/_', '/api/_', '/mcp/', '/.well-known/'] } }),
       discovery: {
         mcpServerCard: !mcpEnabled
           ? false
@@ -203,10 +239,17 @@ export default defineNuxtModule({
         return localeFile && contentFolder ? [{ ...locale, contentDir: contentFolder }] : [];
       });
 
+      const activeLocales = filteredLocales.length > 0
+        ? filteredLocales.map(({ contentDir: _, ...locale }) => locale)
+        : normalizedLocales;
+      const activeDefaultLocale = activeLocales.some(locale => locale.code === i18n.defaultLocale)
+        ? i18n.defaultLocale
+        : activeLocales[0]?.code;
+
       typedNuxtOptions.i18n = {
         ...i18n.raw,
-        locales: normalizedLocales,
-        defaultLocale: i18n.defaultLocale,
+        locales: activeLocales,
+        defaultLocale: activeDefaultLocale,
         strategy: i18n.strategy,
         // Drop unused `<i18n-t>`/`<i18n-n>`/`<i18n-d>` global components while
         // keeping the message compiler so JSON locale messages interpolate on the client.
@@ -225,9 +268,14 @@ export default defineNuxtModule({
       for (const layer of nuxt.options._layers) {
         const layerI18n = (layer.config as { i18n?: ShadcnDocsI18nOptions }).i18n;
         if (layerI18n?.locales) {
-          layerI18n.locales = layerI18n.locales.map(normalizeLocaleEntry);
+          layerI18n.locales = layerI18n.locales
+            .map(normalizeLocaleEntry)
+            .filter(locale => activeLocales.some(active => active.code === locale.code));
           if (layerI18n.defaultLocale) {
-            layerI18n.defaultLocale = normalizeLocale(layerI18n.defaultLocale);
+            const normalizedDefault = normalizeLocale(layerI18n.defaultLocale);
+            layerI18n.defaultLocale = activeLocales.some(active => active.code === normalizedDefault)
+              ? normalizedDefault
+              : activeDefaultLocale;
           }
           if (!layerI18n.strategy) {
             layerI18n.strategy = i18n.strategy;
@@ -238,7 +286,7 @@ export default defineNuxtModule({
       nuxt.options.runtimeConfig.public.shadcnDocs = {
         ...nuxt.options.runtimeConfig.public.shadcnDocs,
         filteredLocales,
-        defaultLocale: i18n.defaultLocale,
+        defaultLocale: activeDefaultLocale,
         i18nStrategy: i18n.strategy,
       };
 

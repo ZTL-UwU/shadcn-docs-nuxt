@@ -190,6 +190,11 @@ export default defineNuxtConfig({
     'nitro:config': (nitroConfig) => {
       const nuxt = useNuxt();
       const i18n = resolveI18nOptions(nuxt.options);
+      const isStaticBuild = Boolean(nuxt.options.nitro?.static) || (nuxt.options as { _generate?: boolean })._generate === true;
+      const filteredLocales = nuxt.options.runtimeConfig.public.shadcnDocs?.filteredLocales;
+      const activeCodes = filteredLocales?.length
+        ? filteredLocales.map(locale => locale.code)
+        : i18n.codes;
 
       const routes: string[] = [];
       nitroConfig.prerender = nitroConfig.prerender || {};
@@ -197,21 +202,34 @@ export default defineNuxtConfig({
       if (!i18n.enabled) {
         routes.push('/');
       } else {
-        for (const code of i18n.codes) {
+        for (const code of activeCodes) {
           routes.push(localeUsesPrefix(code, i18n.defaultLocale, i18n.strategy) ? `/${code}` : '/');
         }
 
         nitroConfig.prerender.ignore = nitroConfig.prerender.ignore || [];
-        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, i18n.codes, i18n.defaultLocale, i18n.strategy));
+        nitroConfig.prerender.ignore.push(path => !!getLocaleRedirect(path, activeCodes, i18n.defaultLocale, i18n.strategy));
+
+        // On Node/SSR deployments under `prefix` strategy, keep `/` dynamic so
+        // cookie and `Accept-Language` redirects run per request instead of serving
+        // a prerendered static redirect HTML file.
+        if (i18n.strategy === 'prefix' && !isStaticBuild) {
+          nitroConfig.prerender.ignore.push(path => path === '/');
+        }
       }
 
       nitroConfig.prerender.routes = nitroConfig.prerender.routes || [];
       nitroConfig.prerender.routes.push(...new Set(routes));
       nitroConfig.prerender.routes.push('/openapi.json');
 
+      const agentDiscovery = (nuxt.options as typeof nuxt.options & {
+        agentDiscovery?: { discovery?: { apiCatalog?: boolean } };
+      }).agentDiscovery;
+      if (agentDiscovery?.discovery?.apiCatalog !== false) {
+        nitroConfig.prerender.routes.push('/.well-known/api-catalog');
+      }
+
       const searchConfig = nuxt.options.appConfig.search as { enable?: boolean } | undefined;
       if (searchConfig?.enable !== false) {
-        const filteredLocales = nuxt.options.runtimeConfig.public.shadcnDocs?.filteredLocales;
         const docsCollections = filteredLocales?.length
           ? filteredLocales.map(locale => `docs_${getLocaleKey(locale.code)}`)
           : i18n.enabled
