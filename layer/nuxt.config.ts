@@ -258,6 +258,9 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Mermaid is a single 1.5 MB chunk. It is only loaded on pages with a diagram, so
+    // Vite's advice to split it is no help to the person building their docs.
+    build: { chunkSizeWarningLimit: 1600 },
   },
 
   compatibilityDate: '2026-12-01',
