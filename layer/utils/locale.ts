@@ -53,11 +53,28 @@ export function getLocaleKey(code: string): string {
 }
 
 /**
- * Locale JSON files keep their BCP 47 casing (e.g. `zh-CN.json`), so match
- * against the normalized locale code.
+ * Finds the UI strings for a locale by its code, its BCP 47 `language`, then the base
+ * language of either, so `zhcn` with `zh-CN` and plain `zh` both get `zh-CN.json`.
  */
-export function findLocaleFile(code: string, fileNames: string[]): string | undefined {
-  return fileNames.find(fileName => fileName.toLowerCase() === `${normalizeLocale(code)}.json`);
+export function findLocaleFile(locale: { code: string; language?: string }, fileNames: string[]): string | undefined {
+  const tags = [locale.code, locale.language ?? ''].filter(Boolean).map(normalizeLocale);
+  const find = (match: (name: string) => boolean) =>
+    fileNames.find(fileName => match(fileName.toLowerCase().replace(/\.json$/, '')));
+
+  for (const tag of tags) {
+    const exact = find(name => name === tag);
+    if (exact) {
+      return exact;
+    }
+  }
+  for (const tag of tags) {
+    const base = tag.split('-')[0];
+    const related = find(name => name === base) || find(name => name.split('-')[0] === base);
+    if (related) {
+      return related;
+    }
+  }
+  return undefined;
 }
 
 /**

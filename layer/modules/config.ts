@@ -45,7 +45,7 @@ export default defineNuxtModule({
     }
     const meta = await getPackageJsonMetadata(dir);
     const gitInfo = await getLocalGitInfo(dir) || getGitEnv();
-    const siteName = (typeof nuxt.options.site === 'object' && nuxt.options.site?.name) || meta.name || gitInfo?.name || '';
+    const siteName = (typeof nuxt.options.site === 'object' && nuxt.options.site?.name as string | undefined) || meta.name || gitInfo?.name || '';
     const resolvedDomain = url || (isLayerStandalone ? 'https://shadcn-docs-nuxt.vercel.app' : undefined);
     const rawBaseURL = nuxt.options.app?.baseURL || '/';
     const normalizedBaseURL = rawBaseURL === '/' ? '' : withoutTrailingSlash(rawBaseURL);
@@ -217,17 +217,16 @@ export default defineNuxtModule({
       }
 
       const filteredLocales = normalizedLocales.flatMap((locale) => {
-        const localeFile = findLocaleFile(locale.code, localeFileNames);
         const contentFolder = findLocaleFolder(dir, locale.code);
 
-        if (!localeFile) {
-          log.warn(`Locale file not found: ${locale.code}.json — skipping locale "${locale.code}"`);
+        if (!findLocaleFile(locale, localeFileNames)) {
+          log.warn(`No UI translation for locale "${locale.code}", so buttons and labels stay in English there.`);
         }
         if (!contentFolder) {
           log.warn(`Content folder not found: content/${locale.code}/ — skipping locale "${locale.code}"`);
         }
 
-        return localeFile && contentFolder ? [{ ...locale, contentDir: contentFolder }] : [];
+        return contentFolder ? [{ ...locale, contentDir: contentFolder }] : [];
       });
 
       const activeLocales = filteredLocales.length > 0
@@ -298,18 +297,13 @@ export default defineNuxtModule({
       ) => void;
 
       hookI18n('i18n:registerModule', (register) => {
-        const locales = filteredLocales.flatMap((locale) => {
-          const file = findLocaleFile(locale.code, localeFileNames);
-          return file
-            ? [{
-                code: locale.code,
-                name: locale.name || locale.code,
-                language: locale.language || locale.code,
-                dir: locale.dir,
-                file,
-              }]
-            : [];
-        });
+        const locales = filteredLocales.map(locale => ({
+          code: locale.code,
+          name: locale.name || locale.code,
+          language: locale.language || locale.code,
+          dir: locale.dir,
+          file: findLocaleFile(locale, localeFileNames) || 'en.json',
+        }));
 
         register({
           langDir,

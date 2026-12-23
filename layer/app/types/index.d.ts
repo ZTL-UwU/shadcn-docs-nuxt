@@ -266,7 +266,7 @@ export interface ShadcnDocsAppConfig {
     enable: boolean;
     showClose?: boolean;
     /**
-     * MDC string, or one string per locale code (e.g. `{ en: '…', 'zh-cn': '…' }`).
+     * Plain text, or one string per locale code (e.g. `{ en: '…', 'zh-cn': '…' }`).
      * Changing it shows the banner again to visitors who dismissed the old one.
      */
     content: string | Record<string, string>;

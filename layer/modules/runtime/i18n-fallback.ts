@@ -7,19 +7,17 @@ export default defineNuxtPlugin(async () => {
   const appConfig = useAppConfig();
   const configuredLocale = appConfig.docs?.locale || 'en';
 
-  let locale = configuredLocale;
   let resolvedMessages: Record<string, unknown> = {};
 
   const fileNames = Object.keys(localeFiles).map(key => key.split('/').pop()!);
-  const fileName = findLocaleFile(configuredLocale, fileNames);
+  const fileName = findLocaleFile({ code: configuredLocale }, fileNames);
   const localeLoader = fileName ? localeFiles[`../../i18n/locales/${fileName}`] : undefined;
 
   if (localeLoader) {
     const localeModule = await localeLoader();
     resolvedMessages = localeModule.default;
   } else {
-    console.warn(`[shadcn-docs] Missing locale file for "${configuredLocale}". Falling back to "en".`);
-    locale = 'en';
+    console.warn(`[shadcn-docs] No UI translation for "${configuredLocale}", so buttons and labels stay in English.`);
     const fallbackLoader = localeFiles['../../i18n/locales/en.json'];
     if (fallbackLoader) {
       const fallbackModule = await fallbackLoader();
@@ -27,6 +25,6 @@ export default defineNuxtPlugin(async () => {
     }
   }
 
-  nuxtApp.provide('locale', locale);
+  nuxtApp.provide('locale', configuredLocale);
   nuxtApp.provide('localeMessages', resolvedMessages);
 });

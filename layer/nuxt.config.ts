@@ -1,8 +1,8 @@
 import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
-import { isStaticBuild } from './utils/build';
 import { join } from 'pathe';
+import { isStaticBuild } from './utils/build';
 import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, resolveI18nOptions } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
