@@ -5,17 +5,20 @@ Documentation site powered by [shadcn-docs-nuxt](https://shadcn-docs-nuxt.vercel
 ## Commands
 
 ```bash
+# Install dependencies
+npm install
+
 # Start development server
-pnpm dev
+npm run dev
 
 # Build for production
-pnpm build
+npm run build
 
 # Generate a static site
-pnpm generate
+npm run generate
 
 # Preview production build
-pnpm preview
+npm run preview
 ```
 
 ## Before you deploy
@@ -23,7 +26,7 @@ pnpm preview
 The starter ships with placeholders. Replace them with your own values:
 
 - `site.url` in `nuxt.config.ts` (`https://example.com`): used for canonical links, the sitemap and OG image URLs.
-- `your-org/your-docs` in `app/app.config.ts` (`socials`, `github`, header links): used for social links and "Edit this page".
+- `your-org/your-docs` in `app/app.config.ts` (`socials`, `github`, `footer.links`): used for social links and "Edit this page".
 
 ## Editing content
 
