@@ -8,7 +8,7 @@
       :to="to ?? href"
       :target="resolvedTarget"
       data-slot="button-link"
-      class="align-middle no-underline"
+      class="my-1 align-middle no-underline has-[+[data-slot=button-link]]:me-2 in-data-[slot=hero-actions]:m-0!"
     >
       <Icon
         v-if="leftIcon ?? icon"

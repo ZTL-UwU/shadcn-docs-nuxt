@@ -6,7 +6,7 @@
     :variant="tone ? 'outline' : variant"
     data-slot="prose-badge"
     :class="cn(
-      'align-middle **:[strong]:text-current',
+      'align-middle has-[+[data-slot=prose-badge]]:me-1 **:[strong]:text-current',
       size === 'sm' && 'h-4 px-1.5 text-[0.6875rem]',
       tone && ['border-transparent', proseColorClasses[tone].soft],
       props.class,

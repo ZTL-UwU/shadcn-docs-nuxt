@@ -4,13 +4,13 @@
     :src="name"
     alt=""
     data-slot="smart-icon"
-    class="inline-block align-middle"
+    class="inline-block align-middle has-[+[data-slot=smart-icon]]:me-1"
     :style="dimensions"
   />
   <span
     v-else-if="kind === 'emoji'"
     data-slot="smart-icon"
-    class="inline-flex items-center justify-center align-middle leading-none"
+    class="inline-flex items-center justify-center align-middle leading-none has-[+[data-slot=smart-icon]]:me-1"
     :style="{ fontSize: size ? `${toPx(size)}` : undefined }"
     aria-hidden="true"
   >{{ name }}</span>
@@ -19,7 +19,7 @@
     :name="name"
     :size="size"
     data-slot="smart-icon"
-    class="align-middle"
+    class="align-middle has-[+[data-slot=smart-icon]]:me-1"
   />
 </template>
 

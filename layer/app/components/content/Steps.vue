@@ -26,6 +26,10 @@ withDefaults(defineProps<{
   margin-top: 0;
 }
 
+.prose-steps > :last-child {
+  margin-bottom: 0;
+}
+
 .prose-steps[data-level="2"] > h2,
 .prose-steps[data-level="3"] > h3,
 .prose-steps[data-level="4"] > h4,
@@ -52,7 +56,7 @@ withDefaults(defineProps<{
 .prose-steps[data-level="6"] > h6::before {
   content: counter(step);
   position: absolute;
-  top: 50%;
+  top: 0.5lh;
   left: calc(-2rem - 0.875rem - 0.5px);
   display: inline-flex;
   align-items: center;
