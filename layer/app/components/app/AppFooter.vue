@@ -22,14 +22,14 @@
           variant="ghost"
           :size="link.title ? 'sm' : 'icon-sm'"
           class="text-muted-foreground hover:text-foreground"
-          :aria-label="link.title ? undefined : link.icon"
+          :aria-label="link.title ? undefined : link.label || iconLabel(link.icon)"
           as-child
         >
           <AppLink
             :to="link.to"
             :target="link.target"
           >
-            <Icon
+            <AppIcon
               v-if="link.icon"
               :name="link.icon"
             />
@@ -42,6 +42,8 @@
 </template>
 
 <script setup lang="ts">
+import { iconLabel } from '../../utils/iconLabel';
+
 const appConfig = useAppConfig();
 const site = useSiteConfig();
 const { t } = useShadcnDocsI18n();

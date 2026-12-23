@@ -21,7 +21,7 @@
             :target="link.target"
             class="group/link flex items-center gap-2 py-0.5 text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground"
           >
-            <Icon
+            <AppIcon
               v-if="link.icon"
               :name="link.icon"
               class="size-4 shrink-0"
@@ -46,7 +46,7 @@
         :key="link.to"
         variant="ghost"
         size="icon-sm"
-        :aria-label="link.label || link.icon"
+        :aria-label="link.label || iconLabel(link.icon)"
         :title="link.label"
         as-child
       >
@@ -54,7 +54,7 @@
           :to="link.to"
           :target="link.target"
         >
-          <Icon :name="link.icon" />
+          <AppIcon :name="link.icon" />
         </AppLink>
       </UiButton>
     </div>
@@ -62,6 +62,8 @@
 </template>
 
 <script setup lang="ts">
+import { iconLabel } from '../../utils/iconLabel';
+
 const appConfig = useAppConfig();
 const { t } = useShadcnDocsI18n();
 

@@ -39,7 +39,7 @@
             :to="link.to"
             :target="link.target"
           >
-            <Icon
+            <AppIcon
               v-if="link.icon"
               :name="link.icon"
             />

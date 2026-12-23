@@ -1,5 +1,5 @@
 <template>
-  <Icon
+  <AppIcon
     v-if="icon && !hideIcon"
     :name="icon"
     class="size-4 shrink-0"

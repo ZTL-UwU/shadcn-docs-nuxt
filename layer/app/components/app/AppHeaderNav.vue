@@ -45,7 +45,7 @@
           :to="item.to"
           :target="item.target"
         >
-          <Icon
+          <AppIcon
             v-if="item.icon"
             :name="item.icon"
           />

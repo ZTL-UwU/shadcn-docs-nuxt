@@ -3,9 +3,10 @@
     :variant="variant"
     :class="cn(size === 'sm' && 'h-4 px-1.5 text-[0.625rem]', props.class)"
   >
-    <Icon
+    <AppIcon
       v-if="badge.icon"
       :name="badge.icon"
+      :size="12"
     />
     {{ badge.value }}
   </UiBadge>

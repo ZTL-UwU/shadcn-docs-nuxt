@@ -10,7 +10,7 @@
         :target="link.target"
         class="items-start gap-3 px-2 py-2"
       >
-        <Icon
+        <AppIcon
           v-if="link.icon"
           :name="link.icon"
           class="mt-0.5 size-4 shrink-0 text-muted-foreground"

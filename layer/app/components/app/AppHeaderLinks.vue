@@ -12,7 +12,7 @@
       :to="link.to"
       :target="link.target"
     >
-      <Icon
+      <AppIcon
         :name="link.icon"
         class="size-4"
       />
@@ -22,6 +22,7 @@
 
 <script setup lang="ts">
 import { upperFirst } from 'scule';
+import { iconLabel } from '../../utils/iconLabel';
 
 interface IconLink {
   icon: string;
@@ -51,7 +52,7 @@ const links = computed<IconLink[]>(() => {
       icon: link.icon,
       to: link.to,
       target: link.target ?? '_blank',
-      label: link.label || upperFirst(link.icon.split(':').pop() || ''),
+      label: link.label || iconLabel(link.icon),
     });
   }
 

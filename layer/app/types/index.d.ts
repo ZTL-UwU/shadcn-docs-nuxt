@@ -60,6 +60,8 @@ export interface HeaderIconLink {
 
 export interface FooterLink {
   title?: string;
+  /** Accessible name of a link that only shows an icon. */
+  label?: string;
   icon?: string;
   to: string;
   target?: string;

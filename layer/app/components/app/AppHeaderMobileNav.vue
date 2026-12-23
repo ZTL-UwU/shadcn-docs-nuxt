@@ -16,7 +16,7 @@
           @update:open="value => setGroupOpen(index, value)"
         >
           <UiCollapsibleTrigger :class="cn(rowClass, 'cursor-pointer text-left hover:bg-accent hover:text-accent-foreground')">
-            <Icon
+            <AppIcon
               v-if="item.icon"
               :name="item.icon"
               class="size-4 shrink-0"
@@ -39,7 +39,7 @@
                   :target="link.target"
                   class="flex items-start gap-2 rounded-md px-2 py-1.5 text-[0.8rem] outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <Icon
+                  <AppIcon
                     v-if="link.icon"
                     :name="link.icon"
                     class="mt-0.5 size-4 shrink-0"
@@ -70,7 +70,7 @@
           :target="item.target"
           :class="cn(rowClass, 'hover:bg-accent hover:text-accent-foreground')"
         >
-          <Icon
+          <AppIcon
             v-if="item.icon"
             :name="item.icon"
             class="size-4 shrink-0"

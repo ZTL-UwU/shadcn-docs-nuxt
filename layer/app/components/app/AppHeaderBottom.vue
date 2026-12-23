@@ -12,13 +12,13 @@
         :key="section.to"
         :to="section.to"
         prefetch-on="interaction"
-        :aria-current="section.active ? 'page' : undefined"
+        :aria-current="section.active ? 'true' : undefined"
         class="-mb-px flex shrink-0 items-center gap-2 border-b-2 text-sm font-medium transition-colors"
         :class="section.active
           ? 'border-primary text-foreground'
           : 'border-transparent text-muted-foreground hover:text-foreground'"
       >
-        <Icon
+        <AppIcon
           v-if="section.icon"
           :name="section.icon"
           class="size-4"
