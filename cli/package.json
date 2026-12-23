@@ -26,6 +26,7 @@
     "create-shadcn-docs": "./bin/create-shadcn-docs.mjs"
   },
   "files": [
+    "LICENSE",
     "README.md",
     "bin",
     "starters"

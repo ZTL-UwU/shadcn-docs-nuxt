@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, join, relative, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import process from 'node:process';
 import { defineCommand, runMain } from 'citty';
 import { consola } from 'consola';
@@ -19,12 +19,84 @@ const CLI_PKG = JSON.parse(readFileSync(join(CLI_ROOT, 'package.json'), 'utf8'))
 
 const VALID_TEMPLATES = ['default', 'i18n'];
 const PREFERRED_PM_ORDER = ['pnpm', 'npm', 'yarn', 'bun', 'deno', 'upm'];
+// Offered in the prompt; `--pm` accepts every name in `VALID_PMS`.
+const COMMON_PMS = ['pnpm', 'npm', 'yarn', 'bun', 'deno'];
 const NYPM_NAMES = packageManagers.map(pm => pm.name);
 const VALID_PMS = [
   ...PREFERRED_PM_ORDER.filter(name => NYPM_NAMES.includes(name)),
   ...NYPM_NAMES.filter(name => !PREFERRED_PM_ORDER.includes(name)),
 ];
 const DEFAULT_LAYER_SPEC = `^${CLI_PKG.version}`;
+
+const KNOWN_FLAGS = new Set(['template', 'pm', 'install', 'git', 'force', 'yes', 'help', 'version']);
+const KNOWN_SHORT_FLAGS = new Set([...'tfyhv']);
+
+// Files a fresh clone or an editor leaves behind; a directory with only these is still empty.
+const IGNORED_ENTRIES = new Set(['.git', '.DS_Store', 'Thumbs.db', '.idea', '.vscode']);
+
+function fail(message) {
+  consola.error(message);
+  process.exit(1);
+}
+
+/** citty ignores unknown flags and extra arguments, so a typo would scaffold with the defaults. */
+function validateArgs(rawArgs, args) {
+  for (const arg of rawArgs) {
+    if (arg === '--') {
+      break;
+    }
+    const long = arg.match(/^--(?:no-)?([^=]+)/)?.[1];
+    const short = arg.match(/^-([a-z]+)/i)?.[1];
+    if ((long && !KNOWN_FLAGS.has(long)) || (short && ![...short].every(flag => KNOWN_SHORT_FLAGS.has(flag) || short.startsWith('t')))) {
+      fail(`Unknown option "${arg}". Run with --help to see every option.`);
+    }
+  }
+
+  for (const name of ['template', 'pm']) {
+    if (args[name] === '') {
+      fail(`Missing value for --${name}.`);
+    }
+  }
+
+  if (args._.length > 1) {
+    fail(`Unexpected argument "${args._[1]}". Quote directory names that contain spaces, and put \`--\` before the options when using \`npm create\`.`);
+  }
+}
+
+function closestExistingDir(path) {
+  let dir = path;
+  while (!existsSync(dir)) {
+    dir = dirname(dir);
+  }
+  return dir;
+}
+
+function isInsideGitRepo(path) {
+  const result = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], {
+    cwd: closestExistingDir(path),
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  return result.status === 0 && result.stdout.trim() === 'true';
+}
+
+/** Finds the pnpm workspace that already contains the target directory, if any. */
+function findParentPnpmWorkspace(targetDir) {
+  let dir = targetDir;
+  while (dir !== dirname(dir)) {
+    dir = dirname(dir);
+    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) {
+      return dir;
+    }
+  }
+}
+
+function quotePath(path) {
+  if (/^[\p{L}\p{N}_./\\:@+~-]+$/u.test(path)) {
+    return path;
+  }
+  return process.platform === 'win32' ? `"${path}"` : `'${path.replaceAll('\'', '\'\\\'\'')}'`;
+}
 
 function isInteractive() {
   return Boolean(process.stdin.isTTY && process.stdout.isTTY && !process.env.CI);
@@ -66,7 +138,7 @@ function toPackageName(dirName) {
     .replace(/^[._-]+|[._-]+$/g, '') || 'my-docs';
 }
 
-function copyStarterDir(srcDir, destDir, projectName, layerSpec) {
+function copyStarterDir(srcDir, destDir, options) {
   mkdirSync(destDir, { recursive: true });
   const entries = readdirSync(srcDir, { withFileTypes: true });
 
@@ -76,16 +148,28 @@ function copyStarterDir(srcDir, destDir, projectName, layerSpec) {
     const destPath = join(destDir, destName);
 
     if (entry.isDirectory()) {
-      copyStarterDir(srcPath, destPath, projectName, layerSpec);
+      copyStarterDir(srcPath, destPath, options);
       continue;
     }
 
     if (entry.name === 'package.json') {
       const pkg = JSON.parse(readFileSync(srcPath, 'utf8'));
-      pkg.name = projectName;
+      pkg.name = options.projectName;
       pkg.dependencies = pkg.dependencies || {};
-      pkg.dependencies['shadcn-docs-nuxt'] = layerSpec;
+      pkg.dependencies['shadcn-docs-nuxt'] = options.layerSpec;
+      if (options.pm === 'npm') {
+        // esbuild ships prebuilt binaries; npm warns about every install script that is not listed.
+        pkg.allowScripts = { esbuild: false };
+      }
       writeFileSync(destPath, `${JSON.stringify(pkg, null, 2)}\n`, 'utf8');
+      continue;
+    }
+
+    if (entry.name === 'README.md') {
+      const readme = readFileSync(srcPath, 'utf8')
+        .replaceAll('npm install', installDependenciesCommand(options.pm))
+        .replace(/npm run (\w+)/g, (_, script) => runScriptCommand(options.pm, script));
+      writeFileSync(destPath, readme, 'utf8');
       continue;
     }
 
@@ -93,12 +177,16 @@ function copyStarterDir(srcDir, destDir, projectName, layerSpec) {
   }
 }
 
+// pnpm fails the install on build scripts that are not listed. Both packages ship prebuilt binaries.
 const PNPM_WORKSPACE_YAML = [
   'allowBuilds:',
   '  esbuild: false',
-  '  sharp: true',
+  '  sharp: false',
   '',
 ].join('\n');
+
+// Nuxt does not run under Plug'n'Play, the default of Yarn 2+. Yarn 1 ignores this file.
+const YARNRC_YML = 'nodeLinker: node-modules\n';
 
 const main = defineCommand({
   meta: {
@@ -142,7 +230,9 @@ const main = defineCommand({
       description: 'Skip interactive prompts and use defaults for omitted flags',
     },
   },
-  async run({ args }) {
+  async run({ args, rawArgs }) {
+    validateArgs(rawArgs, args);
+
     const interactive = !args.yes && isInteractive();
 
     consola.start(`create-shadcn-docs v${CLI_PKG.version}`);
@@ -161,6 +251,26 @@ const main = defineCommand({
       }
     }
 
+    const targetDir = resolve(process.cwd(), dir);
+    if (existsSync(targetDir) && !statSync(targetDir).isDirectory()) {
+      fail(`"${dir}" already exists and is not a directory.`);
+    }
+
+    if (existsSync(targetDir) && readdirSync(targetDir).some(name => !IGNORED_ENTRIES.has(name)) && !args.force) {
+      if (interactive) {
+        const overwrite = await promptOrCancel(`Directory "${dir}" is not empty. Continue and overwrite matching files?`, {
+          type: 'confirm',
+          initial: false,
+        });
+        if (!overwrite) {
+          consola.info('Cancelled.');
+          process.exit(0);
+        }
+      } else {
+        fail(`Directory "${dir}" is not empty. Pass --force to overwrite matching files.`);
+      }
+    }
+
     let template = args.template;
     if (!template) {
       template = interactive
@@ -176,8 +286,7 @@ const main = defineCommand({
     }
 
     if (!VALID_TEMPLATES.includes(template)) {
-      consola.error(`Invalid template "${template}". Expected one of: ${VALID_TEMPLATES.join(', ')}.`);
-      process.exit(1);
+      fail(`Invalid template "${template}". Expected one of: ${VALID_TEMPLATES.join(', ')}.`);
     }
 
     const detectedPm = await detectDefaultPackageManager();
@@ -187,18 +296,19 @@ const main = defineCommand({
         ? await promptOrCancel('Which package manager do you want to use?', {
             type: 'select',
             initial: detectedPm,
-            options: VALID_PMS.map(name => ({ value: name, label: name })),
+            options: [...new Set([...COMMON_PMS, detectedPm])].map(name => ({ value: name, label: name })),
           })
         : detectedPm;
     }
 
     if (!VALID_PMS.includes(pm)) {
-      consola.error(`Invalid package manager "${pm}". Expected one of: ${VALID_PMS.join(', ')}.`);
-      process.exit(1);
+      fail(`Invalid package manager "${pm}". Expected one of: ${VALID_PMS.join(', ')}.`);
     }
 
-    const shouldInitGit = args.git !== undefined
-      ? args.git
+    // A nested repository would hide the docs from the one that contains them.
+    const insideGitRepo = args.git === undefined && isInsideGitRepo(targetDir);
+    const shouldInitGit = args.git !== undefined || insideGitRepo
+      ? Boolean(args.git)
       : interactive
         ? await promptOrCancel('Initialize a git repository?', {
             type: 'confirm',
@@ -206,8 +316,10 @@ const main = defineCommand({
           })
         : true;
 
-    const shouldInstall = args.install !== undefined
-      ? args.install
+    // Inside another pnpm workspace the install belongs to that workspace, so leave it to the user.
+    const pnpmWorkspace = pm === 'pnpm' ? findParentPnpmWorkspace(targetDir) : undefined;
+    const shouldInstall = args.install !== undefined || pnpmWorkspace
+      ? Boolean(args.install) && !pnpmWorkspace
       : interactive
         ? await promptOrCancel(`Install dependencies with ${pm}?`, {
             type: 'confirm',
@@ -215,38 +327,23 @@ const main = defineCommand({
           })
         : true;
 
-    const targetDir = resolve(process.cwd(), dir);
     const starterDir = join(STARTERS_DIR, template);
 
     if (!existsSync(starterDir)) {
-      consola.error(`Starter directory not found: ${starterDir}`);
-      process.exit(1);
-    }
-
-    if (existsSync(targetDir) && readdirSync(targetDir).length > 0 && !args.force) {
-      if (interactive) {
-        const overwrite = await promptOrCancel(`Directory "${dir}" is not empty. Continue and overwrite matching files?`, {
-          type: 'confirm',
-          initial: false,
-        });
-        if (!overwrite) {
-          consola.info('Cancelled.');
-          process.exit(0);
-        }
-      } else {
-        consola.error(`Directory "${dir}" is not empty. Pass --force to overwrite.`);
-        process.exit(1);
-      }
+      fail(`Starter directory not found: ${starterDir}`);
     }
 
     const projectName = toPackageName(basename(targetDir));
     const layerSpec = process.env.SHADCN_DOCS_LAYER_SPEC || DEFAULT_LAYER_SPEC;
 
     consola.info(`Scaffolding "${template}" starter in ${targetDir}...`);
-    copyStarterDir(starterDir, targetDir, projectName, layerSpec);
+    copyStarterDir(starterDir, targetDir, { projectName, layerSpec, pm });
 
-    if (pm === 'pnpm' && !existsSync(join(targetDir, 'pnpm-workspace.yaml'))) {
+    if (pm === 'pnpm' && !pnpmWorkspace && !existsSync(join(targetDir, 'pnpm-workspace.yaml'))) {
       writeFileSync(join(targetDir, 'pnpm-workspace.yaml'), PNPM_WORKSPACE_YAML, 'utf8');
+    }
+    if (pm === 'yarn' && !existsSync(join(targetDir, '.yarnrc.yml'))) {
+      writeFileSync(join(targetDir, '.yarnrc.yml'), YARNRC_YML, 'utf8');
     }
 
     if (shouldInitGit && !existsSync(join(targetDir, '.git'))) {
@@ -258,6 +355,7 @@ const main = defineCommand({
       }
     }
 
+    let installed = false;
     if (shouldInstall) {
       consola.info(`Installing dependencies with ${pm}...`);
       try {
@@ -266,19 +364,29 @@ const main = defineCommand({
           packageManager: pm,
           corepack: false,
         });
+        installed = true;
       } catch (error) {
         consola.error(error instanceof Error ? error.message : 'Dependency installation failed.');
-        process.exit(1);
+        consola.info('Your project is ready. Fix the problem above, then run the install again.');
+        process.exitCode = 1;
       }
+    }
+
+    if (pnpmWorkspace) {
+      consola.info([
+        `Found a pnpm workspace in ${pnpmWorkspace}. Before you install, check its pnpm-workspace.yaml:`,
+        '- `packages` includes the new project',
+        '- `allowBuilds` has `esbuild: false` and `sharp: false`',
+      ].join('\n'));
     }
 
     const relDir = relative(process.cwd(), targetDir);
     const displayDir = relDir.startsWith('..') ? targetDir : relDir;
     const steps = [];
     if (displayDir && displayDir !== '.') {
-      steps.push(`cd ${displayDir}`);
+      steps.push(`cd ${quotePath(displayDir)}`);
     }
-    if (!shouldInstall) {
+    if (!installed) {
       steps.push(installDependenciesCommand(pm));
     }
     steps.push(runScriptCommand(pm, 'dev'));

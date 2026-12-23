@@ -13,7 +13,16 @@ npx create-shadcn-docs my-docs --template default
 npx create-shadcn-docs my-docs --template i18n
 ```
 
-Also works with `pnpm create shadcn-docs`, `yarn create shadcn-docs`, and `bun create shadcn-docs`.
+Also works with `npm create`, `pnpm create`, `yarn create` and `bun create`:
+
+```bash
+# npm needs `--` before the options
+npm create shadcn-docs@latest my-docs -- --template i18n
+
+pnpm create shadcn-docs my-docs --template i18n
+yarn create shadcn-docs my-docs --template i18n
+bun create shadcn-docs my-docs --template i18n
+```
 
 ## Options
 
@@ -22,9 +31,9 @@ Also works with `pnpm create shadcn-docs`, `yarn create shadcn-docs`, and `bun c
 | `[dir]` | Target directory | `my-docs` |
 | `-t, --template <name>` | Starter template (`default` \| `i18n`) | `default` |
 | `--pm <name>` | Package manager (`pnpm` \| `npm` \| `yarn` \| `bun` \| `deno` \| `upm`, etc. via `nypm`) | Detected or `pnpm` |
-| `--no-install` | Skip installing dependencies | `false` |
-| `--git` / `--no-git` | Initialize a git repository | `true` |
-| `-f, --force` | Overwrite files in a non-empty directory | `false` |
+| `--install` / `--no-install` | Install dependencies | `true` |
+| `--git` / `--no-git` | Initialize a git repository | `true`, `false` inside an existing one |
+| `-f, --force` | Overwrite matching files in a non-empty directory | `false` |
 | `-y, --yes` | Skip interactive prompts and use defaults | `false` |
 
 In non-interactive environments (such as CI), omitted flags automatically fall back to sensible defaults without prompting.
