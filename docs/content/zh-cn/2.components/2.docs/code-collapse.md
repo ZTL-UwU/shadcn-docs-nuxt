@@ -61,7 +61,7 @@ badges:
 
 对于单个代码块, 使用 `collapse` 元信息即可实现相同效果, 无需包裹.
 
-:read-more{to="/components/prose/code-blocks#collapse-code"}
+:read-more{to="/components/prose/code-blocks#折叠代码"}
 
 ## 属性
 

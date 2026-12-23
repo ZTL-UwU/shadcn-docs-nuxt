@@ -26,7 +26,7 @@ badges:
   ```
 ::
 
-文本 `required` 是界面字符串, 会根据每种[界面语言](/api/configuration/i18n#ui-translation)进行翻译.
+文本 `required` 是界面字符串, 会根据每种[界面语言](/api/configuration/i18n#界面翻译)进行翻译.
 
 ## 属性
 
