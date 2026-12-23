@@ -1,5 +1,5 @@
-import type { Nuxt } from 'nuxt/schema';
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery';
+import type { Nuxt } from 'nuxt/schema';
 import type { ShadcnDocsPublicRuntimeConfig } from '../index';
 import type { ShadcnDocsI18nOptions } from '../utils/locale';
 import { existsSync, readdirSync } from 'node:fs';
