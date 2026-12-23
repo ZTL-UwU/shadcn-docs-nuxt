@@ -6,7 +6,7 @@
     :aria-label="t('search.button')"
     :class="cn(
       'h-8 justify-start gap-2 bg-muted/50 pr-1.5 pl-2.5 font-normal text-muted-foreground shadow-none hover:bg-muted/80 hover:text-muted-foreground dark:bg-input/30',
-      collapsible && 'max-md:size-8 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:dark:bg-transparent',
+      collapsible && 'max-md:size-8 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:dark:border-transparent max-md:dark:bg-transparent',
       props.class,
     )"
     @pointerenter="onPointerEnter"

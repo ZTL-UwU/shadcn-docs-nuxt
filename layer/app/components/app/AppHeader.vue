@@ -28,13 +28,13 @@
       />
 
       <div
-        class="flex items-center gap-1.5"
+        class="flex shrink-0 items-center gap-1.5"
         :class="align === 'center' ? 'ml-auto lg:ml-0' : 'ml-auto'"
       >
         <AppSearchButton
           v-if="showSearch"
-          :variant="appConfig.search?.style === 'button' ? 'button' : 'input'"
-          class="md:w-48 lg:w-56 xl:w-64"
+          :variant="searchVariant"
+          :class="searchVariant === 'input' && 'md:w-48 lg:w-56 xl:w-64'"
         />
 
         <div class="flex items-center gap-0.5">
@@ -73,6 +73,7 @@ watch(() => route.path, (path) => {
 
 const align = computed(() => appConfig.navigation?.headerAlign ?? 'start');
 const showSearch = computed(() => appConfig.search?.enable !== false && !appConfig.search?.inAside);
+const searchVariant = computed(() => appConfig.search?.style === 'button' ? 'button' : 'input');
 const hasLinks = computed(() => !!(
   appConfig.header?.links?.length
   || Object.values(appConfig.socials ?? {}).some(Boolean)

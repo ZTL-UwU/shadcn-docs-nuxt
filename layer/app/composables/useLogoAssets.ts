@@ -116,7 +116,7 @@ export function useLogoAssets() {
 
   /** Context menu groups; each inner array is separated from the next. */
   const actions = computed<LogoAssetAction[][]>(() => {
-    if (!hasLogo.value) {
+    if (!hasLogo.value && !hasWordmark.value) {
       return [];
     }
 
@@ -132,9 +132,10 @@ export function useLogoAssets() {
       groups.push(copyGroup);
     }
 
-    const downloadGroup: LogoAssetAction[] = [
-      { label: t('logo.downloadLogo'), icon: 'lucide:download', onSelect: () => download('logo') },
-    ];
+    const downloadGroup: LogoAssetAction[] = [];
+    if (hasLogo.value) {
+      downloadGroup.push({ label: t('logo.downloadLogo'), icon: 'lucide:download', onSelect: () => download('logo') });
+    }
     if (hasWordmark.value) {
       downloadGroup.push({ label: t('logo.downloadWordmark'), icon: 'lucide:download', onSelect: () => download('wordmark') });
     }
