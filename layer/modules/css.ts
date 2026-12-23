@@ -60,6 +60,15 @@ export default defineNuxtModule({
       }
     }
 
+    // The file is looked up once at startup, so creating or deleting it needs a restart.
+    if (nuxt.options.dev) {
+      nuxt.hook('builder:watch', (event, path) => {
+        if ((event === 'add' || event === 'unlink') && candidateUserCss.includes(resolve(nuxt.options.srcDir, path))) {
+          return nuxt.callHook('restart');
+        }
+      });
+    }
+
     const template = addTemplate({
       filename: 'shadcn-docs.css',
       write: true,

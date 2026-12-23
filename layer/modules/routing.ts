@@ -1,5 +1,7 @@
-import { existsSync } from 'node:fs';
+import type { Nuxt } from 'nuxt/schema';
+import { existsSync, watch } from 'node:fs';
 import { createResolver, defineNuxtModule, extendPages } from '@nuxt/kit';
+import { resolve as resolvePath } from 'pathe';
 import { joinURL } from 'ufo';
 import { getLocaleKey, resolveI18nOptions } from '../utils/locale';
 import { blogFolderExists, findLocaleFolder, landingPageExists } from '../utils/pages';
@@ -12,6 +14,30 @@ function consumerBlogIndexExists(rootDir: string): boolean {
 function consumerBlogPostExists(rootDir: string): boolean {
   return existsSync(joinURL(rootDir, 'app', 'pages', 'blog', '[...slug].vue'))
     || existsSync(joinURL(rootDir, 'pages', 'blog', '[...slug].vue'));
+}
+
+/**
+ * Restarts Nuxt when `content/`, a locale folder, or a `docs/` or `blog/` folder in one of them
+ * appears or disappears. `builder:watch` never reports these: `@nuxt/content` ignores `content/**`.
+ */
+function watchContentFolders(nuxt: Nuxt, localeDirs: string[]) {
+  const contentDir = joinURL(nuxt.options.rootDir, 'content');
+  const roots = [contentDir, ...localeDirs];
+  const getFolders = () => roots
+    .flatMap(root => [root, joinURL(root, 'docs'), joinURL(root, 'blog')])
+    .filter(folder => existsSync(folder))
+    .join('\n');
+
+  const initialFolders = getFolders();
+  const watchedDirs = existsSync(contentDir) ? roots.filter(root => existsSync(root)) : [nuxt.options.rootDir];
+  let restarting = false;
+  const watchers = watchedDirs.map(dir => watch(dir, () => {
+    if (!restarting && getFolders() !== initialFolders) {
+      restarting = true;
+      nuxt.callHook('restart');
+    }
+  }));
+  nuxt.hook('close', () => watchers.forEach(watcher => watcher.close()));
 }
 
 export default defineNuxtModule({
@@ -50,6 +76,22 @@ export default defineNuxtModule({
       hasLanding: injectLanding,
       blogCollections,
     };
+
+    // Routes and collections depend on which of these exist at startup, so creating or
+    // deleting one while the dev server runs needs a restart.
+    if (nuxt.options.dev) {
+      watchContentFolders(nuxt, i18n.enabled
+        ? i18n.codes.map(code => joinURL(rootDir, 'content', findLocaleFolder(rootDir, code) || code))
+        : []);
+
+      const consumerPages = ['index.vue', 'blog/index.vue', 'blog/[...slug].vue']
+        .map(page => resolvePath(nuxt.options.srcDir, 'pages', page));
+      nuxt.hook('builder:watch', (event, path) => {
+        if ((event === 'add' || event === 'unlink') && consumerPages.includes(resolvePath(nuxt.options.srcDir, path))) {
+          return nuxt.callHook('restart');
+        }
+      });
+    }
 
     if (injectLanding || injectBlogIndex || injectBlogPost || i18n.enabled) {
       extendPages((pages) => {
