@@ -22,7 +22,7 @@
 
       <img
         v-if="post.image"
-        :src="post.image"
+        :src="assetUrl(post.image)"
         :alt="post.title"
         class="aspect-video w-full rounded-xl border border-border bg-muted object-cover"
       >
@@ -65,6 +65,7 @@ definePageMeta({
 const route = useRoute();
 const appConfig = useAppConfig();
 const { localePath, t } = useShadcnDocsI18n();
+const assetUrl = useAssetUrl();
 
 const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/blog');
 const basePath = computed(() => withoutTrailingSlash(localePath('/blog')) || '/blog');

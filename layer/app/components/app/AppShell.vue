@@ -61,7 +61,8 @@ onMounted(() => {
 });
 
 const { htmlAttrs: themeAttrs, forcedColorMode } = useThemes();
-const favicon = computed(() => appConfig.header?.logo?.favicon || '/favicon.ico');
+const assetUrl = useAssetUrl();
+const favicon = computed(() => assetUrl(appConfig.header?.logo?.favicon || '/favicon.ico'));
 
 useHead({
   meta: [

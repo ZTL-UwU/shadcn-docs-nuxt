@@ -8,7 +8,7 @@
       class="aspect-video overflow-hidden border-b border-border bg-muted"
     >
       <img
-        :src="post.image"
+        :src="assetUrl(post.image)"
         :alt="post.title"
         loading="lazy"
         class="size-full object-cover transition-transform duration-300 group-hover/post:scale-[1.02]"
@@ -89,6 +89,7 @@ const props = withDefaults(defineProps<{
 });
 
 const { t } = useShadcnDocsI18n();
+const assetUrl = useAssetUrl();
 
 const primaryTag = computed(() => props.post.tags?.[0]);
 

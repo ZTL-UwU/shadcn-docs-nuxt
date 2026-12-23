@@ -4,6 +4,7 @@ import type { ShadcnDocsI18nOptions } from '../utils/locale';
 import { existsSync, readdirSync } from 'node:fs';
 import { addPlugin, createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
 import { defu } from 'defu';
+import { joinURL, withoutTrailingSlash } from 'ufo';
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git';
 import { findLocaleFile, normalizeLocale, normalizeLocaleEntry, resolveI18nOptions } from '../utils/locale';
 import { getPackageJsonMetadata, resolveSiteURL } from '../utils/meta';
@@ -39,7 +40,8 @@ export default defineNuxtModule({
     const resolvedDomain = url || (isLayerStandalone ? 'https://shadcn-docs-nuxt.vercel.app' : undefined);
 
     nuxt.options.llms = defu(nuxt.options.llms, {
-      domain: resolvedDomain,
+      // `nuxt-llms` links `llms-full.txt` from the domain and knows nothing of a subpath.
+      domain: resolvedDomain && withoutTrailingSlash(joinURL(resolvedDomain, nuxt.options.app.baseURL)),
       title: siteName,
       description: meta.description || '',
       full: {
@@ -53,6 +55,9 @@ export default defineNuxtModule({
       name: siteName,
       debug: false,
     }) as typeof nuxt.options.site;
+    if (url) {
+      (nuxt.options.site as { url?: string }).url = url;
+    }
 
     nuxt.options.appConfig.header = defu(nuxt.options.appConfig.header, {
       title: siteName,

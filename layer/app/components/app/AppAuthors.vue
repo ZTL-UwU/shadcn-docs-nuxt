@@ -19,7 +19,7 @@
         >
           <UiAvatarImage
             v-if="author.avatar"
-            :src="author.avatar"
+            :src="assetUrl(author.avatar)"
             alt=""
           />
           <UiAvatarFallback class="text-xs">
@@ -56,6 +56,8 @@ withDefaults(defineProps<{
   showUsername: false,
   size: 'sm',
 });
+
+const assetUrl = useAssetUrl();
 
 function initials(name: string): string {
   return name

@@ -197,7 +197,7 @@ export function useSeo(options: UseSeoOptions) {
     return undefined;
   });
 
-  const baseUrl = computed(() => site.url ? withoutTrailingSlash(site.url) : '');
+  const baseUrl = computed(() => site.url ? withoutTrailingSlash(joinURL(site.url, runtimeConfig.app.baseURL)) : '');
   const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/');
   const canonicalUrl = computed(() => baseUrl.value ? joinURL(baseUrl.value, normalizedPath.value) : undefined);
 
@@ -214,10 +214,10 @@ export function useSeo(options: UseSeoOptions) {
   });
 
   // Canonical link + markdown twin alternate via `nuxt-agent-discovery`.
-  // Site root `/` maps to `/raw/index.md`; every other page maps to `<path>.md`.
+  // Under the raw prefix, because `<path>.md` only exists where a server can rewrite it.
   const rawPrefix = (runtimeConfig.public.agentDiscovery as { rawPrefix?: string } | undefined)?.rawPrefix || '/raw';
   useCanonical(() =>
-    normalizedPath.value === '/' ? `${rawPrefix}/index.md` : `${normalizedPath.value}.md`,
+    joinURL(rawPrefix, `${normalizedPath.value === '/' ? '/index' : normalizedPath.value}.md`),
   );
 
   // Hreflang alternate links for multi-locale sites (`prefix_except_default` aware).

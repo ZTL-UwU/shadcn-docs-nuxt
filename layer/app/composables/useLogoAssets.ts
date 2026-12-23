@@ -40,6 +40,7 @@ export function useLogoAssets() {
   const colorMode = useColorMode();
   const { t } = useShadcnDocsI18n();
   const { copy } = useCopy();
+  const assetUrl = useAssetUrl();
 
   const logo = computed(() => appConfig.header?.logo);
   const brandName = computed(() => appConfig.header?.title || logo.value?.alt || '');
@@ -53,13 +54,13 @@ export function useLogoAssets() {
     const source = showWordmark.value ? logo.value?.wordmark : logo.value;
     const light = source?.light || source?.dark || '';
     const dark = source?.dark || source?.light || '';
-    return { light, dark };
+    return { light: assetUrl(light), dark: assetUrl(dark) };
   });
 
   function urlFor(kind: AssetKind): string {
     const source = kind === 'wordmark' ? logo.value?.wordmark : logo.value;
     const isDark = colorMode.value === 'dark';
-    return (isDark ? source?.dark || source?.light : source?.light || source?.dark) || '';
+    return assetUrl((isDark ? source?.dark || source?.light : source?.light || source?.dark) || '');
   }
 
   const isSvg = (url: string) => /\.svg(?:[?#]|$)/i.test(url);
