@@ -10,6 +10,7 @@ export default defineNuxtConfig({
     resolve('./modules/config'),
     resolve('./modules/routing'),
     resolve('./modules/css'),
+    resolve('./modules/studio'),
     '@nuxt/content',
     '@nuxtjs/color-mode',
     '@nuxt/fonts',
