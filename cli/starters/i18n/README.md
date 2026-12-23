@@ -23,6 +23,9 @@ npm run generate
 
 # Preview production build
 npm run preview
+
+# Check types
+npm run typecheck
 ```
 
 ## Before you deploy
