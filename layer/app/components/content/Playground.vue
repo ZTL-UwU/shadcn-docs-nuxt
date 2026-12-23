@@ -142,7 +142,10 @@ const { t } = useShadcnDocsI18n();
 
 const loaded = ref(props.autoload);
 const ready = ref(false);
-const failed = ref(false);
+// CodeSandbox answers GitHub repositories with a bot check that refuses to be
+// framed. Only sandboxes with an `id` can be embedded; the rest get the link.
+const embeddable = computed(() => props.provider !== 'codesandbox' || !!props.id);
+const failed = ref(!embeddable.value);
 
 const providerName = computed(() => props.provider === 'codesandbox' ? 'CodeSandbox' : 'StackBlitz');
 const providerIcon = computed(() => props.provider === 'codesandbox' ? 'simple-icons:codesandbox' : 'simple-icons:stackblitz');
@@ -180,7 +183,7 @@ const embedUrl = computed(() => props.provider === 'codesandbox'
   : withQuery(baseUrl.value, { embed: 1, file: props.file }));
 
 const openUrl = computed(() => props.provider === 'codesandbox'
-  ? withQuery(baseUrl.value, { file: props.file ? `/${props.file.replace(/^\//, '')}` : undefined })
+  ? withQuery(baseUrl.value.replace('/embed/', '/s/'), { file: props.file ? `/${props.file.replace(/^\//, '')}` : undefined })
   : withQuery(baseUrl.value, { file: props.file }));
 
 function loadEmbed() {
