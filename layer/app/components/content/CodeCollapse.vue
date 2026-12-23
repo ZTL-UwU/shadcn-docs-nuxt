@@ -18,7 +18,7 @@
         type="button"
         variant="outline"
         size="sm"
-        class="pointer-events-auto"
+        class="pointer-events-auto bg-background dark:bg-card dark:hover:bg-muted"
         :aria-expanded="open"
         @click="open = !open"
       >

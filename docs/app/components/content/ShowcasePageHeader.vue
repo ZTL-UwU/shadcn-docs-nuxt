@@ -1,6 +1,7 @@
 <template>
   <DocsPageHeader
     data-slot="showcase-page-header"
+    title-as="h2"
     :page="page"
   />
 </template>

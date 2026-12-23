@@ -7,14 +7,14 @@ export interface ShellToken {
 
 /*
  * The colors Shiki's `bash` grammar gives these scopes in the layer's default
- * `github-light` / `github-dark` themes, so generated commands match fenced
+ * `github-light-default` / `github-dark` themes, so generated commands match fenced
  * `bash` blocks without shipping Shiki to the client.
  */
 const colors = {
-  command: 'color:#6F42C1;--shiki-dark:#B392F0',
-  argument: 'color:#032F62;--shiki-dark:#9ECBFF',
-  flag: 'color:#005CC5;--shiki-dark:#79B8FF',
-  operator: 'color:#D73A49;--shiki-dark:#F97583',
+  command: 'color:#953800;--shiki-dark:#B392F0',
+  argument: 'color:#0A3069;--shiki-dark:#9ECBFF',
+  flag: 'color:#0550AE;--shiki-dark:#79B8FF',
+  operator: 'color:#CF222E;--shiki-dark:#F97583',
 };
 
 const operators = new Set(['&&', '||', '|', ';']);
