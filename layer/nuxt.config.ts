@@ -1,6 +1,7 @@
 import { createResolver, extendViteConfig, useNuxt } from '@nuxt/kit';
 import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
+import { isStaticBuild } from './utils/build';
 import { getLocaleKey, getLocaleRedirect, localeUsesPrefix, resolveI18nOptions } from './utils/locale';
 
 const { resolve } = createResolver(import.meta.url);
@@ -190,7 +191,6 @@ export default defineNuxtConfig({
     'nitro:config': (nitroConfig) => {
       const nuxt = useNuxt();
       const i18n = resolveI18nOptions(nuxt.options);
-      const isStaticBuild = Boolean(nuxt.options.nitro?.static) || (nuxt.options as { _generate?: boolean })._generate === true;
       const filteredLocales = nuxt.options.runtimeConfig.public.shadcnDocs?.filteredLocales;
       const activeCodes = filteredLocales?.length
         ? filteredLocales.map(locale => locale.code)
@@ -212,7 +212,7 @@ export default defineNuxtConfig({
         // On Node/SSR deployments under `prefix` strategy, keep `/` dynamic so
         // cookie and `Accept-Language` redirects run per request instead of serving
         // a prerendered static redirect HTML file.
-        if (i18n.strategy === 'prefix' && !isStaticBuild) {
+        if (i18n.strategy === 'prefix' && !isStaticBuild(nuxt)) {
           nitroConfig.prerender.ignore.push(path => path === '/');
         }
       }

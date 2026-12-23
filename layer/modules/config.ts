@@ -1,12 +1,11 @@
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery';
-import type { Nuxt } from 'nuxt/schema';
 import type { ShadcnDocsPublicRuntimeConfig } from '../index';
 import type { ShadcnDocsI18nOptions } from '../utils/locale';
 import { existsSync, readdirSync } from 'node:fs';
-import process from 'node:process';
 import { addPlugin, createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { joinURL, withoutTrailingSlash } from 'ufo';
+import { isStaticBuild } from '../utils/build';
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git';
 import { findLocaleFile, normalizeLocale, normalizeLocaleEntry, resolveI18nOptions } from '../utils/locale';
 import { getPackageJsonMetadata, resolveSiteURL } from '../utils/meta';
@@ -24,14 +23,6 @@ interface ShadcnDocsMcpOptions {
 interface RegisterI18nModuleOptions {
   langDir: string;
   locales: Array<{ code: string; name: string; language: string; file: string; dir?: 'ltr' | 'rtl' }>;
-}
-
-function isStaticBuild(nuxt: Nuxt): boolean {
-  const preset = process.env.NITRO_PRESET || process.env.SERVER_PRESET || nuxt.options.nitro.preset;
-  const isGenerate = (nuxt.options as { _generate?: boolean })._generate === true;
-  return !nuxt.options.dev
-    && !nuxt.options._prepare
-    && (!!nuxt.options.nitro.static || isGenerate || /^(?:static|(?:github|gitlab)[-_]pages)$/.test(String(preset)));
 }
 
 export default defineNuxtModule({
