@@ -175,7 +175,7 @@ export function useSeo(options: UseSeoOptions) {
   const site = useSiteConfig();
   const appConfig = useAppConfig();
   const runtimeConfig = useRuntimeConfig();
-  const { locale, locales, defaultLocale, isEnabled: isI18nEnabled, switchLocalePath } = useShadcnDocsI18n();
+  const { locales, defaultLocale, lang, isEnabled: isI18nEnabled, switchLocalePath } = useShadcnDocsI18n();
 
   const title = computed(() => toValue(options.title));
   const description = computed(() => toValue(options.description));
@@ -197,7 +197,20 @@ export function useSeo(options: UseSeoOptions) {
     return undefined;
   });
 
-  const baseUrl = computed(() => site.url ? withoutTrailingSlash(joinURL(site.url, runtimeConfig.app.baseURL)) : '');
+  const appBaseURL = computed(() => {
+    const raw = runtimeConfig.app?.baseURL || '/';
+    return raw === '/' ? '' : withoutTrailingSlash(raw);
+  });
+  const baseUrl = computed(() => {
+    if (!site.url) {
+      return '';
+    }
+    const cleanSiteUrl = withoutTrailingSlash(site.url);
+    if (appBaseURL.value && !cleanSiteUrl.endsWith(appBaseURL.value)) {
+      return joinURL(cleanSiteUrl, appBaseURL.value);
+    }
+    return cleanSiteUrl;
+  });
   const normalizedPath = computed(() => withoutTrailingSlash(route.path) || '/');
   const canonicalUrl = computed(() => baseUrl.value ? joinURL(baseUrl.value, normalizedPath.value) : undefined);
 
@@ -210,7 +223,9 @@ export function useSeo(options: UseSeoOptions) {
     twitterDescription: description,
     ogType: type,
     ogUrl: canonicalUrl,
-    ogLocale: computed(() => isI18nEnabled.value ? locale.value : undefined),
+    ogLocale: computed(() => isI18nEnabled.value ? lang.value.replace(/-/g, '_') : undefined),
+    articlePublishedTime: computed(() => type.value === 'article' ? publishedAt.value : undefined),
+    articleModifiedTime: computed(() => type.value === 'article' ? modifiedAt.value : undefined),
   });
 
   // Canonical link + markdown twin alternate via `nuxt-agent-discovery`.
@@ -265,10 +280,21 @@ export function useSeo(options: UseSeoOptions) {
     return undefined;
   });
 
+  const resolvedStaticOgImage = computed(() => {
+    const src = staticOgImage.value;
+    if (!src) {
+      return undefined;
+    }
+    if (/^(?:https?:)?\/\//.test(src) || !baseUrl.value) {
+      return src;
+    }
+    return joinURL(baseUrl.value, src);
+  });
+
   if (staticOgImage.value) {
     useSeoMeta({
-      ogImage: staticOgImage,
-      twitterImage: staticOgImage,
+      ogImage: resolvedStaticOgImage,
+      twitterImage: resolvedStaticOgImage,
     });
   } else if (seoOgConfig !== false) {
     const ogOptions = typeof seoOgConfig === 'object' ? seoOgConfig : undefined;
@@ -301,6 +327,15 @@ export function useSeo(options: UseSeoOptions) {
   // Schema.org JSON-LD structured data
   const seoSchema = appConfig.seo?.schema;
   if (type.value === 'article') {
+    // Every crumb but the last needs a URL, so folders without a page are left out.
+    const breadcrumbItems = computed(() =>
+      (breadcrumbs.value || [])
+        .filter(item => item.page !== false)
+        .map(item => ({
+          name: item.title,
+          item: item.path,
+        })),
+    );
     const nodes = [
       defineArticle({
         '@type': 'TechArticle',
@@ -309,13 +344,9 @@ export function useSeo(options: UseSeoOptions) {
         'datePublished': publishedAt,
         'dateModified': modifiedAt,
       }),
-      defineBreadcrumb(computed(() => ({
-        // Every crumb but the last needs a URL, so folders without a page are left out.
-        itemListElement: (breadcrumbs.value || []).filter(item => item.page !== false).map(item => ({
-          name: item.title,
-          item: item.path,
-        })),
-      }))),
+      ...(breadcrumbItems.value.length > 0
+        ? [defineBreadcrumb(computed(() => ({ itemListElement: breadcrumbItems.value })))]
+        : []),
     ];
     useSchemaOrg(nodes);
   } else {

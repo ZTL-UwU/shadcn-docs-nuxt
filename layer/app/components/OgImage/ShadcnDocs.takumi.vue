@@ -98,6 +98,6 @@ const logoSrc = computed(() => {
 
 const siteHost = computed(() => siteUrl?.replace(/^https?:\/\//, '').replace(/\/+$/, '') ?? '');
 
-const displayTitle = computed(() => props.title?.slice(0, 60));
-const displayDescription = computed(() => props.description?.slice(0, 200));
+const displayTitle = computed(() => props.title ? Array.from(props.title).slice(0, 60).join('') : undefined);
+const displayDescription = computed(() => props.description ? Array.from(props.description).slice(0, 200).join('') : undefined);
 </script>

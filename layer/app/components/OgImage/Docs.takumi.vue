@@ -24,18 +24,19 @@
         v-if="title"
         class="m-0 mb-[24px] w-full max-w-[920px] text-[54px] font-bold leading-[1.12] tracking-[-0.025em] text-[#fafafa]"
       >
-        {{ title.slice(0, 60) }}
+        {{ Array.from(title).slice(0, 60).join('') }}
       </h1>
       <p
         v-if="description"
         class="m-0 w-full max-w-[900px] text-[28px] leading-[1.42] text-[#a1a1aa]"
       >
-        {{ description.slice(0, 200) }}
+        {{ Array.from(description).slice(0, 200).join('') }}
       </p>
     </div>
 
     <div class="relative flex items-center justify-between">
       <div
+        v-if="siteName"
         class="rounded-[10px] border border-[#27272a] bg-[#18181b] px-[20px] py-[9px] text-[19px] font-medium text-[#fafafa]"
       >
         {{ siteName }}

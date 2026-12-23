@@ -25,14 +25,14 @@
         v-if="title"
         class="m-0 mb-[22px] max-w-[960px] text-center text-[56px] font-bold leading-[1.12] tracking-[-0.03em] text-[#fafafa]"
       >
-        {{ title.slice(0, 60) }}
+        {{ Array.from(title).slice(0, 60).join('') }}
       </h1>
 
       <p
         v-if="description"
         class="m-0 max-w-[880px] text-center text-[28px] leading-[1.42] text-[#a1a1aa]"
       >
-        {{ description.slice(0, 200) }}
+        {{ Array.from(description).slice(0, 200).join('') }}
       </p>
     </div>
 
