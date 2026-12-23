@@ -2,6 +2,7 @@
   "common": {
     "or": "或",
     "backToHome": "返回首页",
+    "skipToContent": "跳到主要内容",
     "error": {
       "title": "页面未找到",
       "description": "很抱歉，您访问的页面未找到。"
@@ -10,7 +11,7 @@
   "docs": {
     "copy": {
       "page": "复制页面",
-      "link": "复制页面（Markdown）",
+      "link": "复制 Markdown 链接",
       "view": "以 Markdown 格式查看",
       "gpt": "在 ChatGPT 中打开",
       "claude": "在 Claude 中打开",
@@ -23,7 +24,7 @@
       "failed": "无法复制到剪贴板"
     },
     "links": "社区",
-    "toc": "在此页面上",
+    "toc": "本页目录",
     "menu": "菜单",
     "report": "提交问题报告",
     "edit": "编辑此页面",
@@ -73,8 +74,8 @@
     "description": "选择文档的样式和颜色。",
     "color": "颜色",
     "radius": "圆角",
-    "light": "明亮",
-    "dark": "黑暗",
+    "light": "浅色",
+    "dark": "深色",
     "system": "系统",
     "mode": "模式",
     "reset": "恢复默认",

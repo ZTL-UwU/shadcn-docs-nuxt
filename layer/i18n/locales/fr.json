@@ -2,6 +2,7 @@
   "common": {
     "or": "ou",
     "backToHome": "Retour à l’accueil",
+    "skipToContent": "Aller au contenu",
     "error": {
       "title": "Page non trouvée",
       "description": "Nous sommes désolés, mais la page que vous cherchez n'existe pas."

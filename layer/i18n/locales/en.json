@@ -2,6 +2,7 @@
   "common": {
     "or": "or",
     "backToHome": "Back to home",
+    "skipToContent": "Skip to content",
     "error": {
       "title": "Page not found",
       "description": "We are sorry but this page could not be found."
@@ -10,7 +11,7 @@
   "docs": {
     "copy": {
       "page": "Copy page",
-      "link": "Copy Markdown page",
+      "link": "Copy Markdown link",
       "view": "View as Markdown",
       "gpt": "Open in ChatGPT",
       "claude": "Open in Claude",

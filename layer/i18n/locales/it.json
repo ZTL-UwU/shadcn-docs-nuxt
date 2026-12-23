@@ -2,6 +2,7 @@
   "common": {
     "or": "o",
     "backToHome": "Torna alla home",
+    "skipToContent": "Vai al contenuto",
     "error": {
       "title": "Pagina non trovata",
       "description": "Ci scusiamo, ma sembra che questa pagina non sia disponibile."
@@ -10,7 +11,7 @@
   "docs": {
     "copy": {
       "page": "Copia pagina",
-      "link": "Copia pagina Markdown",
+      "link": "Copia link Markdown",
       "view": "Visualizza come Markdown",
       "gpt": "Apri in ChatGPT",
       "claude": "Apri in Claude",

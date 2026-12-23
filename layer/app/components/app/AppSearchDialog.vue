@@ -49,7 +49,7 @@
                   :class="ITEM_CLASS"
                   @select="go(item.path)"
                 >
-                  <Icon
+                  <AppIcon
                     :name="typeof item.icon === 'string' ? item.icon : 'lucide:file-text'"
                     class="text-muted-foreground"
                   />
@@ -278,6 +278,8 @@ const themeCommands = computed<ThemeCommand[]>(() => {
         keywords: [
           mode.value,
           mode.label,
+          // Languages without spaces type both words as one ("深色模式").
+          `${mode.label}${modeLabel}`,
           'theme',
           'mode',
           themeLabel,

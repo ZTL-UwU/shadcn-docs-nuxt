@@ -2,6 +2,7 @@
   "common": {
     "or": "o",
     "backToHome": "Volver al inicio",
+    "skipToContent": "Saltar al contenido",
     "error": {
       "title": "Página no encontrada",
       "description": "Lo sentimos, no se pudo encontrar esta página."
@@ -10,7 +11,7 @@
   "docs": {
     "copy": {
       "page": "Copiar página",
-      "link": "Copiar página en Markdown",
+      "link": "Copiar enlace Markdown",
       "view": "Ver como Markdown",
       "gpt": "Abrir en ChatGPT",
       "claude": "Abrir en Claude",

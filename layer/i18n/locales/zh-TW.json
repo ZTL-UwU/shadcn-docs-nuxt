@@ -2,6 +2,7 @@
   "common": {
     "or": "或",
     "backToHome": "返回首頁",
+    "skipToContent": "跳至主要內容",
     "error": {
       "title": "找不到頁面",
       "description": "很抱歉，找不到您造訪的頁面。"
@@ -73,7 +74,7 @@
     "description": "選擇文件的樣式和顏色。",
     "color": "顏色",
     "radius": "圓角",
-    "light": "明亮",
+    "light": "淺色",
     "dark": "深色",
     "system": "系統",
     "mode": "模式",
