@@ -16,7 +16,7 @@ npx create-shadcn-docs my-docs
 Or extend the layer in an existing Nuxt 4 app:
 
 ```bash
-pnpm add shadcn-docs-nuxt
+npm install nuxt shadcn-docs-nuxt
 ```
 
 ```ts
@@ -30,6 +30,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
 });
 ```
+
+Then add your first page in `content/index.md` and run `npx nuxt dev`. pnpm users need one more file, see [Manual installation](https://shadcn-docs-nuxt.vercel.app/getting-started/installation#manual-installation).
 
 No Tailwind CSS setup is required — the layer automatically injects Tailwind CSS v4, shadcn-vue OKLCH theme tokens, and `@source` paths for your `content/` and `app/` directories.
 

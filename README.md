@@ -10,7 +10,7 @@
 - **Nuxt 4 & Nuxt Content v3** — Collection-based content architecture with native SQLite support and zero boilerplate.
 - **shadcn-vue (reka-nova preset) & Tailwind CSS v4** — Crisp primitives, light/dark modes, and 12 runtime-customizable OKLCH themes with zero FOUC.
 - **Rich MDC components** — Callouts, tabs, code groups, code trees, file trees, steps, cards, accordions, package-manager tabs, lazy Mermaid diagrams, and click-to-load playgrounds.
-- **Full-text search** — Instant `⌘K` search powered by Fuse.js (CJK-friendly) with optional SQLite FTS5 mode and built-in theme commands.
+- **Full-text search** — Instant `⌘K` search powered by MiniSearch (CJK-friendly) with optional SQLite FTS5 mode and built-in theme commands.
 - **Optional i18n & Blog** — Single-locale by default, or multi-locale with `prefix_except_default` routing plus 12 built-in UI locales, and an optional first-class blog collection.
 - **SEO & AI discovery built in** — Sitemap, robots, schema.org, Takumi OG images, `/llms.txt`, `/raw/*.md`, OpenAPI discovery, and MCP tools.
 
@@ -21,7 +21,7 @@ Scaffold a new project with the official starter CLI:
 ```bash
 npx create-shadcn-docs my-docs
 cd my-docs
-pnpm dev
+npm run dev
 ```
 
 Use `--template i18n` for a multilingual starter (`en` + `zh-cn`):
