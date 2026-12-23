@@ -26,6 +26,6 @@ const props = withDefaults(defineProps<{
 const isExternal = computed(() => isExternalLink(props.to));
 const isHash = computed(() => typeof props.to === 'string' && props.to.startsWith('#'));
 const resolved = useLocalizedLink(() => props.to);
-const resolvedPrefetch = computed(() => props.prefetch ?? (isHash.value ? false : undefined));
+const resolvedPrefetch = computed(() => props.prefetch ?? (isHash.value || isExternal.value ? false : undefined));
 const resolvedRel = computed(() => props.rel ?? (props.target === '_blank' ? 'noopener noreferrer' : undefined));
 </script>

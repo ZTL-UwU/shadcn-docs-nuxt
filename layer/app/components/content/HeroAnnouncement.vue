@@ -9,7 +9,7 @@
       announcement.to && 'transition-colors hover:bg-muted',
     )"
   >
-    <Icon
+    <SmartIcon
       v-if="announcement.icon"
       :name="announcement.icon"
       class="size-3.5"

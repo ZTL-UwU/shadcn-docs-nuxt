@@ -27,6 +27,10 @@ export function useLocalizedLink(to: MaybeRefOrGetter<RouteLocationRaw | undefin
     if (firstSegment && locales.some(locale => locale.code === firstSegment)) {
       return value;
     }
-    return localePath(value);
+    // The hash is already percent-encoded, and `localePath` would encode it again.
+    const hashIndex = value.indexOf('#');
+    return hashIndex === -1
+      ? localePath(value)
+      : `${localePath(value.slice(0, hashIndex))}${value.slice(hashIndex)}`;
   });
 }
