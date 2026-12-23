@@ -59,6 +59,16 @@ export default defineNuxtConfig({
   routeRules: {
     '/zhcn': { redirect: { to: '/zh-cn', statusCode: 301 } },
     '/zhcn/**': { redirect: { to: '/zh-cn/**', statusCode: 301 } },
+    // v1 locales dropped in v2 redirect to their English counterparts.
+    '/fr': { redirect: { to: '/', statusCode: 301 } },
+    '/fr/**': { redirect: { to: '/**', statusCode: 301 } },
+    '/it': { redirect: { to: '/', statusCode: 301 } },
+    '/it/**': { redirect: { to: '/**', statusCode: 301 } },
+    '/km': { redirect: { to: '/', statusCode: 301 } },
+    '/km/**': { redirect: { to: '/**', statusCode: 301 } },
+    // v1 had two localized blog posts nested under `/blog/<locale>/v1-1`.
+    '/blog/fr/v1-1': { redirect: { to: '/blog/v1-1', statusCode: 301 } },
+    '/blog/km/v1-1': { redirect: { to: '/blog/v1-1', statusCode: 301 } },
     // v1 folder URLs (`navigation.redirect` in `_dir.yml`) keep landing on their first page.
     ...folderRedirects(''),
     ...folderRedirects('/zh-cn'),
