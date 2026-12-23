@@ -46,7 +46,14 @@ OUTPUT: Returns a structured list containing:
     const { availableLocales, defaultLocale, strategy } = getServerLocaleContext(event);
 
     // Agents may pass a BCP 47 tag from `<html lang>`, such as `zh-CN`
-    const requestedLocale = locale ? normalizeLocale(locale) : undefined;
+    const requestedLocale = locale?.trim() ? normalizeLocale(locale.trim()) : undefined;
+    if (requestedLocale && availableLocales.length > 0 && !availableLocales.includes(requestedLocale)) {
+      throw createError({
+        statusCode: 400,
+        message: `Unknown locale "${locale}". Available locales: ${availableLocales.join(', ')}`,
+      });
+    }
+
     const pages = await listAgentPages(event);
 
     return pages
@@ -58,6 +65,6 @@ OUTPUT: Returns a structured list containing:
         locale: getLocaleFromPath(page.route, availableLocales, defaultLocale, strategy),
         url: page.url,
       }))
-      .filter(page => !requestedLocale || !availableLocales.includes(requestedLocale) || page.locale === requestedLocale);
+      .filter(page => !requestedLocale || !availableLocales.length || page.locale === requestedLocale);
   },
 });
