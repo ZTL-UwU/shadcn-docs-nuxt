@@ -45,7 +45,10 @@ shadcn-docs-nuxt 不内置数学公式渲染器. 安装你需要的插件, 并�
 
       #### Centered
       When $a \ne 0$, there are two solutions to $(ax^2 + bx + c = 0)$ and they are
-      $$ x = {-b \pm \sqrt{b^2-4ac} \over 2a} $$
+
+      $$
+      x = {-b \pm \sqrt{b^2-4ac} \over 2a}
+      $$
 
       #### Math Block
       ```math
@@ -76,6 +79,19 @@ shadcn-docs-nuxt 不内置数学公式渲染器. 安装你需要的插件, 并�
           },
         },
       });
+      ```
+
+      ### 保持行内 SVG 内联显示
+      Tailwind 的默认样式会设置 `svg { display: block }`, 导致 MathJax 行内公式独占一行. 在样式表中覆盖它:
+
+      ```css [app/app.css]
+      .math-inline svg {
+        display: inline;
+      }
+
+      .math-display svg {
+        margin-inline: auto;
+      }
       ```
 
       ### 编写 LaTeX

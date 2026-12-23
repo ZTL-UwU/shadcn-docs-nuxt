@@ -45,7 +45,10 @@ shadcn-docs-nuxt doesn't bundle a math renderer. Install the plugins you want an
 
       #### Centered
       When $a \ne 0$, there are two solutions to $(ax^2 + bx + c = 0)$ and they are
-      $$ x = {-b \pm \sqrt{b^2-4ac} \over 2a} $$
+
+      $$
+      x = {-b \pm \sqrt{b^2-4ac} \over 2a}
+      $$
 
       #### Math Block
       ```math
@@ -76,6 +79,19 @@ shadcn-docs-nuxt doesn't bundle a math renderer. Install the plugins you want an
           },
         },
       });
+      ```
+
+      ### Keep Inline SVGs Inline
+      Tailwind's preflight sets `svg { display: block }`, which puts inline MathJax formulas on their own line. Override it in your stylesheet:
+
+      ```css [app/app.css]
+      .math-inline svg {
+        display: inline;
+      }
+
+      .math-display svg {
+        margin-inline: auto;
+      }
       ```
 
       ### Write LaTeX
