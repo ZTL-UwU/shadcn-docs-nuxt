@@ -173,7 +173,7 @@ badges:
 ## 属性
 
 ::field-group
-  :field{name="tree"}[文件树]
+  :field{name="tree" type="(string | { [folder]: tree })[]"}[文件树]
   :field{name="title" type="string"}[文件树标题]
   :field{name="icon" type="string"}[文件树标题图标]
   :field{name="autoSlash" type="boolean" default-value="true"}[是否自动在每个文件夹后添加斜杠]

@@ -118,7 +118,7 @@ badges:
 #code
   ```mdc
   ::steps{:level="5"}
-    ##### Multi-level headings
+    ##### Specify the level of headings to use
 
     ```mdc
     ::steps{:level="5"}

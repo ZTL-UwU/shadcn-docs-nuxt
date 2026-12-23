@@ -58,3 +58,15 @@ badges:
   ::
   ```
 ::
+
+## Props
+
+The default slot goes below the buttons.
+
+::field-group
+  :field{name="title" type="string"}[Also available as the `#title` slot]
+  :field{name="description" type="string"}[Also available as the `#description` slot]
+  :field{name="announcement" type="object"}[Pill above the title: `title`, `icon`, `to` and `target`]
+  :field{name="actions" type="object[]"}[Buttons: `name`, `to`, `target`, `variant`, `size`, `leftIcon` and `rightIcon`, as in [Button Link](/components/docs/button-link)]
+  :field{name="titleAs" type="'h1' | 'h2'" default-value="'h1'"}[Heading element of the title. Defaults to `h2` inside a [code preview](/components/docs/code-preview)]
+::

@@ -32,7 +32,7 @@ badges:
 
 ::field-group
   :field{name="title" type="string"}[Read More 标题. 内部链接默认使用页面标题]
-  :field{name="icon" type="string"}["阅读更多"的图标]
-  :field{name="to" type="string"}[链接 URL]
+  :field{name="icon" type="string" default-value="'lucide:bookmark'"}["阅读更多"的图标]
+  :field{name="to" type="string" required}[链接 URL]
   :field{name="target" type="Target"}[在链接上应用的 `target` 属性值]
 ::

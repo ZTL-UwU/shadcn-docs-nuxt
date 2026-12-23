@@ -120,7 +120,7 @@ badges:
 ## 属性
 
 ::field-group
-  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[语义颜色]
+  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[语义颜色. `neutral` 保留 `variant` 的颜色]
   :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'"}[`color` 在 v1 中的名称. `danger` 对应 `error`, `lime` 对应 `success`]
   :field{name="label" type="string"}[徽章文本. 也可以使用默认插槽]
   :field{name="icon" type="string"}[文本前的图标]

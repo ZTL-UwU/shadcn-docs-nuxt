@@ -12,7 +12,8 @@ badges:
 ## Usage
 
 ::code-preview
-:kbd{value="meta"} :kbd{value="K"} :br
+:kbd{value="meta"} :kbd{value="K"}
+
 :kbd{value="xs" size="xs"} :kbd{value="sm"} :kbd{value="md" size="md"}
 
 #code

@@ -376,7 +376,7 @@ v1 used `::div{label="..."}`{lang="mdc"} for tabs. It still works, but is deprec
   :field{name="defaultValue" type="string"}[Index or label of the tab opened first]
   :field{name="padded" type="boolean" default-value="true"}
   :field{name="disableSearch" type="boolean" default-value="false"}[For combobox variant]
-  :field{name="searchPlaceholder" type="string" default-value="'Search Tab...'"}[For combobox variant]
+  :field{name="searchPlaceholder" type="string" default-value="'Search tab...'"}[For combobox variant]
   :field{name="searchEmpty" type="string" default-value="'No tab found.'"}[For combobox variant]
   :field{name="sync" type="string"}[Sync scope]
   :field{name="hash" type="string"}[Element id to scroll to when a tab is selected]

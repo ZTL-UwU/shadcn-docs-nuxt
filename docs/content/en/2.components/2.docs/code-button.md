@@ -84,7 +84,7 @@ badges:
 ## Props
 
 ::field-group
-  :field{name="code" type="string"}[Code content to copy]
+  :field{name="code" type="string" required}[Code content to copy]
   :field{name="icon" type="string"}[Icon displayed before code]
   :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline' | 'ghost'" default-value="'outline'"}[Button variant]
   :field{name="width" type="number | string"}[Button width in pixels, or any CSS width]

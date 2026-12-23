@@ -120,7 +120,7 @@ badges:
 ## Props
 
 ::field-group
-  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[Semantic tint]
+  :field{name="color" type="'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'"}[Semantic tint. `neutral` keeps the colors of the `variant`]
   :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'"}[v1 name for `color`. `danger` maps to `error`, `lime` to `success`]
   :field{name="label" type="string"}[Badge text. Also available as the default slot]
   :field{name="icon" type="string"}[Icon before the text]

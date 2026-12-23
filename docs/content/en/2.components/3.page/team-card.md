@@ -78,3 +78,21 @@ badges:
   ::
   ```
 ::
+
+## Props
+
+#### `::team-card`{lang="mdc"}
+
+::field-group
+  :field{name="name" type="string" required}[Name. Its initials are shown when there is no avatar]
+  :field{name="title" type="string"}[Role, shown below the name]
+  :field{name="avatar" type="string"}[Avatar image URL]
+  :field{name="links" type="object[]"}[Icon links: `icon`, `to`, `target` and `label` (the accessible name)]
+  :field{name="center" type="boolean" default-value="true"}[Set to `false` to put the avatar beside the text]
+::
+
+#### `::team-card-group`{lang="mdc"}
+
+::field-group
+  :field{name="cols" type="1 | 2 | 3 | 4" default-value="2"}[Number of columns (only for desktop)]
+::

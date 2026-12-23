@@ -34,6 +34,6 @@ badges:
   :field{name="name" type="string"}[字段名称]
   :field{name="type" type="string"}[字段类型]
   :field{name="description" type="string"}[字段描述]
-  :field{name="defaultValue" type="string"}[字段默认值]
-  :field{name="required" type="boolean"}[该字段是否为必填项]
+  :field{name="defaultValue" type="string | number | boolean"}[字段默认值]
+  :field{name="required" type="boolean" default-value="false"}[该字段是否为必填项]
 ::

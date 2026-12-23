@@ -34,6 +34,6 @@ The text `required` is a UI string, translated for every [UI locale](/api/config
   :field{name="name" type="string"}[Field name]
   :field{name="type" type="string"}[Field type]
   :field{name="description" type="string"}[Field description]
-  :field{name="defaultValue" type="string"}[Field default value]
-  :field{name="required" type="boolean"}[Whether the field is required]
+  :field{name="defaultValue" type="string | number | boolean"}[Field default value]
+  :field{name="required" type="boolean" default-value="false"}[Whether the field is required]
 ::

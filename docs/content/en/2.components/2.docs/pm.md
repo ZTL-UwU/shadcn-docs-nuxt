@@ -65,3 +65,13 @@ The package managers shown can be configured in [`prose.pm`](/api/configuration/
   :pm-x{command="nuxi@latest init <project-name>" no-sync}
   ```
 ::
+
+## Props
+
+::field-group
+  :field{name="name" type="string"}[`pm-install` only. Packages to add. Without it, all dependencies are installed]
+  :field{name="saveDev" type="boolean" default-value="false"}[`pm-install` only. Add as dev dependencies]
+  :field{name="script" type="string" required}[`pm-run` only. Package script to run, with its arguments]
+  :field{name="command" type="string" required}[`pm-x` only. Package binary to run, with its arguments]
+  :field{name="noSync" type="boolean" default-value="false"}[Switch this block on its own instead of with every other one on the site]
+::

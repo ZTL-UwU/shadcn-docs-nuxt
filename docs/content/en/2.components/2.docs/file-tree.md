@@ -54,7 +54,7 @@ badges:
   title: File Tree Title
   icon: lucide:folder-tree
   autoSlash: false   # Whether to add a slash after every folder automatically
-  showArrow: true    # Whether to show the guide arrow
+  showArrow: true    # Whether to show the collapse arrow
   tree:
     - components:
       - layout:
@@ -173,7 +173,7 @@ badges:
 ## Props
 
 ::field-group
-  :field{name="tree"}[The file tree]
+  :field{name="tree" type="(string | { [folder]: tree })[]"}[The file tree]
   :field{name="title" type="string"}[File tree title]
   :field{name="icon" type="string"}[File tree title icon]
   :field{name="autoSlash" type="boolean" default-value="true"}[Whether to add a slash after every folder automatically]

@@ -32,7 +32,7 @@ badges:
 
 ::field-group
   :field{name="title" type="string"}[Read More title. Internal links default to the page title]
-  :field{name="icon" type="string"}[Read More icon]
-  :field{name="to" type="string"}[Link URL]
+  :field{name="icon" type="string" default-value="'lucide:bookmark'"}[Read More icon]
+  :field{name="to" type="string" required}[Link URL]
   :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
 ::

@@ -84,7 +84,7 @@ badges:
 ## 属性
 
 ::field-group
-  :field{name="code" type="string"}[要复制的代码内容]
+  :field{name="code" type="string" required}[要复制的代码内容]
   :field{name="icon" type="string"}[显示在代码前的图标]
   :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline' | 'ghost'" default-value="'outline'"}[按钮变体]
   :field{name="width" type="number | string"}[按钮宽度, 单位为像素, 也可以是任意 CSS 宽度]

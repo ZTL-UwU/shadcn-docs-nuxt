@@ -48,45 +48,36 @@ You can put iconify icons, emojis and urls in `smart-icon`. Smart icon will rend
 
 ::code-preview
   **Iconify**
-  <div class="space-x-2">
 
-  :smart-icon{name="lucide:box"}
-  :smart-icon{name="vscode-icons:file-type-js-official"}
-  :smart-icon{name="vscode-icons:file-type-vue"}
-
-  </div>
+  :smart-icon{name="lucide:box"} :smart-icon{name="vscode-icons:file-type-js-official"} :smart-icon{name="vscode-icons:file-type-vue"}
 
   **Emojis**
-  <div class="space-x-2">
 
-  :smart-icon{name="😍"}
-  :smart-icon{name="🚀"}
-  :smart-icon{name="🎉" :size="30"}
-
-  </div>
+  :smart-icon{name="😍"} :smart-icon{name="🚀"} :smart-icon{name="🎉" :size="30"}
 
   **URL**
-  <div class="space-x-2">
 
-  :smart-icon{name="/logo.svg"}
-  :smart-icon{name="https://vueuse.org/favicon.svg" :size="40"}
-
-  </div>
+  :smart-icon{name="/favicon.ico" :size="20"} :smart-icon{name="https://vueuse.org/favicon.svg" :size="40"}
 
 #code
   ```mdc
   **Iconify**
-  :smart-icon{name="lucide:box"}
-  :smart-icon{name="vscode-icons:file-type-js-official"}
-  :smart-icon{name="vscode-icons:file-type-vue"}
+
+  :smart-icon{name="lucide:box"} :smart-icon{name="vscode-icons:file-type-js-official"} :smart-icon{name="vscode-icons:file-type-vue"}
 
   **Emojis**
-  :smart-icon{name="😍"}
-  :smart-icon{name="🚀"}
-  :smart-icon{name="🎉" :size="30"}
+
+  :smart-icon{name="😍"} :smart-icon{name="🚀"} :smart-icon{name="🎉" :size="30"}
 
   **URL**
-  :smart-icon{name="/logo.svg"}
-  :smart-icon{name="https://vueuse.org/favicon.svg" :size="40"}
+
+  :smart-icon{name="/favicon.ico" :size="20"} :smart-icon{name="https://vueuse.org/favicon.svg" :size="40"}
   ```
+::
+
+## Props
+
+::field-group
+  :field{name="name" type="string"}[Iconify name, emoji, or image URL]
+  :field{name="size" type="number | string" default-value="'1em'"}[Size in pixels, or any CSS size]
 ::

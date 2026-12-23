@@ -65,3 +65,13 @@ badges:
   :pm-x{command="nuxi@latest init <project-name>" no-sync}
   ```
 ::
+
+## 属性
+
+::field-group
+  :field{name="name" type="string"}[仅用于 `pm-install`. 要添加的包. 不设置时安装所有依赖]
+  :field{name="saveDev" type="boolean" default-value="false"}[仅用于 `pm-install`. 添加为开发依赖]
+  :field{name="script" type="string" required}[仅用于 `pm-run`. 要运行的脚本及其参数]
+  :field{name="command" type="string" required}[仅用于 `pm-x`. 要执行的包命令及其参数]
+  :field{name="noSync" type="boolean" default-value="false"}[单独切换此代码块, 不与站点中的其他代码块同步]
+::

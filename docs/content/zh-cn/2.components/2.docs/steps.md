@@ -69,7 +69,7 @@ badges:
       ```
     ::
     ::note
-    Add `--template i18n` for a multilingual starter.
+    添加 `--template i18n` 可创建多语言模板.
     ::
     ### Install Dependencies
     ::code-group
@@ -118,7 +118,7 @@ badges:
 #code
   ```mdc
   ::steps{:level="5"}
-    ##### Multi-level headings
+    ##### Specify the level of headings to use
 
     ```mdc
     ::steps{:level="5"}
@@ -126,7 +126,7 @@ badges:
 
     ##### Available Headings
 
-    `h2` through `h6`. Defaults to `h3`.
+    `h2` 至 `h6`. 默认为 `h3`.
   ::
   ```
 ::

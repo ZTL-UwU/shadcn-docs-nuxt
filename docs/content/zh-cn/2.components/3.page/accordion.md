@@ -48,7 +48,7 @@ badges:
   #content
   Yes. It's unstyled by default, giving you freedom over the look and feel.
   ::
-  :accordion-item{label="Can it be animated?" content="Yes! You can use the transition prop to configure the animation."}
+  :accordion-item{label="可以添加动画吗?" content="可以! 你可以使用 transition 属性来配置动画."}
 ::
 ```
 ::

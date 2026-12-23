@@ -376,7 +376,7 @@ v1 使用 `::div{label="..."}`{lang="mdc"} 来定义标签页. 它仍然可用, 
   :field{name="defaultValue" type="string"}[首先打开的标签的索引或标签名]
   :field{name="padded" type="boolean" default-value="true"}
   :field{name="disableSearch" type="boolean" default-value="false"}[用于下拉框变体]
-  :field{name="searchPlaceholder" type="string" default-value="'Search Tab...'"}[用于下拉框变体]
+  :field{name="searchPlaceholder" type="string" default-value="'Search tab...'"}[用于下拉框变体]
   :field{name="searchEmpty" type="string" default-value="'No tab found.'"}[用于下拉框变体]
   :field{name="sync" type="string"}[Sync scope]
   :field{name="hash" type="string"}[选中标签页时滚动到的元素 id]
