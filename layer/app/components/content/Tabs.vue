@@ -55,6 +55,7 @@
       :key="item.value"
       :value="item.value"
       :class="panelClass(item)"
+      v-bind="variant === 'combobox' ? { 'role': 'group', 'aria-label': item.label, 'aria-labelledby': undefined } : {}"
     >
       <component :is="renderSlotItem(item, { embedCode: false })" />
     </UiTabsContent>
