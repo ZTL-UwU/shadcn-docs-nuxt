@@ -1,5 +1,14 @@
 const STORAGE_KEY = 'shadcn-docs:nav-open';
 
+function readSaved(): Record<string, boolean> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as Record<string, unknown>;
+    return Object.fromEntries(Object.entries(saved).filter((entry): entry is [string, boolean] => typeof entry[1] === 'boolean'));
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Open/closed state of sidebar folders, keyed by folder path.
  *
@@ -16,11 +25,7 @@ export function useCollapsedMap() {
     if (!restored.value) {
       restored.value = true;
       onNuxtReady(() => {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as Record<string, unknown>;
-          const entries = Object.entries(saved).filter((entry): entry is [string, boolean] => typeof entry[1] === 'boolean');
-          state.value = { ...Object.fromEntries(entries), ...state.value };
-        } catch {}
+        state.value = { ...readSaved(), ...state.value };
       });
     }
   }
@@ -33,7 +38,8 @@ export function useCollapsedMap() {
     state.value = { ...state.value, [path]: open };
     if (import.meta.client) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.value));
+        // A folder can open before the saved state is restored, so never drop saved entries.
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readSaved(), ...state.value }));
       } catch {}
     }
   }
