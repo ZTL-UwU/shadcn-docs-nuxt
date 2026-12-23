@@ -18,7 +18,10 @@
         @hydrated="mobileBarHydrated = true"
       />
 
-      <DocsPageHeader :page="page">
+      <DocsPageHeader
+        v-if="!isFullpage"
+        :page="page"
+      >
         <template #links>
           <LazyDocsPageHeaderLinks
             :path="page.path"
@@ -27,7 +30,10 @@
         </template>
       </DocsPageHeader>
 
-      <div class="docs-content mt-8 wrap-break-word">
+      <div
+        class="docs-content wrap-break-word"
+        :class="!isFullpage && 'mt-8'"
+      >
         <ContentRenderer
           :value="page"
           :data="appConfig.docs?.data"
@@ -165,8 +171,8 @@ const showToc = computed(() =>
 const showMobileAds = computed(() =>
   showToc.value && !!appConfig.toc?.carbonAds?.enable && !appConfig.toc.carbonAds.disableInMobile,
 );
-const showPrevNext = computed(() => page.value?.prevNext !== false);
-const showEditLink = computed(() => page.value?.editLink !== false);
+const showPrevNext = computed(() => !isFullpage.value && page.value?.prevNext !== false);
+const showEditLink = computed(() => !isFullpage.value && page.value?.editLink !== false);
 const sourceFile = computed(() => page.value ? `content/${page.value.stem}.${page.value.extension}` : '');
 
 const title = computed(() => page.value?.seo?.title || page.value?.title);
