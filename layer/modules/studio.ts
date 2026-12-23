@@ -1,5 +1,6 @@
-import { createResolver, defineNuxtModule, hasNuxtModule } from '@nuxt/kit';
+import { defineNuxtModule, hasNuxtModule } from '@nuxt/kit';
 import { defu } from 'defu';
+import { resolve } from 'pathe';
 
 interface StudioOptions {
   editor?: {
@@ -36,9 +37,6 @@ export default defineNuxtModule({
       return;
     }
 
-    const { resolve } = createResolver(import.meta.url);
-    const contentComponentsDir = resolve('../app/components/content');
-
     const nuxtOptions = nuxt.options as typeof nuxt.options & { studio?: StudioOptions };
     nuxtOptions.studio = defu(nuxtOptions.studio, {
       editor: {
@@ -48,9 +46,12 @@ export default defineNuxtModule({
       },
     });
 
+    // This layer's folder and the site's own.
+    const contentDirs = nuxt.options._layers.map(layer => `${resolve(layer.config.srcDir, 'components/content')}/`);
+
     nuxt.hook('components:extend', (components) => {
       for (const component of components) {
-        if (component.filePath.startsWith(`${contentComponentsDir}/`) && !component.global) {
+        if (!component.global && contentDirs.some(dir => component.filePath.startsWith(dir))) {
           component.global = true;
         }
       }
