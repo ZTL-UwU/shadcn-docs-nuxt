@@ -59,6 +59,12 @@
           :surround="surround"
           hydrate-on-visible
         />
+        <!-- The right aside, which holds the ad on wide screens, is hidden below `lg`. -->
+        <LazyDocsCarbonAds
+          v-if="showMobileAds"
+          hydrate-on-media-query="not all and (min-width: 64rem)"
+          class="mx-auto max-w-sm lg:hidden"
+        />
       </div>
     </article>
 
@@ -155,6 +161,9 @@ const showToc = computed(() =>
   && page.value?.toc !== false
   && appConfig.toc?.enable !== false
   && route.meta.toc !== false,
+);
+const showMobileAds = computed(() =>
+  showToc.value && !!appConfig.toc?.carbonAds?.enable && !appConfig.toc.carbonAds.disableInMobile,
 );
 const showPrevNext = computed(() => page.value?.prevNext !== false);
 const showEditLink = computed(() => page.value?.editLink !== false);
