@@ -1,7 +1,7 @@
 <template>
   <nav
     v-if="newer || older"
-    :aria-label="t('blog.title')"
+    :aria-label="t('docs.surround')"
     class="grid grid-cols-1 gap-4 sm:grid-cols-2"
     data-slot="blog-surround"
   >

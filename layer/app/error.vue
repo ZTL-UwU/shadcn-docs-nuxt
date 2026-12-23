@@ -1,6 +1,10 @@
 <template>
   <AppShell>
-    <main class="mx-auto flex w-full max-w-(--container-max-width) flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="outline-none mx-auto flex w-full max-w-(--container-max-width) flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8"
+    >
       <LazyAppError
         :status-code="statusCode"
         :title="errorTitle"
@@ -18,6 +22,7 @@ const props = defineProps<{
   error: NuxtError;
 }>();
 
+const appConfig = useAppConfig();
 const { localePath, t } = useShadcnDocsI18n();
 
 const statusCode = computed(() => props.error.statusCode || 500);
@@ -31,6 +36,7 @@ const errorDescription = computed(() =>
 );
 
 useSeoMeta({
+  titleTemplate: appConfig.seo?.titleTemplate,
   title: errorTitle,
   description: errorDescription,
 });

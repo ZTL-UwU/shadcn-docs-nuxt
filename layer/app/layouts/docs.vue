@@ -1,7 +1,9 @@
 <template>
   <main
+    id="main-content"
+    tabindex="-1"
     data-slot="docs-layout"
-    class="min-h-[calc(100svh-var(--docs-offset))] flex-1"
+    class="min-h-[calc(100svh-var(--docs-offset))] flex-1 scroll-mt-(--docs-offset) outline-none"
   >
     <div class="mx-auto w-full max-w-(--container-max-width) px-4 sm:px-6 lg:px-8">
       <!-- A page opts out of the sidebar by rendering `data-docs-aside="false"` (frontmatter `aside: false` or `fullpage`). -->

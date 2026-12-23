@@ -4,11 +4,11 @@
     class="mx-auto max-w-lg border-0 py-16"
   >
     <UiEmptyHeader>
-      <p class="font-mono text-6xl font-semibold tracking-tighter text-foreground/15 tabular-nums">
+      <p class="font-mono text-6xl font-semibold tracking-tighter text-muted-foreground tabular-nums">
         {{ statusCode }}
       </p>
       <UiEmptyTitle class="text-2xl font-semibold tracking-tight">
-        {{ title }}
+        <h1>{{ title }}</h1>
       </UiEmptyTitle>
       <UiEmptyDescription>
         {{ description }}

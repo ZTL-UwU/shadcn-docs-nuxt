@@ -13,11 +13,14 @@
         v-bind="linked && author.to ? { to: author.to, target: author.target } : {}"
         class="group/author inline-flex items-center gap-2 text-sm"
       >
-        <UiAvatar :size="size">
+        <UiAvatar
+          :size="size"
+          aria-hidden="true"
+        >
           <UiAvatarImage
             v-if="author.avatar"
             :src="author.avatar"
-            :alt="author.name"
+            alt=""
           />
           <UiAvatarFallback class="text-xs">
             {{ initials(author.name) }}

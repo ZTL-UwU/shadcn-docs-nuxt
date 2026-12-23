@@ -3,6 +3,13 @@
     class="flex min-h-svh flex-col bg-background text-foreground antialiased"
     :class="{ 'has-sub-header': subNavigationMode === 'header' }"
   >
+    <a
+      href="#main-content"
+      class="fixed top-2 left-2 z-60 -translate-y-20 rounded-lg border bg-background px-3 py-2 text-sm font-medium outline-none focus-visible:translate-y-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      {{ t('common.skipToContent') }}
+    </a>
+
     <NuxtLoadingIndicator
       v-if="showLoadingIndicator && appConfig.docs?.loadingIndicator !== false"
       color="var(--primary)"
@@ -38,7 +45,7 @@ withDefaults(defineProps<{
 
 const appConfig = useAppConfig();
 const colorMode = useColorMode();
-const { lang, dir } = useShadcnDocsI18n();
+const { lang, dir, t } = useShadcnDocsI18n();
 
 const toasterReady = ref(false);
 onMounted(() => {

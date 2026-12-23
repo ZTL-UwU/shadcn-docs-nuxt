@@ -1,6 +1,7 @@
 <template>
   <aside
     data-slot="docs-aside-left"
+    :aria-label="t('nav.label')"
     class="sticky top-(--docs-offset) h-[calc(100svh-var(--docs-offset))] w-52 shrink-0 xl:w-60"
   >
     <div
@@ -20,6 +21,7 @@
 
 <script setup lang="ts">
 const route = useRoute();
+const { t } = useShadcnDocsI18n();
 const scroller = useTemplateRef<HTMLElement>('scroller');
 
 // Server markup rendered for an earlier route must not be hydrated against a
