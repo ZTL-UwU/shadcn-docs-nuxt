@@ -1,10 +1,12 @@
 import type { Nuxt } from 'nuxt/schema';
 import { existsSync, watch } from 'node:fs';
-import { createResolver, defineNuxtModule, extendPages } from '@nuxt/kit';
+import { createResolver, defineNuxtModule, extendPages, logger } from '@nuxt/kit';
 import { resolve as resolvePath } from 'pathe';
 import { joinURL } from 'ufo';
 import { getLocaleKey, resolveI18nOptions } from '../utils/locale';
 import { blogFolderExists, findLocaleFolder, landingPageExists } from '../utils/pages';
+
+const log = logger.withTag('shadcn-docs');
 
 function consumerBlogIndexExists(rootDir: string): boolean {
   return existsSync(joinURL(rootDir, 'app', 'pages', 'blog', 'index.vue'))
@@ -49,6 +51,10 @@ export default defineNuxtModule({
     const rootDir = nuxt.options.rootDir;
 
     const i18n = resolveI18nOptions(nuxt.options);
+
+    if (rootDir !== resolve('..') && !existsSync(joinURL(rootDir, 'content'))) {
+      log.warn('No `content/` folder found, so the site has no pages. Create `content/index.md` to start.');
+    }
 
     // Determine whether optional blog routes should be injected
     const blogEnabled = nuxt.options.shadcnDocs?.blog !== false;
