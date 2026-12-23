@@ -5,10 +5,10 @@
     class="my-5 text-sm [[data-slot=field-group]_&]:my-0 [[data-slot=field-group]_&]:py-4"
   >
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <code class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem] font-semibold text-foreground">{{ name }}</code>
+      <code class="max-w-full rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem] font-semibold wrap-break-word text-foreground">{{ name }}</code>
       <code
         v-if="type"
-        class="font-mono text-[0.8125rem] text-muted-foreground"
+        class="max-w-full font-mono text-[0.8125rem] wrap-break-word text-muted-foreground"
       >{{ type }}</code>
       <span
         v-if="required"
@@ -31,12 +31,12 @@
 </template>
 
 <script setup lang="ts">
-const { as = 'div' } = defineProps<{
+const { as = 'div', defaultValue = undefined } = defineProps<{
   name?: string;
   type?: string;
   description?: string;
   required?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string | number | boolean;
   as?: string;
 }>();
 

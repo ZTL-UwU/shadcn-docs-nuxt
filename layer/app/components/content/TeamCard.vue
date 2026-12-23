@@ -2,7 +2,7 @@
   <div
     data-slot="team-card"
     :class="cn(
-      'flex gap-4 rounded-xl bg-card p-5 text-card-foreground ring-1 ring-foreground/10',
+      'flex min-w-0 gap-4 rounded-xl bg-card p-5 text-card-foreground ring-1 ring-foreground/10',
       center ? 'flex-col items-center text-center' : 'flex-row items-start',
     )"
   >
@@ -14,7 +14,7 @@
       />
       <UiAvatarFallback>{{ initials }}</UiAvatarFallback>
     </UiAvatar>
-    <div :class="cn('flex min-w-0 flex-col gap-1', center && 'items-center')">
+    <div :class="cn('flex max-w-full min-w-0 flex-col gap-1 wrap-break-word [&>p]:max-w-full', center && 'items-center')">
       <p class="font-medium text-foreground">
         {{ name }}
       </p>
@@ -35,17 +35,16 @@
           variant="ghost"
           size="icon-sm"
         >
-          <NuxtLink
+          <AppLink
             :to="link.to"
-            :target="link.target ?? '_blank'"
-            rel="noopener noreferrer"
+            :target="link.target ?? (isExternalLink(link.to) ? '_blank' : undefined)"
             :aria-label="link.label ?? link.to"
           >
             <Icon
               :name="link.icon"
               aria-hidden="true"
             />
-          </NuxtLink>
+          </AppLink>
         </UiButton>
       </div>
     </div>

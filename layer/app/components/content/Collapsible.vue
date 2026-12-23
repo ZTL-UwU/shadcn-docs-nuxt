@@ -9,16 +9,16 @@
         type="button"
         :class="cn(
           'group/trigger flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline',
-          variant === 'card' && 'w-full justify-between px-4 py-3 text-foreground',
+          variant === 'card' && 'w-full justify-between gap-4 px-4 py-3 text-foreground',
         )"
       >
         <Icon
           v-if="variant !== 'card'"
           :name="icon"
-          class="size-4 transition-transform group-data-[state=open]/trigger:rotate-180"
+          class="size-4 shrink-0 transition-transform group-data-[state=open]/trigger:rotate-180"
           aria-hidden="true"
         />
-        <span>
+        <span class="min-w-0 text-left wrap-break-word">
           <slot
             name="title"
             mdc-unwrap="p"
@@ -27,7 +27,7 @@
         <Icon
           v-if="variant === 'card'"
           name="lucide:chevrons-up-down"
-          class="size-4 text-muted-foreground"
+          class="size-4 shrink-0 text-muted-foreground"
           aria-hidden="true"
         />
       </button>
@@ -35,7 +35,7 @@
     <UiCollapsibleContent>
       <div
         :class="cn(
-          'text-sm [&>*:first-child]:mt-0! [&>*:last-child]:mb-0!',
+          'text-sm wrap-break-word [&>*:first-child]:mt-0! [&>*:last-child]:mb-0!',
           variant === 'card' ? 'border-t border-border px-4 py-3' : 'mt-3 border-l border-border pl-4',
         )"
       >
