@@ -46,7 +46,9 @@ const linkSchema = z.object({
 function createLandingSchema() {
   return z.object({
     seo: seoSchema,
-    sitemap: z.boolean().default(true),
+    // `@nuxtjs/sitemap` writes `null` for `sitemap: false` / `noindex` pages in
+    // `content:file:afterParse`; `.default(true)` would overwrite `null` back to `true`.
+    sitemap: z.boolean().optional(),
     modifiedAt: z.string().optional(),
   });
 }
@@ -56,7 +58,7 @@ function createDocsSchema() {
     // Docus standard frontmatter
     links: z.array(linkSchema).optional(),
     seo: seoSchema,
-    sitemap: z.boolean().default(true),
+    sitemap: z.boolean().optional(),
     modifiedAt: z.string().optional(),
 
     // shadcn-docs-nuxt frontmatter
@@ -86,7 +88,7 @@ function createDocsSchema() {
 function createBlogSchema() {
   return z.object({
     seo: seoSchema,
-    sitemap: z.boolean().default(true),
+    sitemap: z.boolean().optional(),
     modifiedAt: z.string().optional(),
     date: z.date().optional(),
     image: property(z.string()).editor({ input: 'media' }).optional(),

@@ -1,12 +1,29 @@
 import { queryCollection } from '@nuxt/content/server';
-import { getCollectionsToQuery, getServerLocaleContext, isNavigationPath } from '../../utils/content';
+import { localeUsesPrefix, normalizeLocale } from '../../../utils/locale';
+import {
+  getCollectionsToQuery,
+  getLocaleFromPath,
+  getServerLocaleContext,
+  isNavigationPath,
+} from '../../utils/content';
 
 interface SitemapContentPage {
   path?: string;
-  sitemap?: boolean;
+  sitemap?: boolean | number | null;
   modifiedAt?: string;
   date?: string | Date;
   meta?: Record<string, unknown>;
+}
+
+interface SitemapAlternative {
+  hreflang: string;
+  href: string;
+}
+
+interface SitemapEntry {
+  loc: string;
+  lastmod?: string;
+  alternatives?: SitemapAlternative[];
 }
 
 function formatLastmod(value: unknown): string | undefined {
@@ -19,13 +36,49 @@ function formatLastmod(value: unknown): string | undefined {
   return undefined;
 }
 
+function isExcludedFromSitemap(page: SitemapContentPage): boolean {
+  // `@nuxtjs/sitemap` turns `sitemap: false` and `robots: noindex` into `null`
+  // during `content:file:afterParse`, while SQLite may read booleans as `0`/`1`.
+  if (page.sitemap === false || page.sitemap === null || page.sitemap === 0) {
+    return true;
+  }
+  return page.meta?.sitemap === false;
+}
+
+function getCanonicalRouteKey(
+  path: string,
+  locale: string | undefined,
+  defaultLocale: string | undefined,
+  strategy: string,
+): string {
+  const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (!locale || !localeUsesPrefix(locale, defaultLocale, strategy)) {
+    return normalized;
+  }
+  const prefix = `/${locale}`;
+  if (normalized === prefix) {
+    return '/';
+  }
+  return normalized.startsWith(`${prefix}/`) ? normalized.slice(prefix.length) : normalized;
+}
+
 /**
  * Content-backed URL source for `@nuxtjs/sitemap`.
  * Queries docs, landing, and optional blog collections across all active locales,
- * honours `sitemap: false` frontmatter, and skips `.navigation` entries.
+ * honours `sitemap: false` frontmatter, skips `.navigation` entries, and attaches
+ * `hreflang` alternates only for translations that actually exist.
  */
 export default defineSitemapEventHandler(async (event) => {
-  const { availableLocales, hasLanding, blogCollections } = getServerLocaleContext(event);
+  const { availableLocales, defaultLocale, strategy, hasLanding, blogCollections } = getServerLocaleContext(event);
+  const publicConfig = useRuntimeConfig(event).public as {
+    shadcnDocs?: { filteredLocales?: Array<{ code: string; language?: string }> };
+  };
+  const languageByCode = new Map(
+    (publicConfig.shadcnDocs?.filteredLocales || []).map(locale => [
+      normalizeLocale(locale.code),
+      locale.language || locale.code,
+    ]),
+  );
 
   const collections = [
     ...getCollectionsToQuery(availableLocales, 'docs'),
@@ -33,7 +86,7 @@ export default defineSitemapEventHandler(async (event) => {
     ...(blogCollections !== undefined ? blogCollections : getCollectionsToQuery(availableLocales, 'blog')),
   ];
 
-  const urls: Array<{ loc: string; lastmod?: string }> = [];
+  const urls: SitemapEntry[] = [];
   const seen = new Set<string>();
 
   interface SitemapQuery {
@@ -60,8 +113,7 @@ export default defineSitemapEventHandler(async (event) => {
       const path = page.path || '/';
 
       if (
-        page.sitemap === false
-        || meta.sitemap === false
+        isExcludedFromSitemap(page)
         || isNavigationPath(path)
         || seen.has(path)
       ) {
@@ -82,6 +134,51 @@ export default defineSitemapEventHandler(async (event) => {
         seen.add(blogIndex);
         urls.push({ loc: blogIndex });
       }
+    }
+  }
+
+  if (availableLocales.length > 1) {
+    const translations = new Map<string, Map<string, string>>();
+    for (const entry of urls) {
+      const locale = getLocaleFromPath(entry.loc, availableLocales, defaultLocale, strategy);
+      if (!locale) {
+        continue;
+      }
+      const key = getCanonicalRouteKey(entry.loc, locale, defaultLocale, strategy);
+      let group = translations.get(key);
+      if (!group) {
+        group = new Map<string, string>();
+        translations.set(key, group);
+      }
+      group.set(locale, entry.loc);
+    }
+
+    for (const entry of urls) {
+      const locale = getLocaleFromPath(entry.loc, availableLocales, defaultLocale, strategy);
+      if (!locale) {
+        continue;
+      }
+      const key = getCanonicalRouteKey(entry.loc, locale, defaultLocale, strategy);
+      const group = translations.get(key);
+      if (!group || group.size <= 1) {
+        continue;
+      }
+
+      const alternatives: SitemapAlternative[] = [];
+      for (const code of availableLocales) {
+        const href = group.get(code);
+        if (href) {
+          alternatives.push({
+            hreflang: languageByCode.get(code) || code,
+            href,
+          });
+        }
+      }
+      const defaultHref = defaultLocale ? group.get(defaultLocale) : undefined;
+      if (defaultHref) {
+        alternatives.push({ hreflang: 'x-default', href: defaultHref });
+      }
+      entry.alternatives = alternatives;
     }
   }
 
