@@ -1,7 +1,9 @@
+import type { Nuxt } from 'nuxt/schema';
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery';
 import type { ShadcnDocsPublicRuntimeConfig } from '../index';
 import type { ShadcnDocsI18nOptions } from '../utils/locale';
 import { existsSync, readdirSync } from 'node:fs';
+import process from 'node:process';
 import { addPlugin, createResolver, defineNuxtModule, hasNuxtModule, installModule, logger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { joinURL, withoutTrailingSlash } from 'ufo';
@@ -23,6 +25,13 @@ interface RegisterI18nModuleOptions {
   locales: Array<{ code: string; name: string; language: string; file: string; dir?: 'ltr' | 'rtl' }>;
 }
 
+function isStaticBuild(nuxt: Nuxt): boolean {
+  const preset = process.env.NITRO_PRESET || process.env.SERVER_PRESET || nuxt.options.nitro.preset;
+  return !nuxt.options.dev
+    && !nuxt.options._prepare
+    && (!!nuxt.options.nitro.static || /^(?:static|(?:github|gitlab)[-_]pages)$/.test(String(preset)));
+}
+
 export default defineNuxtModule({
   meta: {
     name: 'shadcn-docs:config',
@@ -33,7 +42,12 @@ export default defineNuxtModule({
     const dir = nuxt.options.rootDir;
     const isLayerStandalone = dir === layerRoot;
 
-    const url = resolveSiteURL(nuxt.options.site);
+    let url = resolveSiteURL(nuxt.options.site);
+    if (!url && !isLayerStandalone && isStaticBuild(nuxt)) {
+      // The sitemap cannot be prerendered without a URL and would fail the whole build.
+      url = 'http://localhost:3000';
+      log.warn(`No site URL found, so links in the sitemap, OG images and \`llms.txt\` point to ${url}. Set \`site.url\` in nuxt.config.ts or NUXT_SITE_URL before you deploy.`);
+    }
     const meta = await getPackageJsonMetadata(dir);
     const gitInfo = await getLocalGitInfo(dir) || getGitEnv();
     const siteName = (typeof nuxt.options.site === 'object' && nuxt.options.site?.name) || meta.name || gitInfo?.name || '';
