@@ -1,7 +1,8 @@
 <template>
   <li
     data-slot="docs-navigation-item"
-    class="min-w-0 [&:first-child>div:first-child]:pt-0"
+    :data-group="(isFolder && folderStyle === 'group') || undefined"
+    class="min-w-0 not-data-group:[[data-group]+&]:mt-4 [&:first-child>div:first-child]:pt-0"
   >
     <!-- Group: a static heading with the children listed flat underneath. -->
     <template v-if="isFolder && folderStyle === 'group'">

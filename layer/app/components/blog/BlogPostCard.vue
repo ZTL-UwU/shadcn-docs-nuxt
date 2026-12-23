@@ -54,7 +54,7 @@
         v-if="hasExcerpt"
         :value="post"
         excerpt
-        class="line-clamp-3 text-sm leading-relaxed text-muted-foreground [&_p]:inline"
+        class="line-clamp-3 text-sm leading-relaxed text-muted-foreground [&_p]:inline [&_p]:leading-relaxed"
       />
       <p
         v-else-if="post.description"

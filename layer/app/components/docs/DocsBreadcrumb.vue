@@ -8,7 +8,7 @@
         v-for="(item, index) in items"
         :key="item.path"
       >
-        <UiBreadcrumbItem>
+        <UiBreadcrumbItem class="max-w-full min-w-0">
           <UiBreadcrumbPage
             v-if="index === items.length - 1"
             class="truncate"
