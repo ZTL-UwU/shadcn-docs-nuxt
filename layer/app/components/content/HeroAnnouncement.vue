@@ -1,9 +1,13 @@
 <template>
-  <AppLink
+  <component
+    :is="announcement.to ? AppLink : 'span'"
     :to="announcement.to"
-    :target="announcement.target"
+    :target="announcement.to ? announcement.target : undefined"
     data-slot="hero-announcement"
-    class="group/announcement inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted"
+    :class="cn(
+      'group/announcement inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-xs',
+      announcement.to && 'transition-colors hover:bg-muted',
+    )"
   >
     <Icon
       v-if="announcement.icon"
@@ -13,14 +17,18 @@
     />
     {{ announcement.title }}
     <Icon
+      v-if="announcement.to"
       name="lucide:arrow-right"
       class="size-3.5 text-muted-foreground transition-transform group-hover/announcement:translate-x-0.5"
       aria-hidden="true"
     />
-  </AppLink>
+  </component>
 </template>
 
 <script setup lang="ts">
+import { AppLink } from '#components';
+import { cn } from '../../lib/utils';
+
 export interface HeroAnnouncementData {
   title: string;
   icon?: string;

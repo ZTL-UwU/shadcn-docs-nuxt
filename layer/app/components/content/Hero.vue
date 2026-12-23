@@ -7,14 +7,17 @@
       v-if="announcement"
       :announcement="announcement"
     />
-    <h1 class="max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-balance text-foreground md:text-5xl">
+    <component
+      :is="titleAs ?? (inPreview ? 'h2' : 'h1')"
+      class="w-full max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-balance wrap-break-word text-foreground md:text-5xl"
+    >
       <slot
         name="title"
         mdc-unwrap="p"
       >
         {{ title }}
       </slot>
-    </h1>
+    </component>
     <p
       v-if="description || $slots.description"
       class="max-w-2xl text-base text-balance text-muted-foreground md:text-lg"
@@ -43,6 +46,7 @@
 <script setup lang="ts">
 import type { HeroAction } from './HeroActions.vue';
 import type { HeroAnnouncementData } from './HeroAnnouncement.vue';
+import { IN_CODE_PREVIEW } from '../../utils/mdcSlots';
 
 /** Centered landing section. */
 defineProps<{
@@ -50,5 +54,9 @@ defineProps<{
   description?: string;
   announcement?: HeroAnnouncementData;
   actions?: HeroAction[];
+  /** Heading element of the title. `h1`, or `h2` inside a `::code-preview`. */
+  titleAs?: 'h1' | 'h2';
 }>();
+
+const inPreview = inject(IN_CODE_PREVIEW, false);
 </script>

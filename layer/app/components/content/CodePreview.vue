@@ -16,3 +16,9 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { IN_CODE_PREVIEW } from '../../utils/mdcSlots';
+
+provide(IN_CODE_PREVIEW, true);
+</script>
