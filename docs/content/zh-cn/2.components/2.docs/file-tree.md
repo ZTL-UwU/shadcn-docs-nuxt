@@ -38,7 +38,7 @@ badges:
         - Footer.vue
       - composables:
         - useErrorHandler.ts
-      - ^app.vue^ # This is highlighted
+      - ^app.vue^ # 此项会高亮显示
     - docs:
       - index.md
   ---
