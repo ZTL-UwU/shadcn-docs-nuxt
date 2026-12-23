@@ -19,6 +19,11 @@ function isTypingTarget(target: EventTarget | null): boolean {
     || target.isContentEditable;
 }
 
+/** `event.target` is retargeted to the host element of a shadow root, such as Nuxt Studio's editor. */
+function getEventTarget(event: KeyboardEvent): EventTarget | null {
+  return event.composedPath()[0] ?? event.target;
+}
+
 function matchesShortcut(shortcut: string, event: KeyboardEvent): boolean {
   const parts = shortcut.toLowerCase().split('_').filter(Boolean);
   if (!parts.length) {
@@ -62,7 +67,7 @@ export function useShortcuts(shortcuts: MaybeRefOrGetter<ShortcutsMap>) {
       }
 
       const config = typeof entry === 'function' ? { handler: entry } : entry;
-      if (!config.usingInput && isTypingTarget(event.target)) {
+      if (!config.usingInput && isTypingTarget(getEventTarget(event))) {
         continue;
       }
 
