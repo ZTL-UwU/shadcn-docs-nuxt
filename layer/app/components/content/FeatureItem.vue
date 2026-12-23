@@ -1,17 +1,15 @@
 <template>
-  <component
-    :is="to ? AppLink : 'div'"
-    :to="to"
-    :target="to ? target : undefined"
+  <div
     data-slot="feature-item"
     :class="cn(
-      'flex flex-col gap-2 border-r border-b border-border p-6 text-sm no-underline',
-      to && 'outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
+      'relative flex min-w-0 flex-col gap-2 border-r border-b border-border p-6 text-sm wrap-break-word',
+      to && [blockLinkClasses.root, blockLinkClasses.content, 'transition-colors hover:bg-muted/40'],
       props.class,
     )"
   >
     <p
       v-if="icon || title || $slots.title"
+      :id="to ? titleId : undefined"
       class="flex items-center gap-2 font-medium text-foreground"
     >
       <Icon
@@ -20,12 +18,14 @@
         class="size-4 shrink-0 text-muted-foreground"
         aria-hidden="true"
       />
-      <slot
-        name="title"
-        mdc-unwrap="p"
-      >
-        {{ title }}
-      </slot>
+      <span class="min-w-0">
+        <slot
+          name="title"
+          mdc-unwrap="p"
+        >
+          {{ title }}
+        </slot>
+      </span>
     </p>
     <div
       v-if="description || $slots.description || $slots.default"
@@ -36,13 +36,21 @@
       </slot>
       <slot />
     </div>
-  </component>
+    <AppLink
+      v-if="to"
+      :to="to"
+      :target="target"
+      :aria-label="title"
+      :aria-labelledby="title ? undefined : titleId"
+      :class="blockLinkClasses.overlay"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import { AppLink } from '#components';
 import { cn } from '../../lib/utils';
+import { blockLinkClasses } from '../../utils/mdcSlots';
 
 /** One cell of a `FeatureGrid`. */
 const props = defineProps<{
@@ -53,4 +61,6 @@ const props = defineProps<{
   target?: string;
   class?: HTMLAttributes['class'];
 }>();
+
+const titleId = useId();
 </script>

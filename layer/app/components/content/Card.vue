@@ -1,12 +1,9 @@
 <template>
-  <component
-    :is="to ? AppLink : 'div'"
-    :to="to"
-    :target="to ? resolvedTarget : undefined"
+  <div
     data-slot="prose-card"
     :class="cn(
       'group/card relative my-4 flex flex-col overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10',
-      to && 'transition-colors hover:bg-muted/50',
+      to && [blockLinkClasses.root, 'transition-colors hover:bg-muted/50'],
       '[[data-slot=card-group]_&]:my-0',
       props.class,
     )"
@@ -17,7 +14,7 @@
       :alt="title || ''"
       class="aspect-video w-full border-b border-border object-cover"
     />
-    <div :class="cn('flex flex-1 gap-4 p-5', horizontal ? 'flex-row items-start' : 'flex-col')">
+    <div :class="cn('relative flex flex-1 gap-4 p-5', horizontal ? 'flex-row items-start' : 'flex-col')">
       <div
         v-if="icon"
         :class="cn('flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background', iconColor)"
@@ -29,10 +26,13 @@
           aria-hidden="true"
         />
       </div>
-      <div class="min-w-0 flex-1 space-y-1.5">
+      <div
+        :id="to ? contentId : undefined"
+        :class="cn('min-w-0 flex-1 space-y-1.5 wrap-break-word', to && blockLinkClasses.content)"
+      >
         <p
           v-if="title || $slots.title"
-          class="pr-6 text-base leading-snug font-medium text-foreground"
+          :class="cn('text-base leading-snug font-medium text-foreground', to && showLinkIcon && 'pr-6')"
         >
           <slot
             name="title"
@@ -57,31 +57,38 @@
           <slot />
         </div>
       </div>
+      <Icon
+        v-if="to && showLinkIcon"
+        name="lucide:arrow-up-right"
+        class="absolute top-5 right-4 size-4 text-muted-foreground transition-colors group-hover/card:text-foreground"
+        aria-hidden="true"
+      />
     </div>
     <div
       v-if="$slots.footer"
-      class="border-t border-border bg-muted/40 px-5 py-3 text-muted-foreground"
+      :class="cn('border-t border-border bg-muted/40 px-5 py-3 text-muted-foreground', to && blockLinkClasses.content)"
     >
       <slot
         name="footer"
         mdc-unwrap="p"
       />
     </div>
-    <Icon
-      v-if="to && showLinkIcon"
-      name="lucide:arrow-up-right"
-      :class="cn('absolute right-4 size-4 text-muted-foreground transition-colors group-hover/card:text-foreground', img ? 'top-[calc(56.25%+1.25rem)]' : 'top-5')"
-      aria-hidden="true"
+    <AppLink
+      v-if="to"
+      :to="to"
+      :target="resolvedTarget"
+      :aria-label="title"
+      :aria-labelledby="title ? undefined : contentId"
+      :class="blockLinkClasses.overlay"
     />
-  </component>
+  </div>
 </template>
 
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 import type { ProseColor } from '../../utils/mdcSlots';
-import { AppLink } from '#components';
 import { cn } from '../../lib/utils';
-import { proseColorClasses, resolveProseColor } from '../../utils/mdcSlots';
+import { blockLinkClasses, proseColorClasses, resolveProseColor } from '../../utils/mdcSlots';
 
 const props = withDefaults(defineProps<{
   title?: string;
@@ -102,6 +109,7 @@ const props = withDefaults(defineProps<{
   showLinkIcon: true,
 });
 
+const contentId = useId();
 const resolvedTarget = computed(() => props.target ?? (isExternalLink(props.to) ? '_blank' : undefined));
 const iconColor = computed(() => props.color ? proseColorClasses[resolveProseColor(props.color)].icon : 'text-foreground');
 </script>

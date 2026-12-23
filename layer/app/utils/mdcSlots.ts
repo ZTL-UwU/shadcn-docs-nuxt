@@ -1,4 +1,4 @@
-import type { Slot, VNode, VNodeArrayChildren } from 'vue';
+import type { InjectionKey, Slot, VNode, VNodeArrayChildren } from 'vue';
 import { camelize, cloneVNode, Comment, Fragment, isVNode, Text } from 'vue';
 
 /**
@@ -176,6 +176,22 @@ export function warnDeprecated(id: string, message: string) {
   warned.add(id);
   console.warn(`[shadcn-docs] ${message}`);
 }
+
+/** Provided by `CodePreview`, so a `Hero` shown as an example does not add an `h1` to the page. */
+export const IN_CODE_PREVIEW: InjectionKey<boolean> = Symbol('shadcn-docs:in-code-preview');
+
+/**
+ * Classes for blocks that are a link as a whole (`Callout`, `Card` and
+ * `FeatureItem` with `to`). The link is an overlay next to the content, never
+ * around it: the content is markdown and may hold links of its own, and nested
+ * `<a>` elements break hydration of the whole page. Links and buttons in the
+ * content stay above the overlay.
+ */
+export const blockLinkClasses = {
+  root: 'isolate',
+  overlay: 'absolute inset-0 z-1 rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
+  content: '[&_:is(a,button)]:z-2 [&_:is(a,button):not(.absolute)]:relative',
+};
 
 export type ProseColor = 'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error';
 
