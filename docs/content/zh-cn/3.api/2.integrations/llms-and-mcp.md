@@ -12,7 +12,7 @@ shadcn-docs-nuxt 会以 AI 工具和智能体可以读取的格式提供你的�
 
 | 路径 | 提供的内容 |
 | --- | --- |
-| `/llms.txt` | 面向 LLM 的所有页面索引. ([nuxt-llms](https://github.com/nuxtlabs/nuxt-llms)) |
+| `/llms.txt` | 面向 LLM 的所有页面索引. ([nuxt-llms](https://github.com/nuxt-content/nuxt-llms)) |
 | `/llms-full.txt` | 将所有页面的内容合并在一个文件中. |
 | `/raw/<path>.md` | 页面的 Markdown 源码. 页面也会通过 `<link rel="alternate">` 链接到它. |
 | `/mcp` | 一个 [Model Context Protocol](https://modelcontextprotocol.io/) 服务器. |
@@ -25,7 +25,7 @@ shadcn-docs-nuxt 会以 AI 工具和智能体可以读取的格式提供你的�
 
 MCP 服务器提供两个工具:
 
-- `list-pages`: 列出所有语言中的页面, 包括标题, 描述和路径.
+- `list-pages`: 列出所有语言 (或指定 `locale`) 中的页面, 包括标题, 描述和路径.
 - `get-page`: 根据路径返回某个页面的 Markdown, 例如 `/getting-started/installation`.
 
 要使用它, 请将服务器 URL 添加到你的 MCP 客户端:

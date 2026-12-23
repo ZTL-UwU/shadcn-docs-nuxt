@@ -28,11 +28,13 @@ export default defineNuxtPlugin(() => {
     return;
   }
 
+  const scriptUrl = umami?.scriptUrl?.trim() || 'https://cloud.umami.is/script.js';
+
   useHead({
     script: [
       {
         'key': 'umami-analytics',
-        'src': umami.scriptUrl || 'https://cloud.umami.is/script.js',
+        'src': scriptUrl,
         'defer': true,
         'data-website-id': websiteId,
       },

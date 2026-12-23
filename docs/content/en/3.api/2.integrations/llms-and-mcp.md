@@ -12,7 +12,7 @@ shadcn-docs-nuxt serves your docs in formats that AI tools and agents can read. 
 
 | Path | What it serves |
 | --- | --- |
-| `/llms.txt` | An index of every page, for LLMs. ([nuxt-llms](https://github.com/nuxtlabs/nuxt-llms)) |
+| `/llms.txt` | An index of every page, for LLMs. ([nuxt-llms](https://github.com/nuxt-content/nuxt-llms)) |
 | `/llms-full.txt` | The content of every page in one file. |
 | `/raw/<path>.md` | The Markdown source of a page. Pages also link to it with `<link rel="alternate">`. |
 | `/mcp` | A [Model Context Protocol](https://modelcontextprotocol.io/) server. |
@@ -25,7 +25,7 @@ The site also gets a `sitemap.xml`, a `robots.txt` and [schema.org](/api/configu
 
 The MCP server has two tools:
 
-- `list-pages`: lists the pages, with their title, description and path, in every language.
+- `list-pages`: lists the pages, with their title, description and path, in every language (or a specific `locale`).
 - `get-page`: returns the Markdown of one page from its path, e.g. `/getting-started/installation`.
 
 To use it, add the server URL to your MCP client:

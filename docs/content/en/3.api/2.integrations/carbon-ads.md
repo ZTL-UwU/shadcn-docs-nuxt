@@ -4,9 +4,9 @@ icon: lucide:chart-line
 description: Run ads at the bottom of the TOC section.
 ---
 
-**shadcn-docs-nuxt** has built-in support for [Carbon Ads](https://www.carbonads.net/). Add your Carbon Ads credentials to `app.config.ts` and ads will be displayed at the bottom of the toc section.
+**shadcn-docs-nuxt** has built-in support for [Carbon Ads](https://www.carbonads.net/). Add your Carbon Ads credentials to `app/app.config.ts` and ads will be displayed at the bottom of the toc section.
 
-```ts [app.config.ts]
+```ts [app/app.config.ts]
 export default defineAppConfig({
   toc: {
     enable: true,

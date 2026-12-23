@@ -79,11 +79,8 @@ authors:
   ::field{name="tags" type="string[]"}
   显示在卡片和文章中的标签.
   ::
-  ::field{name="authors" type="[]"}
-  作者, 与[文档页面](/getting-started/writing/pages#parameters)相同.
-  ::
-  ::field{name="badges" type="[]"}
-  显示在标题下方的徽章.
+  ::field{name="authors" type="PageAuthor[]"}
+  作者, 与[文档页面](/getting-started/writing/pages#参数)相同.
   ::
   ::field{name="toc" type="boolean" default-value="true"}
   是否为此文章显示目录部分.
@@ -95,7 +92,7 @@ authors:
 
 ## 配置
 
-```ts [app.config.ts]
+```ts [app/app.config.ts]
 export default defineAppConfig({
   blog: {
     title: 'Blog', // 没有 blog/index.md 时的索引页标题

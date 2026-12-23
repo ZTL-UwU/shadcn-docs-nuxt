@@ -79,11 +79,8 @@ Image zooming, color mode images and playgrounds.
   ::field{name="tags" type="string[]"}
   Tags shown on the card and the post.
   ::
-  ::field{name="authors" type="[]"}
+  ::field{name="authors" type="PageAuthor[]"}
   Authors, same as [docs pages](/getting-started/writing/pages#parameters).
-  ::
-  ::field{name="badges" type="[]"}
-  Badges shown under the title.
   ::
   ::field{name="toc" type="boolean" default-value="true"}
   Whether to show the toc section for this post.
@@ -95,7 +92,7 @@ Image zooming, color mode images and playgrounds.
 
 ## Configuration
 
-```ts [app.config.ts]
+```ts [app/app.config.ts]
 export default defineAppConfig({
   blog: {
     title: 'Blog', // index title when there is no blog/index.md
