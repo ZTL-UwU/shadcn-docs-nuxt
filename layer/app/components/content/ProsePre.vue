@@ -45,6 +45,7 @@
     >
       <pre
         :class="cn('prose-pre', props.class, lineNumbers && 'line-numbers', showCopy && !filename && !embedded && 'has-copy')"
+        :style="lineNumberStyle"
       ><slot><code><span
         v-for="(line, index) in code.split('\n')"
         :key="index"
@@ -62,7 +63,7 @@
         type="button"
         variant="outline"
         size="sm"
-        class="pointer-events-auto"
+        class="pointer-events-auto bg-background dark:bg-card dark:hover:bg-muted"
         :aria-expanded="expanded"
         @click="expanded = !expanded"
       >
@@ -116,6 +117,13 @@ const icon = computed(() => {
 });
 
 const lineNumbers = computed(() => params.value.has('line-numbers') || params.value.has('lineNumbers'));
+const lineNumberStyle = computed(() => {
+  if (!lineNumbers.value) {
+    return undefined;
+  }
+  const lineCount = props.code.replace(/\n$/, '').split('\n').length;
+  return { '--line-number-width': `${Math.max(2, String(lineCount).length)}ch` };
+});
 const showCopy = computed(() => props.copy !== false && !params.value.has('no-copy'));
 
 const height = computed(() => {
@@ -185,11 +193,12 @@ const bodyStyle = computed(() => {
   counter-increment: line;
   content: counter(line);
   display: inline-block;
-  width: 2ch;
+  width: var(--line-number-width, 2ch);
   margin-right: 1.25rem;
   text-align: right;
   color: var(--muted-foreground);
   opacity: 0.6;
+  user-select: none;
 }
 
 /* `!important` beats the dark-mode `.shiki span` background reset in docs.css. */

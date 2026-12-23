@@ -5,8 +5,22 @@
     :data-slot="`prose-h${level}`"
     :class="cn('group/heading relative scroll-mt-(--docs-scroll-offset) font-semibold text-foreground first:mt-0 [:is(h1,h2,h3,h4,h5,h6)+&]:mt-[1em] [hr+&]:mt-[1.25em]', levelClasses[level])"
   >
+    <template v-if="showAnchor && hasNestedLink">
+      <slot />
+      <a
+        :href="`#${id}`"
+        :aria-label="anchorLabel"
+        class="ml-2 inline-block align-middle text-muted-foreground opacity-0 transition-opacity outline-none group-hover/heading:opacity-100 group-focus-within/heading:opacity-100 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Icon
+          name="lucide:link"
+          class="size-[0.7em]"
+          aria-hidden="true"
+        />
+      </a>
+    </template>
     <a
-      v-if="showAnchor"
+      v-else-if="showAnchor"
       :href="`#${id}`"
       class="no-underline outline-none focus-visible:underline"
     >
@@ -22,12 +36,17 @@
 </template>
 
 <script setup lang="ts">
+import type { VNode, VNodeArrayChildren } from 'vue';
+import { isVNode, Text } from 'vue';
 import { cn } from '../../lib/utils';
+import { getVNodeTag } from '../../utils/mdcSlots';
 
 const props = defineProps<{
   level: 1 | 2 | 3 | 4 | 5 | 6;
   id?: string;
 }>();
+
+const slots = useSlots();
 
 // Scale and spacing from shadcn/typeset. Sizes are `em` so headings follow the
 // surrounding text; each top margin works out to the 1.25em block flow.
@@ -51,4 +70,56 @@ const showAnchor = computed(() => {
   }
   return !!anchorLinks?.[`h${props.level}`];
 });
+
+const LINK_TAGS = new Set(['a', 'ProseA', 'AppLink', 'NuxtLink']);
+
+function containsLink(nodes: VNodeArrayChildren | VNode | unknown): boolean {
+  if (Array.isArray(nodes)) {
+    return nodes.some(containsLink);
+  }
+  if (!isVNode(nodes)) {
+    return false;
+  }
+  const tag = getVNodeTag(nodes);
+  if (tag && LINK_TAGS.has(tag)) {
+    return true;
+  }
+  if (Array.isArray(nodes.children)) {
+    return nodes.children.some(containsLink);
+  }
+  if (nodes.children && typeof nodes.children === 'object' && 'default' in nodes.children && typeof nodes.children.default === 'function') {
+    return containsLink((nodes.children as { default: () => unknown }).default());
+  }
+  return false;
+}
+
+function extractText(nodes: VNodeArrayChildren | VNode | unknown): string {
+  if (Array.isArray(nodes)) {
+    return nodes.map(extractText).join('');
+  }
+  if (typeof nodes === 'string') {
+    return nodes;
+  }
+  if (!isVNode(nodes)) {
+    return '';
+  }
+  if (nodes.type === Text) {
+    return String(nodes.children ?? '');
+  }
+  if (typeof nodes.children === 'string') {
+    return nodes.children;
+  }
+  if (Array.isArray(nodes.children)) {
+    return nodes.children.map(extractText).join('');
+  }
+  if (nodes.children && typeof nodes.children === 'object' && 'default' in nodes.children && typeof nodes.children.default === 'function') {
+    return extractText((nodes.children as { default: () => unknown }).default());
+  }
+  return '';
+}
+
+const slotNodes = computed(() => slots.default?.() ?? []);
+// Avoid nesting `<a>` inside `<a>` when the heading itself contains a link.
+const hasNestedLink = computed(() => containsLink(slotNodes.value));
+const anchorLabel = computed(() => extractText(slotNodes.value).trim() || props.id || '');
 </script>

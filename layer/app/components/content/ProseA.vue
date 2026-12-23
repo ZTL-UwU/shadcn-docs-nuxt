@@ -14,4 +14,7 @@ defineProps<{
   href?: string;
   target?: string | null;
 }>();
+
+// Lets nested `ProseImg` disable its zoom button instead of nesting `<button>` inside `<a>`.
+provide('shadcn-docs:in-prose-link', true);
 </script>
