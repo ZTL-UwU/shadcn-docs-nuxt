@@ -26,6 +26,7 @@
       :class="variant === 'card' ? 'border-b border-border bg-muted/40 p-1.5' : ''"
     >
       <UiTabsList
+        loop
         :variant="variant === 'line' ? 'line' : 'default'"
         :class="cn(
           'max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none]',
@@ -113,7 +114,7 @@ function select(value: string) {
 }
 
 function panelClass(item: MdcSlotItem) {
-  const flow = '[&>*:first-child]:mt-0! [&>*:last-child]:mb-0!';
+  const flow = 'wrap-break-word [&>*:first-child]:mt-0! [&>*:last-child]:mb-0!';
   if (item.isCode) {
     return cn(flow, variant.value === 'card' && '[&>[data-slot=code-block]]:rounded-none [&>[data-slot=code-block]]:border-0');
   }
