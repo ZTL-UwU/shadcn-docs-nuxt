@@ -3,6 +3,7 @@
     "or": "或",
     "backToHome": "返回首页",
     "skipToContent": "跳到主要内容",
+    "close": "关闭",
     "error": {
       "title": "页面未找到",
       "description": "很抱歉，您访问的页面未找到。"
@@ -25,13 +26,8 @@
     },
     "links": "社区",
     "toc": "本页目录",
-    "menu": "菜单",
     "report": "提交问题报告",
     "edit": "编辑此页面",
-    "expand": "展开",
-    "collapse": "折叠",
-    "readMore": "阅读更多于",
-    "required": "必填",
     "empty": {
       "title": "空页面",
       "description": "开始在 {fileLink} 中书写，让这个页面慢慢成型。"
@@ -106,19 +102,16 @@
     "close": "关闭公告"
   },
   "ads": {
-    "fallback": "请关闭广告拦截器以支持我们。",
-    "label": "赞助"
+    "fallback": "请关闭广告拦截器以支持我们。"
   },
   "blog": {
     "title": "博客",
     "description": "新闻、更新与文章。",
     "empty": "暂无文章。",
-    "readMore": "阅读全文",
     "back": "返回博客",
     "previous": "较新的文章",
     "next": "较早的文章",
-    "toc": "本页目录",
-    "by": "作者：{names}"
+    "toc": "本页目录"
   },
   "mermaid": {
     "rendering": "正在渲染图表…",
@@ -142,13 +135,13 @@
     "defaultValue": "默认值",
     "collapsible": {
       "name": "属性",
-      "open": "显示",
-      "close": "隐藏"
+      "open": "显示{name}",
+      "close": "隐藏{name}"
     },
     "codeCollapse": {
       "name": "代码",
-      "open": "展开",
-      "close": "折叠"
+      "open": "展开{name}",
+      "close": "折叠{name}"
     },
     "tabs": {
       "searchPlaceholder": "搜索标签...",

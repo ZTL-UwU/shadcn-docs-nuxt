@@ -39,7 +39,7 @@ const kind = computed(() => {
     return 'url';
   }
   // An Iconify name always has a `collection:icon` or `i-collection-icon` shape.
-  if (!/^[\w-]+:[\w-]+$/.test(name) && !/^i-[\w-]+$/.test(name) && /\p{Extended_Pictographic}/u.test(name)) {
+  if (!/^[\w-]+:[\w-]+$/.test(name) && !/^i-[\w-]+$/.test(name) && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(name)) {
     return 'emoji';
   }
   return 'icon';

@@ -3,6 +3,7 @@
     "or": "または",
     "backToHome": "ホームに戻る",
     "skipToContent": "コンテンツへスキップ",
+    "close": "閉じる",
     "error": {
       "title": "ページが見つかりません",
       "description": "申し訳ございませんが、お探しのページは見つかりませんでした。"
@@ -25,13 +26,8 @@
     },
     "links": "コミュニティ",
     "toc": "このページの内容",
-    "menu": "メニュー",
     "report": "問題を報告",
     "edit": "このページを編集",
-    "expand": "展開",
-    "collapse": "折りたたむ",
-    "readMore": "続きを読む",
-    "required": "必須",
     "empty": {
       "title": "空のページ",
       "description": "{fileLink} に書き始めて、このページが少しずつ形になっていくのを見てみましょう。"
@@ -106,19 +102,16 @@
     "close": "お知らせを閉じる"
   },
   "ads": {
-    "fallback": "広告ブロッカーを無効にしてご支援ください。",
-    "label": "スポンサー"
+    "fallback": "広告ブロッカーを無効にしてご支援ください。"
   },
   "blog": {
     "title": "ブログ",
     "description": "ニュース、アップデート、記事。",
     "empty": "まだ記事がありません。",
-    "readMore": "続きを読む",
     "back": "ブログに戻る",
     "previous": "新しい記事",
     "next": "前の記事",
-    "toc": "このページの内容",
-    "by": "著者: {names}"
+    "toc": "このページの内容"
   },
   "mermaid": {
     "rendering": "図を描画しています…",
@@ -142,13 +135,13 @@
     "defaultValue": "デフォルト",
     "collapsible": {
       "name": "プロパティ",
-      "open": "表示",
-      "close": "非表示"
+      "open": "{name}を表示",
+      "close": "{name}を非表示"
     },
     "codeCollapse": {
       "name": "コード",
-      "open": "展開",
-      "close": "折りたたむ"
+      "open": "{name}を展開",
+      "close": "{name}を折りたたむ"
     },
     "tabs": {
       "searchPlaceholder": "タブを検索...",

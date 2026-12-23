@@ -28,8 +28,7 @@
           :class="{ 'rotate-180': open }"
           aria-hidden="true"
         />
-        {{ open ? (closeText ?? t('prose.codeCollapse.close')) : (openText ?? t('prose.codeCollapse.open')) }}
-        {{ name ?? t('prose.codeCollapse.name') }}
+        {{ label }}
       </UiButton>
     </div>
   </div>
@@ -52,4 +51,12 @@ const props = withDefaults(defineProps<{
 
 const { t } = useShadcnDocsI18n();
 const open = ref(props.open);
+
+const label = computed(() => {
+  const name = props.name ?? t('prose.codeCollapse.name');
+  const action = open.value ? props.closeText : props.openText;
+  return action === undefined
+    ? t(open.value ? 'prose.codeCollapse.close' : 'prose.codeCollapse.open', { name })
+    : `${action} ${name}`;
+});
 </script>

@@ -3,6 +3,7 @@
     "or": "or",
     "backToHome": "Back to home",
     "skipToContent": "Skip to content",
+    "close": "Close",
     "error": {
       "title": "Page not found",
       "description": "We are sorry but this page could not be found."
@@ -25,13 +26,8 @@
     },
     "links": "Community",
     "toc": "On this page",
-    "menu": "Menu",
     "report": "Report an issue",
     "edit": "Edit this page",
-    "expand": "Expand",
-    "collapse": "Collapse",
-    "readMore": "Read more at",
-    "required": "required",
     "empty": {
       "title": "Empty page",
       "description": "Start writing in {fileLink} to see this page taking shape."
@@ -106,19 +102,16 @@
     "close": "Dismiss announcement"
   },
   "ads": {
-    "fallback": "Please support us by disabling your ad blocker.",
-    "label": "Sponsored"
+    "fallback": "Please support us by disabling your ad blocker."
   },
   "blog": {
     "title": "Blog",
     "description": "News, updates and articles.",
     "empty": "No posts yet.",
-    "readMore": "Read more",
     "back": "Back to blog",
     "previous": "Newer post",
     "next": "Older post",
-    "toc": "On this page",
-    "by": "By {names}"
+    "toc": "On this page"
   },
   "mermaid": {
     "rendering": "Rendering diagram…",
@@ -142,13 +135,13 @@
     "defaultValue": "Default",
     "collapsible": {
       "name": "properties",
-      "open": "Show",
-      "close": "Hide"
+      "open": "Show {name}",
+      "close": "Hide {name}"
     },
     "codeCollapse": {
       "name": "code",
-      "open": "Expand",
-      "close": "Collapse"
+      "open": "Expand {name}",
+      "close": "Collapse {name}"
     },
     "tabs": {
       "searchPlaceholder": "Search tab...",

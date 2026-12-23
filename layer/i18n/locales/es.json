@@ -3,6 +3,7 @@
     "or": "o",
     "backToHome": "Volver al inicio",
     "skipToContent": "Saltar al contenido",
+    "close": "Cerrar",
     "error": {
       "title": "Página no encontrada",
       "description": "Lo sentimos, no se pudo encontrar esta página."
@@ -25,13 +26,8 @@
     },
     "links": "Comunidad",
     "toc": "En esta página",
-    "menu": "Menú",
     "report": "Reportar un problema",
     "edit": "Editar esta página",
-    "expand": "Expandir",
-    "collapse": "Contraer",
-    "readMore": "Lee más en",
-    "required": "obligatorio",
     "empty": {
       "title": "Página vacía",
       "description": "Empieza a escribir contenido en {fileLink} para ver esta página tomar forma."
@@ -106,19 +102,16 @@
     "close": "Descartar anuncio"
   },
   "ads": {
-    "fallback": "Por favor, apóyanos desactivando tu bloqueador de anuncios.",
-    "label": "Patrocinado"
+    "fallback": "Por favor, apóyanos desactivando tu bloqueador de anuncios."
   },
   "blog": {
     "title": "Blog",
     "description": "Noticias, actualizaciones y artículos.",
     "empty": "Aún no hay publicaciones.",
-    "readMore": "Leer más",
     "back": "Volver al blog",
     "previous": "Publicación más reciente",
     "next": "Publicación anterior",
-    "toc": "En esta página",
-    "by": "Por {names}"
+    "toc": "En esta página"
   },
   "mermaid": {
     "rendering": "Renderizando diagrama…",
@@ -142,13 +135,13 @@
     "defaultValue": "Predeterminado",
     "collapsible": {
       "name": "propiedades",
-      "open": "Mostrar",
-      "close": "Ocultar"
+      "open": "Mostrar {name}",
+      "close": "Ocultar {name}"
     },
     "codeCollapse": {
       "name": "código",
-      "open": "Expandir",
-      "close": "Contraer"
+      "open": "Expandir {name}",
+      "close": "Contraer {name}"
     },
     "tabs": {
       "searchPlaceholder": "Buscar pestaña...",

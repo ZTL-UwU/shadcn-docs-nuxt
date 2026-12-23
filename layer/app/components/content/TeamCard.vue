@@ -9,7 +9,7 @@
     <UiAvatar class="size-16 shrink-0">
       <UiAvatarImage
         v-if="avatar"
-        :src="avatar"
+        :src="assetUrl(avatar)"
         :alt="name"
       />
       <UiAvatarFallback>{{ initials }}</UiAvatarFallback>
@@ -63,6 +63,8 @@ const props = withDefaults(defineProps<{
 }>(), {
   center: true,
 });
+
+const assetUrl = useAssetUrl();
 
 const initials = computed(() => props.name.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase());
 </script>

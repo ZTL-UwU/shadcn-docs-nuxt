@@ -8,7 +8,7 @@
       <button
         type="button"
         :class="cn(
-          'group/trigger flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline',
+          'group/trigger flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50',
           variant === 'card' && 'w-full justify-between gap-4 px-4 py-3 text-foreground',
         )"
       >
@@ -72,9 +72,10 @@ const label = computed(() => {
   if (props.title) {
     return props.title;
   }
-  const action = open.value
-    ? props.closeText ?? t('prose.collapsible.close')
-    : props.openText ?? t('prose.collapsible.open');
-  return `${action} ${props.name ?? t('prose.collapsible.name')}`;
+  const name = props.name ?? t('prose.collapsible.name');
+  const action = open.value ? props.closeText : props.openText;
+  return action === undefined
+    ? t(open.value ? 'prose.collapsible.close' : 'prose.collapsible.open', { name })
+    : `${action} ${name}`;
 });
 </script>

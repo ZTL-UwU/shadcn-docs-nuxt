@@ -27,7 +27,7 @@
         </template>
       </DocsPageHeader>
 
-      <div class="docs-content mt-8">
+      <div class="docs-content mt-8 wrap-break-word">
         <ContentRenderer
           :value="page"
           :data="appConfig.docs?.data"

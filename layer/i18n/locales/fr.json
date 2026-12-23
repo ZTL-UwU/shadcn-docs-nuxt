@@ -3,6 +3,7 @@
     "or": "ou",
     "backToHome": "Retour à l’accueil",
     "skipToContent": "Aller au contenu",
+    "close": "Fermer",
     "error": {
       "title": "Page non trouvée",
       "description": "Nous sommes désolés, mais la page que vous cherchez n'existe pas."
@@ -25,13 +26,8 @@
     },
     "links": "Communauté",
     "toc": "Sur cette page",
-    "menu": "Menu",
     "report": "Signaler un problème",
     "edit": "Éditer cette page",
-    "expand": "Développer",
-    "collapse": "Réduire",
-    "readMore": "Lire la suite à",
-    "required": "requis",
     "empty": {
       "title": "Page vide",
       "description": "Commencez à écrire du contenu dans {fileLink} pour voir la page prendre forme."
@@ -106,19 +102,16 @@
     "close": "Fermer l'annonce"
   },
   "ads": {
-    "fallback": "Veuillez nous soutenir en désactivant votre bloqueur de publicités.",
-    "label": "Sponsorisé"
+    "fallback": "Veuillez nous soutenir en désactivant votre bloqueur de publicités."
   },
   "blog": {
     "title": "Blog",
     "description": "Actualités, mises à jour et articles.",
     "empty": "Aucun article pour le moment.",
-    "readMore": "Lire la suite",
     "back": "Retour au blog",
     "previous": "Article plus récent",
     "next": "Article précédent",
-    "toc": "Sur cette page",
-    "by": "Par {names}"
+    "toc": "Sur cette page"
   },
   "mermaid": {
     "rendering": "Rendu du diagramme…",
@@ -142,13 +135,13 @@
     "defaultValue": "Par défaut",
     "collapsible": {
       "name": "propriétés",
-      "open": "Afficher",
-      "close": "Masquer"
+      "open": "Afficher {name}",
+      "close": "Masquer {name}"
     },
     "codeCollapse": {
       "name": "code",
-      "open": "Développer",
-      "close": "Réduire"
+      "open": "Développer {name}",
+      "close": "Réduire {name}"
     },
     "tabs": {
       "searchPlaceholder": "Rechercher un onglet...",

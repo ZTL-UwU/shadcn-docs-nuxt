@@ -3,6 +3,7 @@
     "or": "또는",
     "backToHome": "홈으로 돌아가기",
     "skipToContent": "본문으로 건너뛰기",
+    "close": "닫기",
     "error": {
       "title": "페이지를 찾을 수 없습니다",
       "description": "죄송합니다. 찾고 계신 페이지를 찾을 수 없습니다."
@@ -25,13 +26,8 @@
     },
     "links": "커뮤니티",
     "toc": "이 페이지에서",
-    "menu": "메뉴",
     "report": "문제 신고",
     "edit": "이 페이지 편집",
-    "expand": "펼치기",
-    "collapse": "접기",
-    "readMore": "더 읽기:",
-    "required": "필수",
     "empty": {
       "title": "빈 페이지",
       "description": "{fileLink}에서 글쓰기를 시작하면 이 페이지가 서서히 형태를 갖춰갑니다."
@@ -106,19 +102,16 @@
     "close": "공지 닫기"
   },
   "ads": {
-    "fallback": "광고 차단기를 비활성화하여 저희를 지원해 주세요.",
-    "label": "스폰서"
+    "fallback": "광고 차단기를 비활성화하여 저희를 지원해 주세요."
   },
   "blog": {
     "title": "블로그",
     "description": "뉴스, 업데이트 및 아티클.",
     "empty": "아직 게시물이 없습니다.",
-    "readMore": "더 읽기",
     "back": "블로그로 돌아가기",
     "previous": "최신 글",
     "next": "이전 글",
-    "toc": "이 페이지에서",
-    "by": "작성자: {names}"
+    "toc": "이 페이지에서"
   },
   "mermaid": {
     "rendering": "다이어그램 렌더링 중…",
@@ -142,13 +135,13 @@
     "defaultValue": "기본값",
     "collapsible": {
       "name": "속성",
-      "open": "보기",
-      "close": "숨기기"
+      "open": "{name} 보기",
+      "close": "{name} 숨기기"
     },
     "codeCollapse": {
       "name": "코드",
-      "open": "펼치기",
-      "close": "접기"
+      "open": "{name} 펼치기",
+      "close": "{name} 접기"
     },
     "tabs": {
       "searchPlaceholder": "탭 검색...",
