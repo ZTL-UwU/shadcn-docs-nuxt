@@ -28,9 +28,9 @@
           :key="item._id"
           v-slot="{ isExpanded }"
           v-bind="item.bind"
-          class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-selected:bg-muted data-selected:font-medium data-selected:text-foreground"
+          class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-selected:bg-muted aria-selected:font-medium aria-selected:text-foreground"
           :style="{ paddingLeft: `${(item.level - 1) * 0.875 + 0.5}rem` }"
-          @select="item.hasChildren ? undefined : state.select(item.value.path)"
+          @select="onSelect($event, item.value)"
         >
           <Icon
             :name="item.hasChildren
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import type { TreeItemSelectEvent } from 'reka-ui';
 import type { CodeTreeEntry } from '../../composables/useCodeTreeState';
 import { TreeItem, TreeRoot } from 'reka-ui';
 import { renderSlotItem } from '../../utils/mdcSlots';
@@ -103,6 +104,21 @@ const activeEntry = computed<CodeTreeEntry | undefined>(() => {
   const path = state.active.value;
   return path ? { name: path.split('/').pop()!, path } : undefined;
 });
+
+/** Folders never become the selected item. Clicks already toggle them; Enter and Space do it here. */
+function onSelect(event: TreeItemSelectEvent<CodeTreeEntry>, entry: CodeTreeEntry) {
+  if (!entry.children) {
+    state.select(entry.path);
+    return;
+  }
+  event.preventDefault();
+  if (event.detail.originalEvent.type === 'keydown') {
+    const expanded = state.expanded.value;
+    state.expanded.value = expanded.includes(entry.path)
+      ? expanded.filter(path => path !== entry.path)
+      : [...expanded, entry.path];
+  }
+}
 
 function fileIcon(path: string) {
   const item = items.value.find(entry => entry.filename === path);

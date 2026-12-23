@@ -17,10 +17,10 @@
     </div>
     <TreeRoot
       v-slot="{ flattenItems }"
+      v-model:expanded="expanded"
       :items="entries"
       :get-key="entry => entry.key"
       :get-children="entry => entry.children"
-      :default-expanded="folderKeys"
       class="overflow-x-auto p-2 font-mono text-[0.8125rem] leading-6"
     >
       <TreeItem
@@ -36,7 +36,7 @@
           item.value.diff === 'remove' && 'bg-destructive/10 text-destructive line-through decoration-destructive/40',
         )"
         :style="{ paddingLeft: `${(item.level - 1) * 1.25 + 0.5}rem` }"
-        @select="event => event.preventDefault()"
+        @select="onSelect($event, item.value)"
       >
         <Icon
           v-if="showArrow"
@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import type { TreeItemSelectEvent } from 'reka-ui';
 import { TreeItem, TreeRoot } from 'reka-ui';
 import { cn } from '../../lib/utils';
 
@@ -69,7 +70,7 @@ interface FileTreeNamedFolder {
   children?: FileTreeInput[] | null;
 }
 
-type FileTreeInput = string | FileTreeNamedFolder | { [name: string]: FileTreeInput[] | null | undefined };
+type FileTreeInput = string | number | FileTreeNamedFolder | { [name: string]: FileTreeInput[] | null | undefined };
 
 interface FileTreeEntry {
   key: string;
@@ -125,8 +126,9 @@ function isNamedFolder(value: unknown): value is FileTreeNamedFolder {
 
 /**
  * `remark-mdc` runs `flat.unflatten()` on MDC YAML props, splitting dotted
- * folder keys like `.github:` into `{ "": { github: [...] } }` and numeric
- * prefixes like `1.docs:` into sparse arrays `[null, { docs: [...] }]`.
+ * folder keys like `.github:` into `[{ github: [...] }]` (an empty segment
+ * counts as index 0) and numeric prefixes like `1.docs:` into sparse arrays
+ * `[null, { docs: [...] }]`.
  * Rejoin those segments back into `[rawName, children]` pairs.
  */
 function unwrapFolderPairs(input: unknown): Array<[string, FileTreeInput[] | null | undefined]> {
@@ -143,7 +145,7 @@ function unwrapFolderPairs(input: unknown): Array<[string, FileTreeInput[] | nul
         pairs.push([String(idx), value as FileTreeInput[]]);
       } else if (typeof value === 'object') {
         for (const [childName, children] of unwrapFolderPairs(value)) {
-          pairs.push([`${idx}.${childName}`, children]);
+          pairs.push([`${idx || ''}.${childName}`, children]);
         }
       }
     });
@@ -170,8 +172,8 @@ function toEntries(inputs: FileTreeInput[] | null | undefined, parent: string): 
     return [];
   }
   return inputs.flatMap<FileTreeEntry>((input, index) => {
-    if (typeof input === 'string') {
-      const label = parseLabel(input);
+    if (typeof input === 'string' || typeof input === 'number') {
+      const label = parseLabel(String(input));
       const kind = label.name === '...' || label.name === '…' ? 'ellipsis' : 'file';
       return [{ key: `${parent}/${index}:${label.name}`, kind, ...label }];
     }
@@ -202,4 +204,16 @@ const folderKeys = computed(() => {
   visit(entries.value);
   return keys;
 });
+
+const expanded = ref(folderKeys.value);
+
+/** Nothing here is selectable. Clicks already toggle folders; Enter and Space do it here. */
+function onSelect(event: TreeItemSelectEvent<FileTreeEntry>, entry: FileTreeEntry) {
+  event.preventDefault();
+  if (entry.children && event.detail.originalEvent.type === 'keydown') {
+    expanded.value = expanded.value.includes(entry.key)
+      ? expanded.value.filter(key => key !== entry.key)
+      : [...expanded.value, entry.key];
+  }
+}
 </script>
