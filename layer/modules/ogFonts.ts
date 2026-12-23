@@ -15,18 +15,16 @@ export default defineNuxtModule({
     name: 'shadcn-docs-og-fonts',
   },
   setup(_options, nuxt) {
-    // After every module, so the cleanup runs behind the hook that copies the fonts.
-    nuxt.hook('modules:done', () => {
+    nuxt.hook('nitro:init', (nitro) => {
       const { ogImage } = nuxt.options as { ogImage?: { zeroRuntime?: boolean } | false };
       if (nuxt.options.dev || !ogImage || !ogImage.zeroRuntime) {
         return;
       }
-      nuxt.hook('nitro:init', (nitro) => {
-        nitro.hooks.hook('prerender:done', () => {
-          nitro.options.publicAssets = nitro.options.publicAssets.filter(asset => !asset.baseURL?.endsWith(fontsBase));
-        });
+      nitro.hooks.hook('prerender:done', () => {
+        nitro.options.publicAssets = nitro.options.publicAssets.filter(asset => !asset.baseURL?.endsWith(fontsBase));
       });
-      nuxt.hook('nitro:build:public-assets', async (nitro) => {
+      // Registered this late so it runs behind the hook that copies the fonts by hand.
+      nuxt.hook('nitro:build:public-assets', async () => {
         await rm(join(nitro.options.output.publicDir, fontsBase), { recursive: true, force: true });
       });
     });
