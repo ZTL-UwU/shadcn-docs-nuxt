@@ -8,14 +8,14 @@
       :alt="alt"
       :width="width"
       :height="height"
-      :class="cn('h-auto max-w-full dark:hidden', props.class)"
+      :class="cn('h-auto max-w-full dark:hidden', flow, props.class)"
     />
     <NuxtImg
       :src="darkSrc"
       :alt="alt"
       :width="width"
       :height="height"
-      :class="cn('hidden h-auto max-w-full dark:block', props.class)"
+      :class="cn('hidden h-auto max-w-full dark:block', flow, props.class)"
     />
   </span>
 </template>
@@ -44,6 +44,9 @@ const props = defineProps<{
 if (props.srcLight || props.srcDark) {
   warnDeprecated('color-mode-image-src', '`srcLight`/`srcDark` on `::color-mode-image` are deprecated. Use `light` and `dark` instead.');
 }
+
+// The block spacing of `proseFlow`, read from the wrapper's position because the wrapper has no box of its own.
+const flow = '[:not(:first-child)>&]:mt-[1.25em] [:is(h1,h2,h3,h4,h5,h6)+*:not(:first-child)>&]:mt-[1em]';
 
 const lightSrc = computed(() => props.light ?? props.srcLight ?? props.dark ?? props.srcDark);
 const darkSrc = computed(() => props.dark ?? props.srcDark ?? lightSrc.value);

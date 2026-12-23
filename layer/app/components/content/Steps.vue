@@ -22,6 +22,11 @@ withDefaults(defineProps<{
   counter-reset: step;
 }
 
+/* The ring around a number hides the rail, so it has to match the surface behind it. */
+[data-slot="prose-card"] .prose-steps {
+  --steps-surface: var(--card);
+}
+
 .prose-steps > :first-child {
   margin-top: 0;
 }
@@ -65,7 +70,7 @@ withDefaults(defineProps<{
   height: 1.75rem;
   translate: 0 -50%;
   border-radius: 9999px;
-  border: 4px solid var(--background);
+  border: 4px solid var(--steps-surface, var(--background));
   background: var(--muted);
   color: var(--foreground);
   font-family: var(--font-mono);
