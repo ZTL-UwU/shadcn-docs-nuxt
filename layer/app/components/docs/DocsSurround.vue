@@ -15,6 +15,7 @@
     >
       <Icon
         name="lucide:arrow-left"
+        class="shrink-0"
         data-icon="inline-start"
       />
       <span class="truncate">{{ prev.title }}</span>
@@ -31,6 +32,7 @@
       <span class="truncate">{{ next.title }}</span>
       <Icon
         name="lucide:arrow-right"
+        class="shrink-0"
         data-icon="inline-end"
       />
     </AppLink>

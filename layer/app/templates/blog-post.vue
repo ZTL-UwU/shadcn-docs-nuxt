@@ -18,7 +18,7 @@
         </NuxtLink>
       </UiButton>
 
-      <BlogPostHeader :post="post" />
+      <BlogPostHeader :post="opening?.header ?? post" />
 
       <img
         v-if="post.image"
@@ -28,7 +28,7 @@
       >
 
       <ContentRenderer
-        :value="post"
+        :value="opening?.content ?? post"
         :data="appConfig.docs?.data"
         class="docs-content space-y-4 text-sm leading-7 text-foreground/90"
       />
@@ -57,6 +57,7 @@
 <script setup lang="ts">
 import type { BlogPost } from '../types';
 import { withoutTrailingSlash } from 'ufo';
+import { withoutRepeatedOpening } from '../utils/pageOpening';
 
 definePageMeta({
   layout: 'blog',
@@ -99,6 +100,7 @@ if (!post.value || post.value.path === basePath.value) {
   });
 }
 
+const opening = computed(() => post.value ? withoutRepeatedOpening(post.value) : undefined);
 const showToc = computed(() =>
   appConfig.blog?.toc !== false
   && post.value?.toc !== false

@@ -156,6 +156,8 @@ function readThemeVariables(): MermaidConfig['themeVariables'] {
     pie3: color('chart-3'),
     pie4: color('chart-4'),
     pie5: color('chart-5'),
+    // Faded slices would not match the legend.
+    pieOpacity: '1',
     pieStrokeColor: toHex(background),
     pieOuterStrokeColor: border,
     pieTitleTextColor: foreground,

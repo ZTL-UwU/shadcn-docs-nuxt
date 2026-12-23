@@ -1,5 +1,6 @@
 ---
 title: 特性网格
+description: 用细线分隔的简短特性网格, 适用于落地页.
 icon: lucide:layout-grid
 badges:
   - value: 源代码
@@ -9,7 +10,7 @@ badges:
   - value: 2.0.0
 ---
 
-用细线分隔的简短特性网格, 适用于落地页. 如果每一项需要独立展示, 请使用 [卡片组](/components/docs/card-group).
+如果每一项需要独立展示, 请使用 [卡片组](/components/docs/card-group).
 
 ## 使用
 

@@ -8,7 +8,7 @@ badges:
     target: _blank
 ---
 
-## Usage
+## 使用
 
 ::code-preview
   ::steps

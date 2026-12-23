@@ -1,5 +1,6 @@
 ---
 title: Feature Grid
+description: A grid of short features split by hairlines, for landing pages.
 icon: lucide:layout-grid
 badges:
   - value: Source
@@ -9,7 +10,7 @@ badges:
   - value: 2.0.0
 ---
 
-A grid of short features split by hairlines, for landing pages. Use [Card Group](/components/docs/card-group) when each item should stand on its own.
+Use [Card Group](/components/docs/card-group) when each item should stand on its own.
 
 ## Usage
 

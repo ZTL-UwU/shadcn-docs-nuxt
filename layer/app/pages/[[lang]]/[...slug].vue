@@ -19,8 +19,8 @@
       />
 
       <DocsPageHeader
-        v-if="!isFullpage"
-        :page="page"
+        v-if="!isFullpage && opening"
+        :page="opening.header"
       >
         <template #links>
           <LazyDocsPageHeaderLinks
@@ -35,7 +35,7 @@
         :class="!isFullpage && 'mt-8'"
       >
         <ContentRenderer
-          :value="page"
+          :value="isFullpage || !opening ? page : opening.content"
           :data="appConfig.docs?.data"
         >
           <template #empty>
@@ -89,6 +89,7 @@ import type { ContentNavigationItem } from '@nuxt/content';
 import type { DocsPageBase } from '../../types';
 import { withoutTrailingSlash } from 'ufo';
 import { findPageBreadcrumbs } from '../../utils/navigation';
+import { withoutRepeatedOpening } from '../../utils/pageOpening';
 import { cachedServerQuery } from '../../utils/serverCache';
 
 definePageMeta({
@@ -160,6 +161,7 @@ if (!page.value) {
 }
 
 const isFullpage = computed(() => !!page.value?.fullpage);
+const opening = computed(() => page.value ? withoutRepeatedOpening(page.value) : undefined);
 const showLeftAside = computed(() => !isFullpage.value && page.value?.aside !== false);
 const tocLinks = computed(() => page.value?.body?.toc?.links ?? []);
 const showToc = computed(() =>
