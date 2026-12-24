@@ -34,13 +34,14 @@ If only one package fails to stage, use **Re-run failed jobs** so the other isn'
 
 Each package needs a trusted publisher on npm. A new one expires if nothing is published with it within 2 days, so do this just before a release. You need npm `11.15` or newer and 2FA on your npm account.
 
-1. `create-shadcn-docs-nuxt` has to exist on npm before it can have a trusted publisher. Staging it once from your computer creates a `0.0.0-stage` placeholder. Reject that staged version afterwards, so the workflow can stage it with provenance.
+1. `create-shadcn-docs-nuxt` has to exist on npm before it can have a trusted publisher, so stage its first version from your computer. That creates a `0.0.0-stage` placeholder.
 
    ```bash
    npm login
    npm stage publish ./cli --tag next --access public
-   npm stage reject <stage-id>
    ```
+
+   Approve this version instead of rejecting it. Rejecting the only version removes the package from npm again, and npm may block the name for 24 hours. The workflow can't stage the same version a second time, so its `stage (cli)` job fails for this one release.
 
 2. Let the workflow stage both packages, but not publish them directly.
 
