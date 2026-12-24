@@ -13,7 +13,7 @@ Pushing a `v*` tag runs [`release.yml`](./workflows/release.yml). It runs CI, th
 2. Tag that commit and push the tag.
 
    ```bash
-   git tag v2.0.0-beta.1
+   git tag -m v2.0.0-beta.1 v2.0.0-beta.1
    git push origin v2.0.0-beta.1
    ```
 
