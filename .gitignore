@@ -1,10 +1,15 @@
-# Nuxt dev/build outputs
+# Nuxt dev/build outputs (in every workspace package)
 .output
 .data
 .nuxt
 .nitro
 .cache
 dist
+
+# Nuxt Content SQLite databases
+*.sqlite
+*.sqlite3
+*.db
 
 # Node dependencies
 node_modules
@@ -22,3 +27,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Local audit/planning notes
+.audit

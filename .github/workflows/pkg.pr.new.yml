@@ -1,23 +1,26 @@
 name: Publish Any Commit
-on: [push, pull_request]
+
+# A branch with an open PR would run twice for one commit, and the second publish fails.
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      - run: pnpx pkg-pr-new publish
+      - run: pnpm exec pkg-pr-new publish --pnpm './layer' './cli'

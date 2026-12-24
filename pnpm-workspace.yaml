@@ -1,10 +1,17 @@
+minimumReleaseAgeExclude:
+  - '@nuxtjs/mcp-toolkit@0.24.6'
+
 shellEmulator: true
 
 packages:
-  - www/
+  - layer
+  - docs
+  - playground
+  - cli
 
 allowBuilds:
   '@parcel/watcher': false
+  better-sqlite3: false
   esbuild: false
   sharp: true
   vue-demi: false
