@@ -1,0 +1,71 @@
+# Stages both packages on npm when a version tag is pushed. Nothing is public
+# until a maintainer approves it with 2FA. See .github/RELEASING.md.
+#
+# npm's trusted publisher settings name this file, so renaming it breaks releases.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.check.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches both packages
+        id: check
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for package in layer cli; do
+            actual=$(jq -r .version "$package/package.json")
+            if [ "$actual" != "$version" ]; then
+              echo "::error file=$package/package.json::Tag $GITHUB_REF_NAME needs version $version, found $actual"
+              exit 1
+            fi
+          done
+          case "$version" in
+            *-*) echo "prerelease=true" ;;
+            *) echo "prerelease=false" ;;
+          esac >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  # Holds the npm credential, so it runs no dependency code: neither package has a build step.
+  stage:
+    needs: [version, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [layer, cli]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Without --tag, npm refuses to move `latest` back to an older version.
+      - name: Stage on npm
+        env:
+          PACKAGE: ${{ matrix.package }}
+          TAG_ARGS: ${{ needs.version.outputs.prerelease == 'true' && '--tag next' || '' }}
+        run: npm stage publish "./$PACKAGE" --access public --ignore-scripts $TAG_ARGS

@@ -11,6 +11,9 @@ on:
       - main
       - v2
 
+  # release.yml runs these checks before staging a release.
+  workflow_call:
+
 jobs:
   lint:
     runs-on: ubuntu-latest

@@ -53,6 +53,8 @@ pnpm playground:dev   # run the single-locale playground
 pnpm verify           # prepare, lint, check content order & locales, typecheck, and build
 ```
 
+Maintainers: see [RELEASING.md](./.github/RELEASING.md) for how to publish a new version.
+
 ## License
 
 [MIT](./LICENSE)

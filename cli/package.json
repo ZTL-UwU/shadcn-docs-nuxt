@@ -23,7 +23,7 @@
     "cli"
   ],
   "bin": {
-    "create-shadcn-docs-nuxt": "./bin/create-shadcn-docs-nuxt.mjs"
+    "create-shadcn-docs-nuxt": "bin/create-shadcn-docs-nuxt.mjs"
   },
   "files": [
     "LICENSE",
